@@ -161,7 +161,7 @@ const GW=360,GH=480,gc=$("gc"),g=gc.getContext("2d");g.scale(2,2);
 let P,items,run=false,paused=false,tleft,last=0,pops,lives,factIdx,target=null,chomp=0,raf=0,hurt=0;
 function startGame(){
   score=0;eaten=0;factsRead=0;lives=3;factIdx=0;tleft=B.gameSeconds;pops=[];
-  P={x:GW/2,y:GH/2,r:24,dx:0,dy:-1,sp:105};items=[];target=null;
+  P={x:GW/2,y:GH/2,r:31,dx:0,dy:-1,sp:105};items=[];target=null;
   for(let i=0;i<5;i++)spawn("food");for(let i=0;i<3;i++)spawn("mine");spawn("fact");
   $("sc").textContent=0;$("tm").textContent=tleft;hearts();
   $("ghint").textContent="Touch and drag: your face follows your finger and keeps moving. Eat "+B.foods.join(" ")+" and the glowing ⭐ bites to learn something. Avoid "+B.mine+".";
@@ -192,8 +192,8 @@ function update(dt){
   pops=pops.filter(p=>(p.t-=dt)>0)}
 function hit(it){
   items.splice(items.indexOf(it),1);
-  if(it.kind=="mine"){lives--;hearts();hurt=.5;P.r=Math.max(18,P.r-4);pops.push({x:it.x,y:it.y,s:"💥",t:.7});spawn("mine");if(navigator.vibrate)navigator.vibrate(60);return}
-  chomp=.3;eaten++;P.r=Math.min(40,P.r+1.2);
+  if(it.kind=="mine"){lives--;hearts();hurt=.5;P.r=Math.max(24,P.r-4);pops.push({x:it.x,y:it.y,s:"💥",t:.7});spawn("mine");if(navigator.vibrate)navigator.vibrate(60);return}
+  chomp=.3;eaten++;P.r=Math.min(46,P.r+1.2);
   if(it.kind=="food"){score+=10;pops.push({x:P.x,y:P.y-P.r,s:"+10",t:.6});spawn("food");if(eaten%6==0&&factIdx<B.facts.length&&!items.some(i=>i.kind=="fact"))spawn("fact")}
   else{score+=25;pops.push({x:P.x,y:P.y-P.r,s:"+25",t:.6});showFact()}
   $("sc").textContent=score}
