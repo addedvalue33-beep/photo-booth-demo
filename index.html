@@ -16,30 +16,22 @@ input[type=range]{width:100%;margin:12px 0 0;height:34px}
 #fact .x{font-size:20px;line-height:1.35;font-weight:700;margin:8px 0 4px}
 @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
 #out{width:100%;border-radius:18px;display:block;box-shadow:0 4px 16px rgba(0,0,0,.2)}
-.terms{font-size:12px;color:#51697a;line-height:1.4;margin:6px 0}
+.lab{font-weight:800;margin:14px 0 2px;font-size:15px}.chips.sm .chip{padding:9px 13px;min-height:40px;font-size:14px}.terms{font-size:12px;color:#51697a;line-height:1.4;margin:6px 0}
 .link{background:none;color:#51697a;text-decoration:underline;font-size:14px;font-weight:600;min-height:44px;margin:4px 0 0}
 input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px solid #cfe0e9;border-radius:14px;margin-top:6px}
 </style></head><body><div class="wrap">
 <div class="top"><div class="logo"><i id="ic"></i><span id="bn"></span></div><div class="ev" id="ev"></div></div>
 
-<section class="card" id="s-start">
+<section class="card" id="s-photo">
   <div class="steps"><b class="on"></b><b></b><b></b><b></b></div>
-  <h1 id="h-start"></h1>
-  <p>Take a photo. Your face becomes the player in a short eating game. Win a chance at <span id="prz"></span>.</p>
-  <p class="muted">Optional: tap your age group, for event statistics only. Nothing is guessed from your face.</p>
-  <div class="chips" id="ages"></div>
-  <button id="go" class="gold">Take my photo</button>
-  <p class="muted" style="margin-top:12px">Demo: your photo stays on your phone and is not uploaded.</p>
-</section>
-
-<section class="card hide" id="s-photo">
-  <div class="steps"><b class="on"></b><b class="on"></b><b></b><b></b></div>
+  <h1 id="h-start" style="font-size:22px"></h1>
+  <p class="muted" style="margin-bottom:10px">Smile! Your face becomes the player in a short game, and you can win <span id="prz"></span>.</p>
   <div id="cam"><video id="vid" playsinline muted autoplay></video><div id="count" class="hide"></div></div>
   <button id="snap" class="gold">Take photo</button>
   <button id="pick" class="alt">Use a photo from my phone</button>
   <button id="sample" class="alt hide">Use a sample picture</button>
   <input id="file" type="file" accept="image/*" capture="user" class="hide">
-  <p class="muted" id="camnote" style="margin-top:10px"></p>
+  <p class="muted" id="camnote" style="margin-top:10px">Your photo stays on your phone and is not uploaded.</p>
 </section>
 
 <section class="card hide" id="s-crop">
@@ -66,19 +58,24 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
   <div class="big" style="font-size:44px;text-align:center">🎉</div>
   <h1 style="text-align:center">Score <span id="fs"></span></h1>
   <p style="text-align:center" id="fsub"></p>
-  <p><b>Enter the prize draw to win <span class="pz2"></span>, and get your picture.</b></p>
+  <p><b>Enter the prize draw to win <span class="pz2"></span>, then style your picture.</b></p>
+  <p class="muted" style="margin:0">Your age group (optional, for event statistics only):</p>
+  <div class="chips" id="ages"></div>
   <input id="nm" type="text" placeholder="First name (optional)" autocomplete="given-name">
   <input id="mail" type="email" placeholder="you@example.com" autocomplete="email">
   <label class="chk"><input type="checkbox" id="cons"><span>I agree to the draw terms and that <span class="org"></span> may email me about the draw and news. I can unsubscribe any time.</span></label>
   <p class="terms" id="terms"></p>
-  <button id="enter" class="gold">Enter the draw and get my picture</button>
-  <button id="skip" class="link">No thanks, just show my picture</button>
+  <button id="enter" class="gold">Enter the draw</button>
+  <button id="skip" class="link">No thanks, skip to my picture</button>
 </section>
 
 <section class="card hide" id="s-result">
   <div class="steps"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></div>
-  <h1 id="rh">Your picture is ready</h1>
+  <h1 id="rh">Make it yours</h1>
   <canvas id="out" width="1080" height="1350"></canvas>
+  <div class="lab">Look</div><div class="chips" id="flt"></div>
+  <div class="lab">Background <span id="segst" class="muted"></span></div><div class="chips" id="bgs"></div>
+  <p class="muted" id="bgnote"></p>
   <button id="dl" class="gold">Save my picture</button>
   <div id="sv" class="muted" style="margin-top:6px"></div>
   <p id="perk" style="margin-top:18px;font-weight:700"></p>
@@ -87,6 +84,11 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
 </section>
 </div>
 <script src="shared.js"></script>
+<script type="module">
+/* on-device background cut-out (MediaPipe selfie segmentation, runs in the phone's browser; photo is not uploaded) */
+try{window.__mp=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs")}catch(e){window.__mpErr=String(e)}
+window.dispatchEvent(new Event("mp-done"));
+</script>
 <script>
 const B=BRAND,$=id=>document.getElementById(id);
 let age="",photo=null,face=null,score=0,stream=null,zoom=1,offx=0,offy=0,eaten=0,factsRead=0;
@@ -100,10 +102,9 @@ $("terms").textContent="Draw terms (demo): one entry per person, winner chosen a
   const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=a;
   b.onclick=()=>{age=(age===a?"":a);[...$("ages").children].forEach(c=>c.classList.toggle("on",c.textContent===age))};
   $("ages").appendChild(b)});
-const SECS=["s-start","s-photo","s-crop","s-game","s-draw","s-result"];
+const SECS=["s-photo","s-crop","s-game","s-draw","s-result"];
 function show(id){SECS.forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo(0,0)}
 /* 1. photo */
-$("go").onclick=()=>{show("s-photo");startCam()};
 async function startCam(){
   $("snap").classList.remove("hide");
   try{
@@ -155,17 +156,17 @@ $("zoom").oninput=e=>{zoom=e.target.value/100;drawCrop()};
 $("cretake").onclick=()=>{photo=null;show("s-photo");startCam()};
 $("cok").onclick=()=>{
   face=document.createElement("canvas");face.width=face.height=160;cropTo(face.getContext("2d"),160);
-  STORE.add("participant",{age});startGame()};
+  STORE.add("participant");startGame()};
 /* 2. the game: your face eats, grows, avoids rocks, and each glowing bite teaches something */
 const GW=360,GH=480,gc=$("gc"),g=gc.getContext("2d");g.scale(2,2);
-let P,items,run=false,paused=false,tleft,last=0,pops,lives,factIdx,target=null,chomp=0,raf=0,hurt=0;
+let P,items,run=false,over=false,inv=0,paused=false,tleft,last=0,pops,lives,factIdx,target=null,chomp=0,raf=0,hurt=0;
 function startGame(){
   score=0;eaten=0;factsRead=0;lives=3;factIdx=0;tleft=B.gameSeconds;pops=[];
   P={x:GW/2,y:GH/2,r:31,dx:0,dy:-1,sp:105};items=[];target=null;
   for(let i=0;i<5;i++)spawn("food");for(let i=0;i<3;i++)spawn("mine");spawn("fact");
   $("sc").textContent=0;$("tm").textContent=tleft;hearts();
   $("ghint").textContent="Touch and drag: your face follows your finger and keeps moving. Eat "+B.foods.join(" ")+" and the glowing ⭐ bites to learn something. Avoid "+B.mine+".";
-  show("s-game");run=true;paused=false;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+  $("fact").classList.add("hide");$("fok").onclick=factOk;show("s-game");run=true;paused=false;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
 function hearts(){$("lives").textContent="❤️".repeat(Math.max(0,lives))+"🖤".repeat(Math.max(0,3-lives))}
 function spawn(kind){
   let x,y,t=0;do{x=30+Math.random()*(GW-60);y=40+Math.random()*(GH-80);t++}while(Math.hypot(x-P.x,y-P.y)<110&&t<30);
@@ -178,47 +179,53 @@ gc.addEventListener("pointermove",e=>{if(e.buttons||e.pointerType=="touch")ptr(e
 addEventListener("keydown",e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(m&&run){P.dx=m[0];P.dy=m[1];target=null;e.preventDefault()}});
 function loop(now){
   if(!run)return;const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(!paused){update(dt);tleft-=dt;$("tm").textContent=Math.max(0,Math.ceil(tleft));if(tleft<=0||lives<=0){return endGame()}}
-  draw(now);raf=requestAnimationFrame(loop)}
+  try{if(!paused){update(dt);tleft-=dt;$("tm").textContent=Math.max(0,Math.ceil(tleft));if(tleft<=0||lives<=0){return endGame()}}
+  draw(now)}catch(err){window.__gerr=String(err)}
+  raf=requestAnimationFrame(loop)}
 function update(dt){
   if(target){const vx=target.x-P.x,vy=target.y-P.y,d=Math.hypot(vx,vy);if(d>10){P.dx=vx/d;P.dy=vy/d}}
   P.x+=P.dx*P.sp*dt;P.y+=P.dy*P.sp*dt;
   if(P.x<P.r){P.x=P.r;P.dx=Math.abs(P.dx)}if(P.x>GW-P.r){P.x=GW-P.r;P.dx=-Math.abs(P.dx)}
   if(P.y<P.r){P.y=P.r;P.dy=Math.abs(P.dy)}if(P.y>GH-P.r){P.y=GH-P.r;P.dy=-Math.abs(P.dy)}
-  chomp=Math.max(0,chomp-dt);hurt=Math.max(0,hurt-dt);
+  chomp=Math.max(0,chomp-dt);hurt=Math.max(0,hurt-dt);inv=Math.max(0,inv-dt);
   for(const it of items){
     if(it.kind=="mine"){it.x+=it.vx*dt;it.y+=it.vy*dt;if(it.x<it.r||it.x>GW-it.r)it.vx*=-1;if(it.y<it.r||it.y>GH-it.r)it.vy*=-1}
     if(Math.hypot(it.x-P.x,it.y-P.y)<P.r*.8+it.r*.8){hit(it);break}}
   pops=pops.filter(p=>(p.t-=dt)>0)}
 function hit(it){
   items.splice(items.indexOf(it),1);
-  if(it.kind=="mine"){lives--;hearts();hurt=.5;P.r=Math.max(24,P.r-4);pops.push({x:it.x,y:it.y,s:"💥",t:.7});spawn("mine");if(navigator.vibrate)navigator.vibrate(60);return}
+  if(it.kind=="mine"){if(inv>0){items.push(it);return}inv=1.2;lives--;hearts();hurt=.5;P.r=Math.max(24,P.r-4);pops.push({x:it.x,y:it.y,s:"💥",t:.7});spawn("mine");if(navigator.vibrate)navigator.vibrate(60);return}
   chomp=.3;eaten++;P.r=Math.min(46,P.r+1.2);
   if(it.kind=="food"){score+=10;pops.push({x:P.x,y:P.y-P.r,s:"+10",t:.6});spawn("food");if(eaten%6==0&&factIdx<B.facts.length&&!items.some(i=>i.kind=="fact"))spawn("fact")}
   else{score+=25;pops.push({x:P.x,y:P.y-P.r,s:"+25",t:.6});showFact()}
   $("sc").textContent=score}
 function showFact(){
   paused=true;$("ft").textContent="⭐ "+B.factsTitle+" ("+(factIdx+1)+"/"+B.facts.length+")";$("fx").textContent=B.facts[factIdx];
-  factIdx++;factsRead++;STORE.add("fact");$("fok").textContent=factIdx<B.facts.length?"Continue":"Continue";$("fact").classList.remove("hide")}
-$("fok").onclick=()=>{$("fact").classList.add("hide");paused=false;last=performance.now();
+  factIdx++;factsRead++;STORE.add("fact");$("fok").textContent="Continue";$("fact").classList.remove("hide")}
+const factOk=()=>{$("fact").classList.add("hide");paused=false;last=performance.now();
   if(factIdx<B.facts.length)setTimeout(()=>{if(run&&!items.some(i=>i.kind=="fact"))spawn("fact")},2500)};
+$("fok").onclick=factOk;
 function draw(now){
   const gr=g.createLinearGradient(0,0,0,GH);gr.addColorStop(0,B.bg1);gr.addColorStop(1,B.bg2);g.fillStyle=gr;g.fillRect(0,0,GW,GH);
   g.strokeStyle="rgba(255,255,255,.06)";g.lineWidth=1;for(let i=0;i<GW;i+=40){g.beginPath();g.moveTo(i,0);g.lineTo(i,GH);g.stroke()}for(let i=0;i<GH;i+=40){g.beginPath();g.moveTo(0,i);g.lineTo(GW,i);g.stroke()}
   g.textAlign="center";g.textBaseline="middle";
   for(const it of items){const bob=Math.sin(now/300+it.ph)*3;
     if(it.kind=="fact"){g.save();g.shadowColor=B.accent;g.shadowBlur=18+Math.sin(now/200)*8;g.font="34px sans-serif";g.fillText("⭐",it.x,it.y+bob);g.restore()}
-    else{g.font=(it.kind=="mine"?30:32)+"px sans-serif";g.fillText(it.e,it.x,it.y+bob)}}
+    else{if(it.kind=="mine"){g.save();g.beginPath();g.arc(it.x,it.y+bob,22,0,7);g.fillStyle="rgba(255,60,60,"+(.28+.12*Math.sin(now/180))+")";g.fill();g.strokeStyle="#ff5a5a";g.lineWidth=2;g.stroke();g.restore()}
+    g.font=(it.kind=="mine"?30:32)+"px sans-serif";g.fillText(it.e,it.x,it.y+bob)}}
   /* player: your face */
   g.save();g.translate(P.x,P.y);const s=1+(chomp>0?.12:0);g.scale(s,s);
-  g.shadowColor="rgba(0,0,0,.35)";g.shadowBlur=10;g.beginPath();g.arc(0,0,P.r+3,0,7);g.fillStyle=hurt>0?"#ff4d4d":"#fff";g.fill();g.shadowBlur=0;
+  g.shadowColor="rgba(0,0,0,.35)";g.shadowBlur=10;g.beginPath();g.arc(0,0,P.r+3,0,7);g.fillStyle=hurt>0?"#ff4d4d":"#fff";g.fill();g.shadowBlur=0;if(inv>0&&Math.floor(now/90)%2)g.globalAlpha=.55;
   g.drawImage(face,-P.r,-P.r,P.r*2,P.r*2);
   /* mouth chomp */
   if(chomp>0){const o=Math.sin(chomp/.3*Math.PI);g.fillStyle="#3a0d0d";g.beginPath();g.ellipse(0,P.r*.45,P.r*.34,P.r*.06+P.r*.3*o,0,0,7);g.fill();g.fillStyle="#ff7a8a";g.beginPath();g.ellipse(0,P.r*.55,P.r*.18,P.r*.1*o,0,0,7);g.fill()}
-  g.restore();
+  g.globalAlpha=1;g.restore();
   g.font="800 16px system-ui,sans-serif";g.fillStyle="#fff";for(const p of pops){g.globalAlpha=Math.min(1,p.t*2);g.fillText(p.s,p.x,p.y-(.7-p.t)*40)}g.globalAlpha=1}
 function endGame(){run=false;cancelAnimationFrame(raf);
-  STORE.add("game",{score});$("fs").textContent=score;
+  $("ft").textContent=lives<=0?"Out of lives":"Time's up";$("fx").textContent="Your score: "+score;$("fok").textContent="See my result";$("fact").classList.remove("hide");$("fok").onclick=finishGame;
+  STORE.add("game",{score});prepSeg()}
+function finishGame(){$("fact").classList.add("hide");$("fok").onclick=factOk;
+  $("fs").textContent=score;
   $("fsub").textContent=factsRead?"You learned "+factsRead+" fact"+(factsRead>1?"s":"")+" about "+B.name+".":"Nice run!";
   $("mail").value="";$("cons").checked=false;$("mail").style.borderColor="";show("s-draw")}
 /* 3. draw entry, then the branded picture */
@@ -228,24 +235,116 @@ $("enter").onclick=()=>{
   if(!$("cons").checked){$("cons").focus();$("cons").parentElement.style.outline="2px solid #d33";return}
   STORE.add("signup");result(true)};
 $("skip").onclick=()=>result(false);
-function result(entered){
-  $("rh").textContent=entered?"You're in the draw! Here is your picture":"Your picture is ready";compose();show("s-result")}
-function compose(){
-  const c=$("out"),x=c.getContext("2d"),W=1080,H=1350;
-  const gg=x.createLinearGradient(0,0,W,H);gg.addColorStop(0,B.c1);gg.addColorStop(1,B.c2);x.fillStyle=gg;x.fillRect(0,0,W,H);
+function ageLog(){if(age)STORE.add("age",{age})}
+function result(entered){ageLog();
+  $("rh").textContent=entered?"You're in the draw! Make your picture yours":"Make your picture yours";initEdit();show("s-result")}
+/* 4. edit: looks (filters) and backgrounds, all on the phone */
+const EW=720,EH=778;let flt="natural",bgid="original",base=null,seg=null,segP=null,segState="idle",cache={};
+const FILTERS=[["natural","Natural"],["bw","Black & white"],["vintage","Vintage"],["pop","Pop"],["cartoon","Cartoon"]];
+const BGS=[["original","Original"],["studio","Studio"],["blur","Blurred"],["brand","Brand colours"],["alps","Alps"],["beach","Beach"],["space","Space"],["party","Party"],["disco","Disco"]];
+const NEEDSEG=["studio","blur","brand","alps","beach","space","party","disco"];
+function chipRow(el,list,get,set){el.innerHTML="";list.forEach(([id,l])=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=l;b.dataset.id=id;
+  b.onclick=()=>{set(id);[...el.children].forEach(c=>c.classList.toggle("on",c.dataset.id===get()));render()};el.appendChild(b)});
+  [...el.children].forEach(c=>c.classList.toggle("on",c.dataset.id===get()))}
+function initEdit(){
+  flt="natural";bgid="original";cache={};
+  base=document.createElement("canvas");base.width=EW;base.height=EH;const x=base.getContext("2d");
+  const sc=Math.max(EW/photo.width,EH/photo.height);x.drawImage(photo,(EW-photo.width*sc)/2,(EH-photo.height*sc)/2,photo.width*sc,photo.height*sc);
+  chipRow($("flt"),FILTERS,()=>flt,v=>flt=v);chipRow($("bgs"),BGS,()=>bgid,v=>{bgid=v;if(NEEDSEG.includes(v))needSeg()});
+  $("flt").classList.add("sm");$("bgs").classList.add("sm");$("sv").textContent="";updSeg();render()}
+function updSeg(){
+  $("segst").textContent=segState=="loading"?"(preparing cut-out…)":segState=="fail"?"(cut-out unavailable)":"";
+  $("bgnote").textContent=segState=="fail"?"Background cut-out could not load on this device. Looks still work. Original background is kept.":
+    "Backgrounds are cut out automatically on your phone. Edges around hair can look rough.";}
+async function prepSeg(){ /* start early, while the guest plays */
+  if(segP||!photo)return segP;segState="loading";
+  const mine=photo;
+  segP=(async()=>{
+    if(!window.__mp&&!window.__mpErr)await new Promise(r=>addEventListener("mp-done",r,{once:true}));
+    if(!window.__mp)throw new Error(window.__mpErr||"no lib");
+    const {FilesetResolver,ImageSegmenter}=window.__mp;
+    const fs=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+    const url="https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite";
+    let sgm;try{sgm=await ImageSegmenter.createFromOptions(fs,{baseOptions:{modelAssetPath:url,delegate:"GPU"},runningMode:"IMAGE",outputCategoryMask:true,outputConfidenceMasks:false})}
+    catch(e){sgm=await ImageSegmenter.createFromOptions(fs,{baseOptions:{modelAssetPath:url,delegate:"CPU"},runningMode:"IMAGE",outputCategoryMask:true,outputConfidenceMasks:false})}
+    const bc=document.createElement("canvas");bc.width=EW;bc.height=EH;const bx=bc.getContext("2d");
+    const sc=Math.max(EW/mine.width,EH/mine.height);bx.drawImage(mine,(EW-mine.width*sc)/2,(EH-mine.height*sc)/2,mine.width*sc,mine.height*sc);
+    const res=sgm.segment(bc),m=res.categoryMask,w=m.width,h=m.height,u=m.getAsUint8Array();
+    /* which label is the person? the one that dominates the middle of the picture */
+    let c1=0,c0=0;for(let y=Math.floor(h*.35);y<h*.65;y++)for(let xx=Math.floor(w*.35);xx<w*.65;xx++){u[y*w+xx]?c1++:c0++}
+    const pv=c1>=c0?1:0,out=new Uint8Array(w*h);let cnt=0;for(let i=0;i<w*h;i++){const v=(u[i]!==0?1:0)==pv?255:0;out[i]=v;cnt+=v?1:0}
+    try{m.close();res.close&&res.close()}catch(e){}
+    if(cnt<w*h*.03||cnt>w*h*.97)throw new Error("no person found");
+    const mc=document.createElement("canvas");mc.width=w;mc.height=h;const mx=mc.getContext("2d"),id=mx.createImageData(w,h);
+    for(let i=0;i<w*h;i++){id.data[i*4+3]=out[i]}mx.putImageData(id,0,0);
+    seg=mc;segState="ready";updSeg();cache={};if(!$("s-result").classList.contains("hide"))render()
+  })().catch(e=>{segState="fail";window.__segErr=String(e);updSeg();if(!$("s-result").classList.contains("hide"))render()});
+  return segP}
+function needSeg(){if(segState=="idle"||(!segP))prepSeg();updSeg()}
+/* seeded random for repeatable scenes */
+function rnd(seed){let a=seed;return()=>{a=(a*1664525+1013904223)%4294967296;return a/4294967296}}
+function bgDraw(x,id){
+  const W=EW,H=EH;let g;
+  if(id=="studio"){g=x.createRadialGradient(W/2,H*.4,40,W/2,H*.5,H*.8);g.addColorStop(0,"#fbfbfd");g.addColorStop(1,"#a9aeb9");x.fillStyle=g;x.fillRect(0,0,W,H)}
+  else if(id=="brand"){g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,B.c1);g.addColorStop(1,B.c2);x.fillStyle=g;x.fillRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.12)";[[.2,.2,.28],[.85,.35,.2],[.5,.95,.4]].forEach(c=>{x.beginPath();x.arc(W*c[0],H*c[1],W*c[2],0,7);x.fill()})}
+  else if(id=="blur"){const t=document.createElement("canvas");t.width=40;t.height=Math.round(40*H/W);const tx=t.getContext("2d");tx.drawImage(base,0,0,t.width,t.height);x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";x.drawImage(t,0,0,W,H)}
+  else if(id=="alps"){g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#5fb4ea");g.addColorStop(1,"#d8f0fb");x.fillStyle=g;x.fillRect(0,0,W,H);x.fillStyle="#fff7c2";x.beginPath();x.arc(W*.8,H*.18,44,0,7);x.fill();
+    [["#7d93a8",.0,.55,.45,.2],["#5c7289",.35,.62,.9,.3],["#476079",.6,.7,1.2,.45]].forEach(m=>{x.fillStyle=m[0];x.beginPath();x.moveTo(W*(m[1]-.35),H);x.lineTo(W*m[1],H*(1-m[2]));x.lineTo(W*(m[1]+.4),H);x.fill();x.fillStyle="#fff";x.beginPath();x.moveTo(W*m[1],H*(1-m[2]));x.lineTo(W*(m[1]-.05),H*(1-m[2]+.09));x.lineTo(W*(m[1]+.05),H*(1-m[2]+.09));x.fill()});
+    x.fillStyle="#4d8b57";x.fillRect(0,H*.9,W,H*.1)}
+  else if(id=="beach"){g=x.createLinearGradient(0,0,0,H*.6);g.addColorStop(0,"#ff7e5f");g.addColorStop(1,"#feb47b");x.fillStyle=g;x.fillRect(0,0,W,H);x.fillStyle="#ffe58a";x.beginPath();x.arc(W*.3,H*.45,70,0,7);x.fill();
+    x.fillStyle="#2a9bb5";x.fillRect(0,H*.55,W,H*.2);x.fillStyle="rgba(255,255,255,.35)";for(let i=0;i<6;i++)x.fillRect(W*(.05+i*.17),H*(.58+(i%3)*.04),W*.1,5);x.fillStyle="#f1d9a0";x.fillRect(0,H*.75,W,H*.25)}
+  else if(id=="space"){g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0a0a2a");g.addColorStop(1,"#2b1055");x.fillStyle=g;x.fillRect(0,0,W,H);const r=rnd(7);x.fillStyle="#fff";for(let i=0;i<90;i++){x.globalAlpha=.4+r()*.6;x.fillRect(r()*W,r()*H,1+r()*2.5,1+r()*2.5)}x.globalAlpha=1;
+    g=x.createRadialGradient(W*.2,H*.25,10,W*.2,H*.25,90);g.addColorStop(0,"#ffb26b");g.addColorStop(1,"#c2410c");x.fillStyle=g;x.beginPath();x.arc(W*.2,H*.25,80,0,7);x.fill();x.strokeStyle="rgba(255,220,180,.7)";x.lineWidth=6;x.beginPath();x.ellipse(W*.2,H*.25,125,26,-.4,0,7);x.stroke();
+    x.fillStyle="#7dd3fc";x.beginPath();x.arc(W*.85,H*.7,38,0,7);x.fill()}
+  else if(id=="party"){g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#ff5fa2");g.addColorStop(1,"#ffb347");x.fillStyle=g;x.fillRect(0,0,W,H);const r=rnd(11),cols=["#fff","#ffe14d","#4dd2ff","#7cff6b","#b06bff"];
+    for(let i=0;i<110;i++){x.save();x.translate(r()*W,r()*H);x.rotate(r()*6);x.fillStyle=cols[Math.floor(r()*5)];x.fillRect(-6,-3,12+r()*8,6);x.restore()}}
+  else if(id=="disco"){x.fillStyle="#12081f";x.fillRect(0,0,W,H);const cs=["#ff2e93","#2ee6ff","#ffe14d","#8a5cff"];cs.forEach((c,i)=>{g=x.createRadialGradient(W*(.15+i*.24),H*(.2+(i%2)*.4),5,W*(.15+i*.24),H*(.2+(i%2)*.4),W*.5);g.addColorStop(0,c);g.addColorStop(1,"rgba(0,0,0,0)");x.globalAlpha=.75;x.fillStyle=g;x.fillRect(0,0,W,H)});x.globalAlpha=1}
+}
+/* pixel looks */
+function applyLook(cv,f){
+  if(f=="natural")return;const x=cv.getContext("2d"),im=x.getImageData(0,0,EW,EH),d=im.data,n=EW*EH;
+  const clamp=v=>v<0?0:v>255?255:v;
+  if(f=="bw"){for(let i=0;i<d.length;i+=4){let l=.3*d[i]+.59*d[i+1]+.11*d[i+2];l=clamp((l-128)*1.12+128);d[i]=d[i+1]=d[i+2]=l}}
+  else if(f=="vintage"){const cx=EW/2,cy=EH/2,mr=Math.hypot(cx,cy);for(let p=0,i=0;p<n;p++,i+=4){const r=d[i],g=d[i+1],b=d[i+2];
+      let R=.393*r+.769*g+.189*b,G=.349*r+.686*g+.168*b,B2=.272*r+.534*g+.131*b;R=R*.9+28;G=G*.9+20;B2=B2*.85+14;
+      const px=p%EW,py=(p/EW)|0,v=1-Math.pow(Math.hypot(px-cx,py-cy)/mr,2.2)*.55;d[i]=clamp(R*v);d[i+1]=clamp(G*v);d[i+2]=clamp(B2*v)}}
+  else if(f=="pop"){for(let i=0;i<d.length;i+=4){const l=.3*d[i]+.59*d[i+1]+.11*d[i+2];for(let k=0;k<3;k++){let v=l+(d[i+k]-l)*1.7;d[i+k]=clamp((v-128)*1.18+128+6)}}}
+  else if(f=="cartoon"){
+    const lum=new Float32Array(n);for(let p=0,i=0;p<n;p++,i+=4)lum[p]=.3*d[i]+.59*d[i+1]+.11*d[i+2];
+    const edge=new Uint8Array(n);for(let y=1;y<EH-1;y++)for(let xx=1;xx<EW-1;xx++){const p=y*EW+xx;
+      const gx=-lum[p-EW-1]-2*lum[p-1]-lum[p+EW-1]+lum[p-EW+1]+2*lum[p+1]+lum[p+EW+1],gy=-lum[p-EW-1]-2*lum[p-EW]-lum[p-EW+1]+lum[p+EW-1]+2*lum[p+EW]+lum[p+EW+1];
+      edge[p]=Math.hypot(gx,gy)>150?1:0}
+    for(let p=0,i=0;p<n;p++,i+=4){const l=lum[p];for(let k=0;k<3;k++){let v=l+(d[i+k]-l)*1.35;v=Math.round(v/48)*48+10;d[i+k]=clamp(v)}if(edge[p]){d[i]=d[i+1]=d[i+2]=25}}}
+  x.putImageData(im,0,0)}
+let layer=null;
+function render(){
+  if(!base)return;const w=document.createElement("canvas");w.width=EW;w.height=EH;const x=w.getContext("2d");
+  const useBg=bgid!="original"&&seg&&segState=="ready";
+  if(useBg){bgDraw(x,bgid);
+    const pc=document.createElement("canvas");pc.width=EW;pc.height=EH;const px=pc.getContext("2d");px.drawImage(base,0,0);
+    /* soft edge: scale the mask down and up so the cut-out edge is feathered */
+    const mk=document.createElement("canvas");mk.width=EW;mk.height=EH;const mx=mk.getContext("2d");
+    const sm=document.createElement("canvas");sm.width=EW/3|0;sm.height=EH/3|0;sm.getContext("2d").drawImage(seg,0,0,sm.width,sm.height);
+    mx.imageSmoothingQuality="high";mx.drawImage(sm,0,0,EW,EH);
+    px.globalCompositeOperation="destination-in";px.drawImage(mk,0,0);x.drawImage(pc,0,0)}
+  else x.drawImage(base,0,0);
+  applyLook(w,flt);
+  const c=$("out"),o=c.getContext("2d"),W=1080,H=1350;
+  const gg=o.createLinearGradient(0,0,W,H);gg.addColorStop(0,B.c1);gg.addColorStop(1,B.c2);o.fillStyle=gg;o.fillRect(0,0,W,H);
   const m=40,pw=W-2*m,ph=1080;
-  x.save();x.beginPath();x.roundRect(m,m,pw,ph,36);x.clip();
-  const s=Math.max(pw/photo.width,ph/photo.height),w=photo.width*s,h=photo.height*s;
-  x.drawImage(photo,m+(pw-w)/2,m+(ph-h)/2,w,h);x.restore();
-  x.fillStyle=B.accent;x.beginPath();x.roundRect(W-300,m+ph-90,260,120,30);x.fill();
-  x.fillStyle=B.ink;x.textAlign="center";x.font="800 28px system-ui,sans-serif";x.fillText("MY SCORE",W-170,m+ph-42);
-  x.font="900 62px system-ui,sans-serif";x.fillText(score,W-170,m+ph+22);
-  x.textAlign="left";x.fillStyle="#fff";x.font="900 64px system-ui,sans-serif";x.fillText(B.name,m+10,1240);
-  x.font="600 34px system-ui,sans-serif";x.fillText(B.event+"  ·  "+B.tagline,m+10,1292)}
+  o.save();o.beginPath();o.roundRect?o.roundRect(m,m,pw,ph,36):o.rect(m,m,pw,ph);o.clip();
+  const s=Math.max(pw/EW,ph/EH);o.drawImage(w,m+(pw-EW*s)/2,m+(ph-EH*s)/2,EW*s,EH*s);o.restore();
+  o.fillStyle=B.accent;o.beginPath();o.roundRect?o.roundRect(W-300,m+ph-90,260,120,30):o.rect(W-300,m+ph-90,260,120);o.fill();
+  o.fillStyle=B.ink;o.textAlign="center";o.font="800 28px system-ui,sans-serif";o.fillText("MY SCORE",W-170,m+ph-42);
+  o.font="900 62px system-ui,sans-serif";o.fillText(score,W-170,m+ph+22);
+  o.textAlign="left";o.fillStyle="#fff";o.font="900 64px system-ui,sans-serif";o.fillText(B.name,m+10,1240);
+  o.font="600 34px system-ui,sans-serif";o.fillText(B.event+"  ·  "+B.tagline,m+10,1292)}
+
 $("dl").onclick=()=>{
   $("out").toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="photo-"+B.name.toLowerCase().replace(/[^a-z]+/g,"-")+".png";
-    document.body.appendChild(a);a.click();a.remove();STORE.add("download");
+    document.body.appendChild(a);a.click();a.remove();STORE.add("download",{filter:flt,bg:bgid});
     $("sv").textContent="Saved. On iPhone: if it opens as an image, press and hold it and choose Save to Photos."},"image/png")};
 $("site").onclick=()=>{STORE.add("click");setTimeout(()=>location.href=B.site,150)};
-$("again").onclick=()=>{age="";photo=null;face=null;[...$("ages").children].forEach(c=>c.classList.remove("on"));$("sv").textContent="";show("s-start")};
+$("again").onclick=()=>{age="";photo=null;face=null;seg=null;segP=null;[...$("ages").children].forEach(c=>c.classList.remove("on"));$("sv").textContent="";show("s-photo");startCam()};
+startCam();
 </script></body></html>
