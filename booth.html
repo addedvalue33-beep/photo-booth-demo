@@ -135,8 +135,10 @@ async function poseStart(){const my=++token;$("go").classList.add("hide");$("nc"
   if(my!=token)return;tag("");const p=last||snap();result("Pose challenge done",total,"3 poses",p,"Pose challenge")}
 function drawL(L){const c=$("ov"),x=c.getContext("2d");c.width=c.clientWidth||640;c.height=c.clientHeight||480;x.clearRect(0,0,c.width,c.height);if(!L)return;
   const vw=vid.videoWidth,vh=vid.videoHeight,s=Math.max(c.width/vw,c.height/vh),ox=(c.width-vw*s)/2,oy=(c.height-vh*s)/2;x.fillStyle=B.accent;[0,11,12,13,14,15,16].forEach(i=>{const p=L[i];x.beginPath();x.arc(ox+p.x*vw*s,oy+p.y*vh*s,7,0,7);x.fill()})}
+function pose(){open("pose","Pose challenge","The booth shows 3 poses. Strike each one and hold it for a second. The booth camera checks you. Stand back so it can see your upper body.","Demo: pretend the pose is right");$("go").textContent="Start"}
 /* ===== 3. jump timing game: motion from the camera ===== */
 let jumpSim=false;
+function jump(){open("jump","Jump timing game","Stand back so the camera sees you. Stay still for a second, then jump when the marker is in the green zone. 3 rounds. Your best jump becomes your picture.","Demo: pretend I jumped");$("go").textContent="Start"}
 async function jumpStart(){const my=++token;$("go").classList.add("hide");$("nc").classList.add("hide");jumpSim=false;tag("Starting camera...");const ok=await cam();if(!ok){tag("");noCam()}
   $("ex").innerHTML='<div class="trk"><div class="zn"></div><div class="mk" id="mk" style="left:0"></div></div>';
   const sm=document.createElement("canvas");sm.width=48;sm.height=36;const sx=sm.getContext("2d",{willReadFrequently:true});let prev=null;
