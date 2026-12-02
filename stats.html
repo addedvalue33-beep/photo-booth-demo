@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Event counts</title><link rel="stylesheet" href="base.css">
+<style>.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.k{background:#eef6fa;border-radius:16px;padding:14px}
+.k b{display:block;font-size:34px;line-height:1.1}.k span{font-size:13px;color:#51697a}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}.bar i{display:block;height:14px;border-radius:7px;background:var(--c2)}.bar em{width:96px;font-style:normal;flex:none}
+.tag{display:inline-block;background:var(--accent);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700}</style></head><body><div class="wrap">
+<div class="top"><div class="logo"><i>📊</i><span id="bn"></span> event report</div><div class="ev" id="ev"></div></div>
+<div class="card"><span class="tag" id="mode"></span>
+<div class="g">
+<div class="k"><b id="n-p">0</b><span>Participants</span></div>
+<div class="k"><b id="n-d">0</b><span>Pictures saved</span></div>
+<div class="k"><b id="n-s">0</b><span>Newsletter signups</span></div>
+<div class="k"><b id="n-c">0</b><span>Website visits</span></div></div>
+<b>Age group (self-reported, optional)</b><div id="bars" style="margin-top:6px"></div>
+<p class="muted" id="cov"></p>
+<button id="ex" class="alt">Show example event data</button>
+<button id="real" class="alt hide">Show this device's counts</button>
+<button id="rst" class="alt">Reset counts on this device</button>
+<a class="btn" href="index.html">Back to the photo booth</a>
+<p class="muted" style="margin-top:12px">Counts only. No faces are analysed, no one is identified. Age group is what guests tap themselves. In a real event this report would be filled from all phones and exportable as CSV.</p>
+</div></div>
+<script src="shared.js"></script><script>
+const $=id=>document.getElementById(id);$("bn").textContent=BRAND.name;$("ev").textContent=BRAND.event;
+const AGES=["Under 18","18-24","25-34","35-44","45-54","55+","Prefer not to say"];
+const EXAMPLE={p:184,d:131,s:47,c:62,age:{"Under 18":6,"18-24":31,"25-34":52,"35-44":38,"45-54":19,"55+":8,"Prefer not to say":9}};
+function real(){const a=STORE.all(),r={p:0,d:0,s:0,c:0,age:{}};a.forEach(e=>{if(e.type=="participant"){r.p++;if(e.age)r.age[e.age]=(r.age[e.age]||0)+1}
+  else if(e.type=="download")r.d++;else if(e.type=="signup")r.s++;else if(e.type=="click")r.c++});return r}
+function draw(d,ex){
+  $("n-p").textContent=d.p;$("n-d").textContent=d.d;$("n-s").textContent=d.s;$("n-c").textContent=d.c;
+  $("mode").textContent=ex?"EXAMPLE DATA (made up)":"LIVE: this device only";
+  const tot=Object.values(d.age).reduce((a,b)=>a+b,0),mx=Math.max(1,...Object.values(d.age));
+  $("bars").innerHTML=AGES.map(a=>{const n=d.age[a]||0;return `<div class="bar"><em>${a}</em><i style="width:${Math.round(n/mx*100)}%;min-width:${n?4:0}px"></i><span>${n}</span></div>`}).join("");
+  $("cov").textContent=d.p?`${tot} of ${d.p} participants chose an age group (${Math.round(tot/d.p*100)}%).`:"No participants yet. Try the photo booth first.";
+  $("ex").classList.toggle("hide",ex);$("real").classList.toggle("hide",!ex)}
+$("ex").onclick=()=>draw(EXAMPLE,true);$("real").onclick=()=>draw(real(),false);
+$("rst").onclick=()=>{STORE.clear();draw(real(),false)};
+draw(real(),false);
+</script></body></html>
