@@ -85,15 +85,15 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
   <div class="lab">Look</div><div class="chips" id="flt"></div>
   <div class="lab">Background <span id="segst" class="muted"></span></div><div class="chips" id="bgs"></div>
   <p class="muted" id="bgnote"></p>
-  <div class="lab">Frame</div><div class="chips" id="frm"></div>
   <div id="fedit" class="hide">
-    <label class="lab" for="ft1">Names / title</label><input type="text" id="ft1" maxlength="40" autocomplete="off">
-    <label class="lab" for="ft2">Second line (date, place)</label><input type="text" id="ft2" maxlength="50" autocomplete="off">
-    <div class="lab">Logo <span class="muted">(placeholder shown until you add one)</span></div>
-    <label class="filebtn">Choose logo image<input id="flogo" type="file" accept="image/*" hidden></label>
+    <label class="lab" for="ft1" id="l1">Names / title</label><input type="text" id="ft1" maxlength="40" autocomplete="off">
+    <label class="lab" for="ft2" id="l2">Second line (date, place)</label><input type="text" id="ft2" maxlength="50" autocomplete="off">
+    <div id="lgrow"><div class="lab">Logo <span class="muted">(placeholder shown until you add one)</span></div>
+    <label class="filebtn">Choose logo image<input id="flogo" type="file" accept="image/*" hidden></label></div>
+    <div id="pcrow">
     <div class="lab">Small picture on the side <span class="muted">(optional)</span></div>
     <label class="filebtn">Choose picture<input id="fpic" type="file" accept="image/*" hidden></label>
-    <button type="button" id="fpicx" class="link hide">Remove small picture</button>
+    <button type="button" id="fpicx" class="link hide">Remove small picture</button></div>
   </div>
   <button id="dl" class="gold">Save my picture</button>
   <div id="sv" class="muted" style="margin-top:6px"></div>
@@ -105,7 +105,7 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
 <script src="shared.js"></script>
 <script type="module">
 /* on-device background cut-out (MediaPipe selfie segmentation, runs in the phone's browser; photo is not uploaded) */
-try{window.__mp=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs")}catch(e){window.__mpErr=String(e)}
+try{if(location.search.includes("nomp"))throw new Error("simulated CDN failure");window.__mp=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs")}catch(e){window.__mpErr=String(e)}
 window.dispatchEvent(new Event("mp-done"));
 </script>
 <script>
@@ -245,7 +245,7 @@ function draw(now){
   g.font="800 16px system-ui,sans-serif";g.fillStyle="#fff";for(const p of pops){g.globalAlpha=Math.min(1,p.t*2);g.fillText(p.s,p.x,p.y-(.7-p.t)*40)}g.globalAlpha=1}
 function endGame(){run=false;cancelAnimationFrame(raf);
   $("ft").textContent=lives<=0?"Out of lives":"Time's up";$("fx").textContent="Your score: "+score;$("fok").textContent="See my result";$("fact").classList.remove("hide");$("fok").onclick=finishGame;
-  STORE.add("game",{score});prepSeg()}
+  STORE.add("game",{score})}
 function finishGame(){$("fact").classList.add("hide");$("fok").onclick=factOk;
   $("fs").textContent=score;
   $("fsub").textContent=factsRead?"You learned "+factsRead+" fact"+(factsRead>1?"s":"")+" about "+B.name+".":"Nice run!";
@@ -269,10 +269,10 @@ function chipRow(el,list,get,set){el.innerHTML="";list.forEach(([id,l])=>{const 
   b.onclick=()=>{set(id);[...el.children].forEach(c=>c.classList.toggle("on",c.dataset.id===get()));render()};el.appendChild(b)});
   [...el.children].forEach(c=>c.classList.toggle("on",c.dataset.id===get()))}
 function initEdit(){
-  flt="natural";bgid="original";cache={};frm=B.frame||"logo";logoImg=null;picImg=null;$("fpicx").classList.add("hide");frameDefaults(frm);chipRow($("frm"),FRAMES,()=>frm,v=>{frm=v;frameDefaults(v)});
+  flt="natural";bgid="original";cache={};logoImg=null;picImg=null;$("fpicx").classList.add("hide");frameDefaults();
   base=document.createElement("canvas");base.width=EW;base.height=EH;const x=base.getContext("2d");
-  const sc=Math.max(EW/photo.width,EH/photo.height);x.drawImage(photo,(EW-photo.width*sc)/2,(EH-photo.height*sc)/2,photo.width*sc,photo.height*sc);
-  chipRow($("flt"),FILTERS,()=>flt,v=>flt=v);chipRow($("bgs"),BGS,()=>bgid,v=>{bgid=v;if(NEEDSEG.includes(v))needSeg()});
+  x.fillStyle="#fff";x.fillRect(0,0,EW,EH);const sc=Math.max(EW/photo.width,EH/photo.height);x.drawImage(photo,(EW-photo.width*sc)/2,(EH-photo.height*sc)/2,photo.width*sc,photo.height*sc);
+  chipRow($("flt"),FILTERS,()=>flt,v=>flt=v);chipRow($("bgs"),BGS.filter(b=>!O.bg||O.bg.includes(b[0])),()=>bgid,v=>{bgid=v;if(NEEDSEG.includes(v))needSeg()});
   $("flt").classList.add("sm");$("bgs").classList.add("sm");$("sv").textContent="";updSeg();render()}
 function updSeg(){
   $("segst").textContent=segState=="loading"?"(preparing cut-out…)":segState=="fail"?"(cut-out unavailable)":"";
@@ -287,7 +287,7 @@ async function prepSeg(){ /* start early, while the guest plays */
     const {FilesetResolver,ImageSegmenter}=window.__mp;
     const fs=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
     const url="https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite";
-    let sgm;try{sgm=await ImageSegmenter.createFromOptions(fs,{baseOptions:{modelAssetPath:url,delegate:"GPU"},runningMode:"IMAGE",outputCategoryMask:true,outputConfidenceMasks:false})}
+    let sgm;try{sgm=await ImageSegmenter.createFromOptions(fs,{baseOptions:{modelAssetPath:url,delegate:"CPU"},runningMode:"IMAGE",outputCategoryMask:true,outputConfidenceMasks:false})}
     catch(e){sgm=await ImageSegmenter.createFromOptions(fs,{baseOptions:{modelAssetPath:url,delegate:"CPU"},runningMode:"IMAGE",outputCategoryMask:true,outputConfidenceMasks:false})}
     const bc=document.createElement("canvas");bc.width=EW;bc.height=EH;const bx=bc.getContext("2d");
     const sc=Math.max(EW/mine.width,EH/mine.height);bx.drawImage(mine,(EW-mine.width*sc)/2,(EH-mine.height*sc)/2,mine.width*sc,mine.height*sc);
@@ -339,12 +339,18 @@ function applyLook(cv,f){
     for(let p=0,i=0;p<n;p++,i+=4){const l=lum[p];for(let k=0;k<3;k++){let v=l+(d[i+k]-l)*1.35;v=Math.round(v/48)*48+10;d[i+k]=clamp(v)}if(edge[p]){d[i]=d[i+1]=d[i+2]=25}}}
   x.putImageData(im,0,0)}
 
-const FRAMES=[["none","No frame"],["logo","Logo"],["wedding","Wedding"],["birthday","Birthday"]];
-let frm="logo",logoImg=null,picImg=null;
-function frameDefaults(k){const e=$("ft1"),f=$("ft2");
-  const D={logo:[B.name,B.event+" · "+B.tagline],wedding:["Anna & Luca","14 June 2027"],birthday:["Happy birthday, Marta!","Turning 40 · 12 May"]};
-  const d=(k==B.frame)?[B.f1,B.f2]:D[k];if(d){e.value=d[0];f.value=d[1]}
-  $("fedit").classList.toggle("hide",k=="none")}
+const OC={
+ company:{lay:"bar",f:["logo"],l:["Title","Event line"],bg:null},
+ fair:{lay:"bar",f:["logo"],l:["Company on the stand","Hall and stand"],bg:["original","studio","blur","brand"]},
+ wedding:{lay:"center",f:["pic"],l:["Names of the couple","Date"],bg:["original","studio","blur","brand","alps","beach"]},
+ birthday:{lay:"center",f:["pic"],l:["Name and message","Age and date"],bg:["original","studio","blur","party","disco","space"]},
+ graduation:{lay:"center",f:["pic"],l:["Class or name","School and date"],bg:["original","studio","blur","brand","alps"]},
+ party:{lay:"banner",f:[],l:["Party title","Date and place"],bg:["original","blur","party","disco","space"]},
+ other:{lay:"bar",f:["logo","pic"],l:["Title","Second line"],bg:null}};
+const O=OC[THEME_KEY]||OC.other;
+let logoImg=null,picImg=null;
+function frameDefaults(){$("ft1").value=B.f1||B.name;$("ft2").value=B.f2||B.event;$("l1").textContent=O.l[0];$("l2").textContent=O.l[1];
+  $("lgrow").classList.toggle("hide",!O.f.includes("logo"));$("pcrow").classList.toggle("hide",!O.f.includes("pic"))}
 function loadImg(inp,cb){const f=inp.files&&inp.files[0];if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{cb(i);render()};i.src=u}
 $("ft1").oninput=$("ft2").oninput=()=>render();
 $("flogo").onchange=e=>loadImg(e.target,i=>logoImg=i);
@@ -353,27 +359,31 @@ $("fpicx").onclick=()=>{picImg=null;$("fpic").value="";$("fpicx").classList.add(
 function fitText(o,t,font,maxw,size){do{o.font=font.replace("{s}",size);size-=2}while(o.measureText(t).width>maxw&&size>22);return}
 function circ(o,img,cx,cy,r){o.save();o.beginPath();o.arc(cx,cy,r,0,7);o.clip();const k=Math.max(2*r/img.width,2*r/img.height);o.drawImage(img,cx-img.width*k/2,cy-img.height*k/2,img.width*k,img.height*k);o.restore()}
 function drawFrame(o,W,H,m){
-  /* border around the photo */
   o.lineWidth=14;o.strokeStyle=B.accent;o.beginPath();o.roundRect?o.roundRect(m,m,W-2*m,1080,36):o.rect(m,m,W-2*m,1080);o.stroke();
-  /* bottom panel */
-  const px=m,py=1150,pw=W-2*m,ph=160;
-  o.fillStyle="rgba(255,255,255,.96)";o.beginPath();o.roundRect?o.roundRect(px,py,pw,ph,28):o.rect(px,py,pw,ph);o.fill();
-  o.strokeStyle=B.accent;o.lineWidth=6;o.stroke();
-  const cy=py+ph/2,r=58;let lx=px+24+r,rx=px+pw-24-r,tx0=px+24,tx1=px+pw-24;
-  if(frm=="logo"||frm=="wedding"&&false){}
-  /* logo (left): own logo, or placeholder */
-  if(logoImg){circ(o,logoImg,lx,cy,r);o.strokeStyle=B.c1;o.lineWidth=4;o.beginPath();o.arc(lx,cy,r,0,7);o.stroke()}
-  else{o.fillStyle=B.c1;o.beginPath();o.arc(lx,cy,r,0,7);o.fill();o.textAlign="center";o.fillStyle="#fff";o.font="56px system-ui,sans-serif";o.fillText(B.icon,lx,cy+8);
-    o.font="700 15px system-ui,sans-serif";o.fillText("YOUR LOGO",lx,cy+36)}
-  tx0=lx+r+24;
-  if(picImg){circ(o,picImg,rx,cy,r);o.strokeStyle=B.accent;o.lineWidth=6;o.beginPath();o.arc(rx,cy,r,0,7);o.stroke();tx1=rx-r-24}
-  const cx=(tx0+tx1)/2,mw=tx1-tx0;o.textAlign="center";o.fillStyle=B.ink;
-  const orn=frm=="wedding"?"💍 ":frm=="birthday"?"🎂 ":"";
-  fitText(o,orn+$("ft1").value,"900 {s}px Georgia,serif",mw,frm=="logo"?56:62);o.fillText(orn+$("ft1").value,cx,cy-4);
-  fitText(o,$("ft2").value,"600 {s}px system-ui,sans-serif",mw,32);o.fillStyle=B.c1;o.fillText($("ft2").value,cx,cy+44);o.textAlign="left"}
+  const px=m,py=1150,pw=W-2*m,ph=160,cy=py+ph/2,r=58,t1=$("ft1").value,t2=$("ft2").value;
+  const lay=O.lay;
+  o.fillStyle=lay=="banner"?B.accent:"rgba(255,255,255,.96)";o.beginPath();o.roundRect?o.roundRect(px,py,pw,ph,28):o.rect(px,py,pw,ph);o.fill();
+  o.strokeStyle=lay=="banner"?B.ink:B.accent;o.lineWidth=6;o.stroke();
+  let tx0=px+24,tx1=px+pw-24;const lx=px+24+r,rx=px+pw-24-r;
+  if(lay=="bar"){
+    if(O.f.includes("logo")){
+      if(logoImg){circ(o,logoImg,lx,cy,r);o.strokeStyle=B.c1;o.lineWidth=4;o.beginPath();o.arc(lx,cy,r,0,7);o.stroke()}
+      else{o.fillStyle=B.c1;o.beginPath();o.arc(lx,cy,r,0,7);o.fill();o.textAlign="center";o.fillStyle="#fff";o.font="56px system-ui,sans-serif";o.fillText(B.icon,lx,cy+8);o.font="700 15px system-ui,sans-serif";o.fillText("YOUR LOGO",lx,cy+36)}
+      tx0=lx+r+24}
+    if(O.f.includes("pic")&&picImg){circ(o,picImg,rx,cy,r);o.strokeStyle=B.accent;o.lineWidth=6;o.beginPath();o.arc(rx,cy,r,0,7);o.stroke();tx1=rx-r-24}}
+  else if(lay=="center"){
+    if(picImg){circ(o,picImg,lx,cy,r);o.strokeStyle=B.accent;o.lineWidth=6;o.beginPath();o.arc(lx,cy,r,0,7);o.stroke();tx0=lx+r+16}}
+  const cx=(tx0+tx1)/2,mw=tx1-tx0-(lay=="bar"?0:120);o.textAlign="center";o.fillStyle=B.ink;
+  fitText(o,t1,"900 {s}px Georgia,serif",mw,lay=="bar"?56:66);o.fillText(t1,cx,cy-4);
+  if(lay!="bar"){const w1=o.measureText(t1).width;o.font="46px system-ui,sans-serif";o.fillText(B.icon,cx-w1/2-44,cy-4);o.fillText(B.icon,cx+w1/2+44,cy-4)}
+  fitText(o,t2,"600 {s}px system-ui,sans-serif",mw,32);o.fillStyle=lay=="banner"?B.ink:B.c1;o.fillText(t2,cx,cy+44);o.textAlign="left"}
 let layer=null;
+function blank(c){try{const x=c.getContext("2d");let lit=0;for(let i=1;i<6;i++)for(let j=1;j<6;j++){const d=x.getImageData(Math.floor(c.width*i/6),Math.floor(c.height*j/6),1,1).data;if(d[3]>8&&(d[0]+d[1]+d[2])>24)lit++}return lit==0}catch(e){return false}}
 function render(){
-  if(!base)return;const w=document.createElement("canvas");w.width=EW;w.height=EH;const x=w.getContext("2d");
+  try{render2()}catch(e){window.__rerr=String(e);try{render2(true)}catch(e2){window.__rerr2=String(e2)}}}
+function render2(safe){
+  if(!base&&!photo)return;if(safe){bgid="original";flt="natural"}const w=document.createElement("canvas");w.width=EW;w.height=EH;const x=w.getContext("2d");
+  if(!base||blank(base)){if(photo){base=document.createElement("canvas");base.width=EW;base.height=EH;const bx=base.getContext("2d");bx.fillStyle="#fff";bx.fillRect(0,0,EW,EH);const sc0=Math.max(EW/photo.width,EH/photo.height);bx.drawImage(photo,(EW-photo.width*sc0)/2,(EH-photo.height*sc0)/2,photo.width*sc0,photo.height*sc0)}}
   const useBg=bgid!="original"&&seg&&segState=="ready";
   if(useBg){bgDraw(x,bgid);
     const pc=document.createElement("canvas");pc.width=EW;pc.height=EH;const px=pc.getContext("2d");px.drawImage(base,0,0);
@@ -389,17 +399,17 @@ function render(){
   const m=40,pw=W-2*m,ph=1080;
   o.save();o.beginPath();o.roundRect?o.roundRect(m,m,pw,ph,36):o.rect(m,m,pw,ph);o.clip();
   const s=Math.max(pw/EW,ph/EH);o.drawImage(w,m+(pw-EW*s)/2,m+(ph-EH*s)/2,EW*s,EH*s);o.restore();
-  const by=frm!="none"?m+30:m+ph-90;
+  const by=m+30;
   o.fillStyle=B.accent;o.beginPath();o.roundRect?o.roundRect(W-300,by,260,120,30):o.rect(W-300,by,260,120);o.fill();
   o.fillStyle=B.ink;o.textAlign="center";o.font="800 28px system-ui,sans-serif";o.fillText("MY SCORE",W-170,by+48);
   o.font="900 62px system-ui,sans-serif";o.fillText(score,W-170,by+104);
-  if(frm!="none"){drawFrame(o,W,H,m)}else{
+  if(true){drawFrame(o,W,H,m)}else{
   o.textAlign="left";o.fillStyle="#fff";o.font="900 64px system-ui,sans-serif";o.fillText(B.name,m+10,1240);
   o.font="600 34px system-ui,sans-serif";o.fillText(B.event+"  ·  "+B.tagline,m+10,1292)}}
 
 $("dl").onclick=()=>{
   $("out").toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="photo-"+B.name.toLowerCase().replace(/[^a-z]+/g,"-")+".png";
-    document.body.appendChild(a);a.click();a.remove();STORE.add("download",{filter:flt,bg:bgid,frame:frm});
+    document.body.appendChild(a);a.click();a.remove();STORE.add("download",{filter:flt,bg:bgid,frame:O.lay});
     $("sv").textContent="Saved. On iPhone: if it opens as an image, press and hold it and choose Save to Photos."},"image/png")};
 $("site").onclick=()=>{STORE.add("click");setTimeout(()=>location.href=B.site,150)};
 $("again").onclick=()=>{age="";photo=null;face=null;seg=null;segP=null;[...$("ages").children].forEach(c=>c.classList.remove("on"));$("sv").textContent="";show("s-photo");startCam()};
