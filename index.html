@@ -353,8 +353,8 @@ function drawFrame(o,W,H,m){
   if(frm=="logo"||frm=="wedding"&&false){}
   /* logo (left): own logo, or placeholder */
   if(logoImg){circ(o,logoImg,lx,cy,r);o.strokeStyle=B.c1;o.lineWidth=4;o.beginPath();o.arc(lx,cy,r,0,7);o.stroke()}
-  else{o.fillStyle=B.c1;o.beginPath();o.arc(lx,cy,r,0,7);o.fill();o.textAlign="center";o.fillStyle="#fff";o.font="64px system-ui,sans-serif";o.fillText(B.icon,lx,cy+22);
-    o.font="700 16px system-ui,sans-serif";o.fillText("YOUR LOGO",lx,cy+r-8)}
+  else{o.fillStyle=B.c1;o.beginPath();o.arc(lx,cy,r,0,7);o.fill();o.textAlign="center";o.fillStyle="#fff";o.font="56px system-ui,sans-serif";o.fillText(B.icon,lx,cy+8);
+    o.font="700 15px system-ui,sans-serif";o.fillText("YOUR LOGO",lx,cy+36)}
   tx0=lx+r+24;
   if(picImg){circ(o,picImg,rx,cy,r);o.strokeStyle=B.accent;o.lineWidth=6;o.beginPath();o.arc(rx,cy,r,0,7);o.stroke();tx1=rx-r-24}
   const cx=(tx0+tx1)/2,mw=tx1-tx0;o.textAlign="center";o.fillStyle=B.ink;
@@ -379,9 +379,10 @@ function render(){
   const m=40,pw=W-2*m,ph=1080;
   o.save();o.beginPath();o.roundRect?o.roundRect(m,m,pw,ph,36):o.rect(m,m,pw,ph);o.clip();
   const s=Math.max(pw/EW,ph/EH);o.drawImage(w,m+(pw-EW*s)/2,m+(ph-EH*s)/2,EW*s,EH*s);o.restore();
-  o.fillStyle=B.accent;o.beginPath();o.roundRect?o.roundRect(W-300,m+ph-90,260,120,30):o.rect(W-300,m+ph-90,260,120);o.fill();
-  o.fillStyle=B.ink;o.textAlign="center";o.font="800 28px system-ui,sans-serif";o.fillText("MY SCORE",W-170,m+ph-42);
-  o.font="900 62px system-ui,sans-serif";o.fillText(score,W-170,m+ph+22);
+  const by=frm!="none"?m+30:m+ph-90;
+  o.fillStyle=B.accent;o.beginPath();o.roundRect?o.roundRect(W-300,by,260,120,30):o.rect(W-300,by,260,120);o.fill();
+  o.fillStyle=B.ink;o.textAlign="center";o.font="800 28px system-ui,sans-serif";o.fillText("MY SCORE",W-170,by+48);
+  o.font="900 62px system-ui,sans-serif";o.fillText(score,W-170,by+104);
   if(frm!="none"){drawFrame(o,W,H,m)}else{
   o.textAlign="left";o.fillStyle="#fff";o.font="900 64px system-ui,sans-serif";o.fillText(B.name,m+10,1240);
   o.font="600 34px system-ui,sans-serif";o.fillText(B.event+"  ·  "+B.tagline,m+10,1292)}}
