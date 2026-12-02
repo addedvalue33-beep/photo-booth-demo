@@ -295,7 +295,7 @@ $("off").onclick=async()=>{show("offp");const o=$("obody");const L=m=>{o.innerHT
   for(const u of ["index.html","booth.html","mosaic.html","missions.html","pickup.html","brand.html","shared.js","base.css"]){try{await fetch(u+"?off=1");}catch(e){}}L("✓ Pages saved.");
   L(await loadJsq()?"✓ QR reader saved.":"✗ QR reader could not be loaded.");L(await loadQr()?"✓ QR code maker saved.":"✗ QR code maker could not be loaded.");
   L("Loading the pose model (a few MB)...");try{await loadPose();L("✓ Pose model saved.")}catch(e){L("✗ Pose model could not be loaded: "+e)}
-  const ks=await caches.keys();let n=0;for(const k of ks){n+=(await (await caches.open(k)).keys()).length}L("Cached files: "+n+". Reload the page once while online. After that the booth can start without internet. The hunt, pose, jump, collage, wheel and card games, the wall and the leaderboard then work offline; the page cannot be updated until it is online again.")};
+  const ks=await caches.keys();let n=0;for(const k of ks){n+=(await (await caches.open(k)).keys()).length}L("Cached files: "+n+". Reload this page once while online. Then switch the booth device to flight mode and test it before the event. The pages and the QR and pose scripts are saved, so the games should run offline. The page only updates when the booth is online again.")};
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&!$("play").classList.contains("hide")){stopAll();show("menu")}});
 window.__team=()=>team;
 applyLang();
