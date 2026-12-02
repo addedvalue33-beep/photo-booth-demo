@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bergquell (demo company website)</title><link rel="stylesheet" href="base.css"></head><body><div class="wrap">
-<div class="top"><div class="logo"><i>💧</i><span id="bn"></span></div><div class="ev">Demo company website</div></div>
-<div class="card"><h1>Pure water from the Swiss Alps</h1>
+<title>Demo company website</title><link rel="stylesheet" href="base.css"></head><body><div class="wrap">
+<div class="top"><div class="logo"><i id="ic"></i><span id="bn"></span></div><div class="ev">Demo company website</div></div>
+<div class="card"><h1 id="h"></h1>
 <p>This page stands in for the company's real website. Guests land here after the photo game, and the visit is counted as a click.</p>
-<p class="muted">Bergquell is a made-up brand for this demo.</p>
-<a class="btn gold" href="index.html">Back to the photo booth</a><a class="btn alt" href="stats.html">See event counts</a></div></div>
-<script src="shared.js"></script><script>document.getElementById("bn").textContent=BRAND.name</script></body></html>
+<p class="muted" id="mm"></p>
+<a class="btn gold" id="back" href="index.html">Back to the photo booth</a><a class="btn alt" href="stats.html">See event counts</a></div></div>
+<script src="shared.js"></script><script>const $=i=>document.getElementById(i);$("bn").textContent=BRAND.name;$("ic").textContent=BRAND.icon;$("h").textContent=THEME_KEY=="wedding"?"Welcome to Anna & Luca's wedding page":"Pure water from the Swiss Alps";$("mm").textContent=BRAND.name+" is a made-up name for this demo.";$("back").href="index.html?theme="+THEME_KEY</script></body></html>
