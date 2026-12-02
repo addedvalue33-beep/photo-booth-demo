@@ -20,7 +20,7 @@ input[type=text],textarea,input[type=email]{width:100%;font:inherit;font-size:16
 .sec{border-top:1px solid #e3eef4;margin-top:16px;padding-top:12px}.sec h2{font-size:18px;margin:0 0 6px}
 .lang{display:flex;gap:6px;justify-content:flex-end;margin:-6px 0 8px}.lang button{width:auto;margin:0;min-height:34px;padding:4px 10px;font-size:13px;border-radius:999px}
 .bars div{margin:8px 0}.bars i{display:block;height:12px;border-radius:6px;background:var(--c1)}
-.qr{display:flex;gap:12px;align-items:center}.qr img{width:130px;height:130px;image-rendering:pixelated;border:6px solid #fff;border-radius:6px;background:#fff}
+.qr{display:flex;gap:12px;align-items:center}.qr{flex-wrap:wrap}.qr img{width:250px;height:250px;image-rendering:pixelated;border:6px solid #fff;border-radius:6px;background:#fff}
 @media print{body{background:#fff}.top,.noprint,#bk{display:none!important}.card{box-shadow:none}}
 </style></head><body><div class="wrap">
 <div class="top noprint"><div class="logo"><i id="ic"></i><span id="nm"></span></div><div class="ev" id="ev"></div></div>
@@ -65,7 +65,7 @@ input[type=text],textarea,input[type=email]{width:100%;font:inherit;font-size:16
 <div class="card hide" id="stats"><h1>This booth's numbers</h1><p class="muted">Counted on this booth device only. Several booths would need a small server to add up.</p><div id="sbody"></div><button class="alt" id="sx">Back</button></div>
 <div class="card hide" id="offp"><h1>Offline use</h1><div id="obody" class="muted"></div><button class="alt" id="ox">Back</button></div>
 </div>
-<script src="shared.js"></script>
+<script src="shared.js?v=2"></script>
 <script>
 const $=id=>document.getElementById(id),B=BRAND,TH=THEME_KEY;
 /* ---- languages (guest-facing texts) ---- */
@@ -251,7 +251,7 @@ let wrot=0;
 function wheelLabels(){const t=$("wt");return (t?t.value:(jget(WK,null)||WD[TH]||["Prize 1","Prize 2","Try again","Prize 3"]).join("\n")).split("\n").map(s=>s.trim()).filter(Boolean).slice(0,8)}
 function drawWheel(){const c=$("wh"),x=c.getContext("2d"),L=wheelLabels(),n=Math.max(2,L.length),sg=2*Math.PI/n,cols=[B.c1,B.c2,B.accent,"#e0e7ec"];x.clearRect(0,0,360,360);x.save();x.translate(180,180);x.rotate(wrot);
   for(let i=0;i<n;i++){x.beginPath();x.moveTo(0,0);x.arc(0,0,165,-Math.PI/2+i*sg,-Math.PI/2+(i+1)*sg);x.closePath();x.fillStyle=cols[i%cols.length];if(n%cols.length==1&&i==n-1)x.fillStyle="#c9d3da";x.fill();x.strokeStyle="#fff";x.lineWidth=3;x.stroke();
-    x.save();x.rotate(-Math.PI/2+(i+.5)*sg);x.textAlign="right";x.fillStyle=(cols[i%cols.length]==B.accent||cols[i%cols.length]=="#e0e7ec"||cols[i%cols.length]=="#c9d3da")?"#222":"#fff";x.font="700 15px system-ui,sans-serif";let t=L[i]||"";while(x.measureText(t).width>110&&t.length>3)t=t.slice(0,-2);x.fillText(t,150,5);x.restore()}
+    x.save();x.rotate(-Math.PI/2+(i+.5)*sg);x.textAlign="right";x.fillStyle=(cols[i%cols.length]==B.accent||cols[i%cols.length]=="#e0e7ec"||cols[i%cols.length]=="#c9d3da")?"#222":"#fff";x.font="700 14px system-ui,sans-serif";let t=L[i]||"";const full=t;while(x.measureText(t).width>112&&t.length>3)t=t.slice(0,-1);if(t!=full)t=t.trim()+"…";x.fillText(t,152,5);x.restore()}
   x.restore();x.fillStyle="#fff";x.beginPath();x.arc(180,180,16,0,7);x.fill();x.fillStyle="#222";x.beginPath();x.moveTo(180,8);x.lineTo(168,-12+8);x.lineTo(192,-12+8);x.closePath();x.fill();x.beginPath();x.moveTo(180,22);x.lineTo(166,-4);x.lineTo(194,-4);x.closePath();x.fillStyle="#d1352b";x.fill()}
 function wheel(){openG("wheel",tr("Spin the wheel"),tr("Edit the prizes (one per line, up to 8), then spin. The booth takes a photo of the winner."),"Demo: skip the camera");$("go").textContent=tr("Spin!");
   $("ex").innerHTML='<canvas id="wh" width="360" height="360" style="width:100%;max-width:340px;display:block;margin:10px auto"></canvas><textarea id="wt" rows="6"></textarea>';$("wt").value=(jget(WK,null)||WD[TH]||["Prize 1","Prize 2","Try again","Prize 3"]).join("\n");$("wt").oninput=()=>{localStorage.setItem(WK,JSON.stringify(wheelLabels()));drawWheel()};wrot=0;drawWheel()}
