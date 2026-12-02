@@ -1,1 +1,3 @@
-# photo-booth-demo
+
+
+v6: occasion-specific layouts.
