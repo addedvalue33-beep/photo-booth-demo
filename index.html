@@ -17,6 +17,7 @@ input[type=range]{width:100%;margin:12px 0 0;height:34px}
 @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
 #out{width:100%;border-radius:18px;display:block;box-shadow:0 4px 16px rgba(0,0,0,.2)}
 .lab{font-weight:800;margin:14px 0 2px;font-size:15px}.chips.sm .chip{padding:9px 13px;min-height:40px;font-size:14px}.terms{font-size:12px;color:#51697a;line-height:1.4;margin:6px 0}
+.filebtn{display:inline-block;background:#e3eef5;color:#08283b;font-weight:700;padding:12px 16px;border-radius:14px;margin-top:6px;cursor:pointer}
 .link{background:none;color:#51697a;text-decoration:underline;font-size:14px;font-weight:600;min-height:44px;margin:4px 0 0}
 input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px solid #cfe0e9;border-radius:14px;margin-top:6px}
 </style></head><body><div class="wrap">
@@ -76,6 +77,16 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
   <div class="lab">Look</div><div class="chips" id="flt"></div>
   <div class="lab">Background <span id="segst" class="muted"></span></div><div class="chips" id="bgs"></div>
   <p class="muted" id="bgnote"></p>
+  <div class="lab">Frame</div><div class="chips" id="frm"></div>
+  <div id="fedit" class="hide">
+    <label class="lab" for="ft1">Names / title</label><input type="text" id="ft1" maxlength="40" autocomplete="off">
+    <label class="lab" for="ft2">Second line (date, place)</label><input type="text" id="ft2" maxlength="50" autocomplete="off">
+    <div class="lab">Logo <span class="muted">(placeholder shown until you add one)</span></div>
+    <label class="filebtn">Choose logo image<input id="flogo" type="file" accept="image/*" hidden></label>
+    <div class="lab">Small picture on the side <span class="muted">(optional)</span></div>
+    <label class="filebtn">Choose picture<input id="fpic" type="file" accept="image/*" hidden></label>
+    <button type="button" id="fpicx" class="link hide">Remove small picture</button>
+  </div>
   <button id="dl" class="gold">Save my picture</button>
   <div id="sv" class="muted" style="margin-top:6px"></div>
   <p id="perk" style="margin-top:18px;font-weight:700"></p>
@@ -247,7 +258,7 @@ function chipRow(el,list,get,set){el.innerHTML="";list.forEach(([id,l])=>{const 
   b.onclick=()=>{set(id);[...el.children].forEach(c=>c.classList.toggle("on",c.dataset.id===get()));render()};el.appendChild(b)});
   [...el.children].forEach(c=>c.classList.toggle("on",c.dataset.id===get()))}
 function initEdit(){
-  flt="natural";bgid="original";cache={};
+  flt="natural";bgid="original";cache={};frm=(THEME_KEY=="wedding")?"wedding":"logo";logoImg=null;picImg=null;$("fpicx").classList.add("hide");frameDefaults(frm);chipRow($("frm"),FRAMES,()=>frm,v=>{frm=v;frameDefaults(v)});
   base=document.createElement("canvas");base.width=EW;base.height=EH;const x=base.getContext("2d");
   const sc=Math.max(EW/photo.width,EH/photo.height);x.drawImage(photo,(EW-photo.width*sc)/2,(EH-photo.height*sc)/2,photo.width*sc,photo.height*sc);
   chipRow($("flt"),FILTERS,()=>flt,v=>flt=v);chipRow($("bgs"),BGS,()=>bgid,v=>{bgid=v;if(NEEDSEG.includes(v))needSeg()});
@@ -316,6 +327,40 @@ function applyLook(cv,f){
       edge[p]=Math.hypot(gx,gy)>150?1:0}
     for(let p=0,i=0;p<n;p++,i+=4){const l=lum[p];for(let k=0;k<3;k++){let v=l+(d[i+k]-l)*1.35;v=Math.round(v/48)*48+10;d[i+k]=clamp(v)}if(edge[p]){d[i]=d[i+1]=d[i+2]=25}}}
   x.putImageData(im,0,0)}
+
+const FRAMES=[["none","No frame"],["logo","Logo"],["wedding","Wedding"],["birthday","Birthday"]];
+let frm="logo",logoImg=null,picImg=null;
+function frameDefaults(k){const e=$("ft1"),f=$("ft2");
+  if(k=="logo"){e.value=B.name;f.value=B.event+" · "+B.tagline}
+  else if(k=="wedding"){e.value=(THEME_KEY=="wedding")?B.name:"Anna & Luca";f.value=(THEME_KEY=="wedding")?B.event:"14 June 2027"}
+  else if(k=="birthday"){e.value="Happy birthday, Marta!";f.value="Turning 40 · 12 May"}
+  $("fedit").classList.toggle("hide",k=="none")}
+function loadImg(inp,cb){const f=inp.files&&inp.files[0];if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{cb(i);render()};i.src=u}
+$("ft1").oninput=$("ft2").oninput=()=>render();
+$("flogo").onchange=e=>loadImg(e.target,i=>logoImg=i);
+$("fpic").onchange=e=>loadImg(e.target,i=>{picImg=i;$("fpicx").classList.remove("hide")});
+$("fpicx").onclick=()=>{picImg=null;$("fpic").value="";$("fpicx").classList.add("hide");render()};
+function fitText(o,t,font,maxw,size){do{o.font=font.replace("{s}",size);size-=2}while(o.measureText(t).width>maxw&&size>22);return}
+function circ(o,img,cx,cy,r){o.save();o.beginPath();o.arc(cx,cy,r,0,7);o.clip();const k=Math.max(2*r/img.width,2*r/img.height);o.drawImage(img,cx-img.width*k/2,cy-img.height*k/2,img.width*k,img.height*k);o.restore()}
+function drawFrame(o,W,H,m){
+  /* border around the photo */
+  o.lineWidth=14;o.strokeStyle=B.accent;o.beginPath();o.roundRect?o.roundRect(m,m,W-2*m,1080,36):o.rect(m,m,W-2*m,1080);o.stroke();
+  /* bottom panel */
+  const px=m,py=1150,pw=W-2*m,ph=160;
+  o.fillStyle="rgba(255,255,255,.96)";o.beginPath();o.roundRect?o.roundRect(px,py,pw,ph,28):o.rect(px,py,pw,ph);o.fill();
+  o.strokeStyle=B.accent;o.lineWidth=6;o.stroke();
+  const cy=py+ph/2,r=58;let lx=px+24+r,rx=px+pw-24-r,tx0=px+24,tx1=px+pw-24;
+  if(frm=="logo"||frm=="wedding"&&false){}
+  /* logo (left): own logo, or placeholder */
+  if(logoImg){circ(o,logoImg,lx,cy,r);o.strokeStyle=B.c1;o.lineWidth=4;o.beginPath();o.arc(lx,cy,r,0,7);o.stroke()}
+  else{o.fillStyle=B.c1;o.beginPath();o.arc(lx,cy,r,0,7);o.fill();o.textAlign="center";o.fillStyle="#fff";o.font="64px system-ui,sans-serif";o.fillText(B.icon,lx,cy+22);
+    o.font="700 16px system-ui,sans-serif";o.fillText("YOUR LOGO",lx,cy+r-8)}
+  tx0=lx+r+24;
+  if(picImg){circ(o,picImg,rx,cy,r);o.strokeStyle=B.accent;o.lineWidth=6;o.beginPath();o.arc(rx,cy,r,0,7);o.stroke();tx1=rx-r-24}
+  const cx=(tx0+tx1)/2,mw=tx1-tx0;o.textAlign="center";o.fillStyle=B.ink;
+  const orn=frm=="wedding"?"💍 ":frm=="birthday"?"🎂 ":"";
+  fitText(o,orn+$("ft1").value,"900 {s}px Georgia,serif",mw,frm=="logo"?56:62);o.fillText(orn+$("ft1").value,cx,cy-4);
+  fitText(o,$("ft2").value,"600 {s}px system-ui,sans-serif",mw,32);o.fillStyle=B.c1;o.fillText($("ft2").value,cx,cy+44);o.textAlign="left"}
 let layer=null;
 function render(){
   if(!base)return;const w=document.createElement("canvas");w.width=EW;w.height=EH;const x=w.getContext("2d");
@@ -337,12 +382,13 @@ function render(){
   o.fillStyle=B.accent;o.beginPath();o.roundRect?o.roundRect(W-300,m+ph-90,260,120,30):o.rect(W-300,m+ph-90,260,120);o.fill();
   o.fillStyle=B.ink;o.textAlign="center";o.font="800 28px system-ui,sans-serif";o.fillText("MY SCORE",W-170,m+ph-42);
   o.font="900 62px system-ui,sans-serif";o.fillText(score,W-170,m+ph+22);
+  if(frm!="none"){drawFrame(o,W,H,m)}else{
   o.textAlign="left";o.fillStyle="#fff";o.font="900 64px system-ui,sans-serif";o.fillText(B.name,m+10,1240);
-  o.font="600 34px system-ui,sans-serif";o.fillText(B.event+"  ·  "+B.tagline,m+10,1292)}
+  o.font="600 34px system-ui,sans-serif";o.fillText(B.event+"  ·  "+B.tagline,m+10,1292)}}
 
 $("dl").onclick=()=>{
   $("out").toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="photo-"+B.name.toLowerCase().replace(/[^a-z]+/g,"-")+".png";
-    document.body.appendChild(a);a.click();a.remove();STORE.add("download",{filter:flt,bg:bgid});
+    document.body.appendChild(a);a.click();a.remove();STORE.add("download",{filter:flt,bg:bgid,frame:frm});
     $("sv").textContent="Saved. On iPhone: if it opens as an image, press and hold it and choose Save to Photos."},"image/png")};
 $("site").onclick=()=>{STORE.add("click");setTimeout(()=>location.href=B.site,150)};
 $("again").onclick=()=>{age="";photo=null;face=null;seg=null;segP=null;[...$("ages").children].forEach(c=>c.classList.remove("on"));$("sv").textContent="";show("s-photo");startCam()};
