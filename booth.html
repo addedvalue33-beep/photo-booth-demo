@@ -1,0 +1,158 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Booth games</title><link rel="stylesheet" href="base.css">
+<style>
+.wrap{max-width:560px}
+.gm{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;color:var(--ink);border:2px solid #d5e4ec;margin:10px 0 0;font-weight:700}
+.gm span.e{font-size:32px}.gm small{display:block;font-weight:400;color:#51697a;font-size:13px}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/3}
+.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage video{transform:scaleX(-1)}.stage canvas.ov{transform:scaleX(-1)}
+.big{position:absolute;left:0;right:0;top:40%;text-align:center;color:#fff;font-size:72px;font-weight:900;text-shadow:0 3px 12px rgba(0,0,0,.7);pointer-events:none}
+.tag{position:absolute;left:8px;right:8px;top:8px;background:rgba(0,0,0,.55);color:#fff;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px;text-align:center}
+.nocam{position:absolute;inset:0;display:grid;place-items:center;color:#fff;text-align:center;padding:20px;font-size:14px;background:#12303f}
+.trk{position:relative;height:34px;background:#e3eef4;border-radius:17px;margin:12px 0;overflow:hidden}
+.zn{position:absolute;top:0;bottom:0;left:40%;width:20%;background:#7fd99a}.mk{position:absolute;top:3px;width:28px;height:28px;border-radius:50%;background:var(--c1);margin-left:-14px}
+.it{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #e3eef4;font-size:15px}.it:first-child{border-top:0}.it.f{color:#1d9b54;font-weight:700}
+.pr{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.pr div{text-align:center;border:1px dashed #999;border-radius:10px;padding:8px;font-size:13px}.pr img{width:100%}
+#cv{width:100%;border-radius:16px;display:block}
+@media print{body{background:#fff}.top,.noprint,#bk{display:none!important}.card{box-shadow:none}}
+</style></head><body><div class="wrap">
+<div class="top noprint"><div class="logo"><i id="ic"></i><span id="nm"></span></div><div class="ev" id="ev"></div></div>
+
+<div class="card" id="menu"><h1>Booth games</h1><p class="muted">Pick a game. The booth camera plays along and takes your picture. Every picture can join the mosaic wall and win points for your team.</p>
+<div class="chips" id="teams"></div>
+<button class="gm" data-g="hunt"><span class="e">🔎</span><span>Hidden-object hunt<small id="d1"></small></span></button>
+<button class="gm" data-g="pose"><span class="e">🕺</span><span>Pose challenge<small>Copy the pose on screen. The booth checks it.</small></span></button>
+<button class="gm" data-g="jump"><span class="e">🦘</span><span>Jump timing game<small>Jump when the marker hits the green zone.</small></span></button>
+<a class="btn alt" id="lw" href="mosaic.html">Mosaic wall</a><a class="btn alt" id="ll" href="missions.html#board">Team leaderboard</a><button class="alt" id="pc">Print the hunt codes</button>
+<p class="muted" id="cn"></p></div>
+
+<div class="card hide" id="play"><h1 id="pt"></h1><p class="muted" id="pd"></p>
+<div class="stage" id="st"><video id="v" playsinline muted autoplay></video><canvas class="ov" id="ov"></canvas><div class="tag hide" id="tg"></div><div class="big" id="bg"></div><div class="nocam hide" id="nc"></div></div>
+<div id="ex"></div>
+<button id="go" class="gold">Start</button><button id="sim" class="alt"></button><button id="bk" class="alt">Back to games</button></div>
+
+<div class="card hide" id="res"><h1 id="rt"></h1><canvas id="cv" width="480" height="600"></canvas>
+<label class="chk"><input type="checkbox" id="wl"><span>Show my picture on the event's mosaic wall (small tile, you can untick to remove it).</span></label>
+<button class="gold" id="dl">Save my picture</button><button class="alt" id="again">Play another game</button><p class="muted" id="rn"></p></div>
+
+<div class="card hide" id="codes"><h1>Hunt codes</h1><p class="muted">Print this page, cut out the codes and hide each one with an item around the venue. The booth camera scans them.</p><div class="pr" id="pr"></div><button class="gold noprint" onclick="print()">Print</button><button class="alt noprint" id="cb">Back</button></div>
+</div>
+<script src="shared.js"></script>
+<script>
+const $=id=>document.getElementById(id),B=BRAND,TH=THEME_KEY;
+$("ic").textContent=B.icon;$("nm").textContent=B.name;$("ev").textContent=B.event||"";
+$("lw").href="mosaic.html?theme="+TH;$("ll").href="missions.html?theme="+TH+"#board";
+const HS={wedding:["Wedding rings","Bouquet","Guest book pen","Dance shoes","Champagne cork","Top hat"],birthday:["Birthday hat","Candle","Present bow","Balloon","Party horn","Confetti pack"],company:["Water bottle","Team lanyard","Notebook","Coffee cup","Mountain postcard","Product sample"],fair:["Stand flyer","Giveaway pen","Product sample","Lanyard","Tote bag","Sticker"]};
+const HL=HS[TH]||["Red object","Blue object","Round object","Soft object","Shiny object","Tiny object"];
+$("d1").textContent="Find a hidden item ("+HL.length+" around the venue), scan its code at the booth.";
+const TEAMS=["Blue","Gold","Green","Red"],MY="pbdemo.booth.team."+TH,TK="pbdemo.tiles.v1",MK="pbdemo.missions.v1",FK="pbdemo.hunt2."+TH;
+let team=localStorage.getItem(MY)||"";
+function teams(){const t=$("teams");t.innerHTML="";["No team"].concat(TEAMS.map(x=>"Team "+x)).forEach((n,i)=>{const b=document.createElement("button");const v=i?TEAMS[i-1]:"";b.className="chip"+(team==v?" on":"");b.textContent=n;b.onclick=()=>{team=v;localStorage.setItem(MY,v);teams()};t.appendChild(b)})}
+teams();
+const show=id=>["menu","play","res","codes"].forEach(k=>$(k).classList.toggle("hide",k!=id));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* camera */
+let stream=null,camOk=false,loop=null,game=null,token=0;const vid=$("v");
+async function cam(){stopCam();try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:960},height:{ideal:720}},audio:false})}catch(e){try{stream=await navigator.mediaDevices.getUserMedia({video:true})}catch(e2){stream=null}}
+  if(!stream){camOk=false;return false}vid.srcObject=stream;try{await vid.play()}catch(e){}for(let i=0;i<40&&!vid.videoWidth;i++)await wait(100);camOk=!!vid.videoWidth;return camOk}
+function stopCam(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;vid.srcObject=null;camOk=false}
+function stopAll(){token++;if(loop)cancelAnimationFrame(loop);loop=null;stopCam()}
+function noCam(){$("nc").classList.remove("hide");$("nc").innerHTML="The booth camera did not start (permission or no camera). Allow the camera in the browser, or use the demo button below to play without it."}
+function snap(){const c=document.createElement("canvas");c.width=c.height=480;const x=c.getContext("2d");
+  if(camOk&&vid.videoWidth){const m=Math.min(vid.videoWidth,vid.videoHeight);x.save();x.translate(480,0);x.scale(-1,1);x.drawImage(vid,(vid.videoWidth-m)/2,(vid.videoHeight-m)/2,m,m,0,0,480,480);x.restore()}
+  else{x.fillStyle="#9fd8e8";x.fillRect(0,0,480,480);x.fillStyle="#2f5d73";x.beginPath();x.ellipse(240,520,190,160,0,0,7);x.fill();x.fillStyle="#f2c9a5";x.beginPath();x.arc(240,220,110,0,7);x.fill();x.fillStyle="#6b4423";x.beginPath();x.arc(240,200,114,Math.PI,0);x.fill();x.fillStyle="#222";x.fillRect(200,225,16,16);x.fillRect(264,225,16,16);x.strokeStyle="#a0522d";x.lineWidth=8;x.beginPath();x.arc(240,270,36,.2,Math.PI-.2);x.stroke()}
+  return c}
+async function countdown(){for(const n of ["3","2","1"]){$("bg").textContent=n;await wait(800)}$("bg").textContent="📸";await wait(250);const c=snap();$("bg").textContent="";return c}
+/* common start */
+function open(g,t,d,simLabel){stopAll();game=g;show("play");$("pt").textContent=t;$("pd").textContent=d;$("ex").innerHTML="";$("tg").classList.add("hide");$("bg").textContent="";$("nc").classList.add("hide");$("go").classList.remove("hide");$("go").textContent="Start";$("sim").textContent=simLabel;$("ov").getContext("2d").clearRect(0,0,$("ov").width,$("ov").height)}
+document.querySelectorAll(".gm").forEach(b=>b.onclick=()=>({hunt:hunt,pose:pose,jump:jump})[b.dataset.g]());
+$("bk").onclick=()=>{stopAll();show("menu")};$("again").onclick=$("bk").onclick;
+function tag(s){const t=$("tg");t.textContent=s;t.classList.toggle("hide",!s)}
+/* result */
+let rc=null,gid=null;
+function result(title,pts,line,c,gname){stopAll();show("res");$("rt").textContent=title;gid="bg"+Date.now();rc=c;
+  const cv=$("cv"),x=cv.getContext("2d");x.fillStyle=B.c1;x.fillRect(0,0,480,600);const g=x.createLinearGradient(0,0,480,600);g.addColorStop(0,B.c1);g.addColorStop(1,B.c2);x.fillStyle=g;x.fillRect(0,0,480,600);
+  x.drawImage(c,0,0,480,480);x.lineWidth=14;x.strokeStyle=B.accent;x.strokeRect(7,7,466,466);
+  x.fillStyle="#fff";x.font="800 26px system-ui,sans-serif";x.textAlign="left";x.fillText(B.icon+" "+B.name,20,526);x.font="600 18px system-ui,sans-serif";x.fillText(gname+" · "+line,20,560);x.textAlign="right";x.font="800 40px system-ui,sans-serif";x.fillStyle=B.accent;x.fillText(pts+" pts",462,572);
+  $("wl").checked=false;
+  if(team&&pts>0){try{const a=JSON.parse(localStorage.getItem(MK)||"[]");a.push({theme:TH,team,mi:-1,pts,t:Date.now(),booth:gname});localStorage.setItem(MK,JSON.stringify(a))}catch(e){}}
+  $("rn").textContent=(team?"Team "+team+" gets "+pts+" points. ":"No team chosen, so no team points. ")+"The picture stays on this booth device unless you save it or tick the wall box."}
+$("wl").onchange=e=>{try{let a=JSON.parse(localStorage.getItem(TK)||"[]").filter(t=>t.id!==gid);if(e.target.checked){const c=document.createElement("canvas");c.width=c.height=64;c.getContext("2d").drawImage(rc,0,0,64,64);a.push({id:gid,t:Date.now(),theme:TH,d:c.toDataURL("image/jpeg",.8)})}localStorage.setItem(TK,JSON.stringify(a))}catch(x){}};
+$("dl").onclick=()=>{$("cv").toBlob(b=>{const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="booth-picture.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)})};
+/* ===== 1. hidden object hunt: QR code on the item ===== */
+let found=[];try{found=JSON.parse(localStorage.getItem(FK)||"[]")}catch(e){}
+const code=i=>"PBHUNT:"+TH+":"+i;
+function listH(){$("ex").innerHTML=HL.map((n,i)=>'<div class="it'+(found.includes(i)?" f":"")+'"><span>'+(found.includes(i)?"✓ ":"")+n+'</span><span>'+(found.includes(i)?"found":"hidden")+'</span></div>').join("")}
+let jsq=null;function loadJsq(){return new Promise(r=>{if(window.jsQR)return r(true);const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js";s.onload=()=>r(!!window.jsQR);s.onerror=()=>r(false);document.head.appendChild(s)})}
+const BD=("BarcodeDetector" in window)?new BarcodeDetector({formats:["qr_code"]}):null;
+async function decode(src){ // src: canvas or video; returns text or ""
+  try{if(BD){const r=await BD.detect(src);if(r.length)return r[0].rawValue}}catch(e){}
+  if(window.jsQR){const w=src.videoWidth||src.width,h=src.videoHeight||src.height;if(!w)return"";const c=decode.c||(decode.c=document.createElement("canvas"));c.width=Math.min(w,640);c.height=Math.round(c.width*h/w);const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(src,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height),r=jsQR(d.data,c.width,c.height);return r?r.data:""}
+  return""}
+window.__decode=decode;
+async function hunt(){open("hunt","Hidden-object hunt","Somebody hid "+HL.length+" items around the venue, each with a code on it. Bring one to the booth and hold the code up to the camera.","Demo: pretend to scan an item");$("go").textContent="Start scanning";listH();
+  if(found.length==HL.length){$("pd").textContent="You found everything. Scan again to play for fun."}}
+async function scanTurn(i,c){ // item recognised
+  if(!found.includes(i)){found.push(i);localStorage.setItem(FK,JSON.stringify(found))}listH();tag("Found: "+HL[i]+"!");
+  await wait(1200);tag("Hold it up. Photo in...");const p=await countdown();result("You found it!",50,HL[i],p,"Hidden-object hunt")}
+$("go").onclick=async()=>{ if(game=="hunt"){const my=++token;$("go").classList.add("hide");$("nc").classList.add("hide");tag("Starting camera...");const ok=await cam();if(!ok){tag("");noCam();$("go").classList.remove("hide");return}
+    await loadJsq();tag("Hold the item's code in front of the camera");
+    const step=async()=>{if(my!=token)return;const t=await decode(vid);const m=/^PBHUNT:([a-z]+):(\d+)$/.exec(t||"");
+      if(m&&m[1]==TH&&+m[2]<HL.length){token++;stopLoopOnly();scanTurn(+m[2]);return}else if(m){tag("That code is for another event or occasion.")}
+      loop=setTimeout?requestAnimationFrame(()=>setTimeout(step,150)):0};step()}
+  else if(game=="pose")poseStart();else if(game=="jump")jumpStart()};
+function stopLoopOnly(){if(loop)cancelAnimationFrame(loop);loop=null}
+$("sim").onclick=async()=>{if(game=="hunt"){stopLoopOnly();token++;const i=found.length<HL.length?[...Array(HL.length).keys()].find(k=>!found.includes(k)):0;$("go").classList.add("hide");scanTurn(i)}
+  else if(game=="pose"){poseSim=true}else if(game=="jump"){jumpSim=true}};
+/* print codes */
+$("pc").onclick=()=>{show("codes");const go=()=>{const p=$("pr");p.innerHTML="";HL.forEach((n,i)=>{const q=qrcode(0,"M");q.addData(code(i));q.make();const d=document.createElement("div");d.innerHTML='<img src="'+q.createDataURL(6)+'"><b>'+n+'</b><br><small>'+code(i)+'</small>';p.appendChild(d)})};
+  if(window.qrcode)return go();const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";s.onload=go;s.onerror=()=>{$("pr").textContent="Could not load the code generator. Check the internet connection."};document.head.appendChild(s)};
+$("cb").onclick=()=>show("menu");
+/* ===== 2. pose challenge: MediaPipe pose landmarker ===== */
+let landmarker=null,poseSim=false;
+const V="0.10.14";
+async function loadPose(){if(landmarker)return landmarker;const m=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@"+V+"/vision_bundle.mjs");
+  const fs=await m.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@"+V+"/wasm");const mk=d=>m.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",delegate:d},runningMode:"VIDEO",numPoses:1});
+  try{landmarker=await mk("GPU")}catch(e){landmarker=await mk("CPU")}return landmarker}
+const POSES=[{n:"Both hands up",e:"🙌",ok:L=>vis(L,[0,15,16])&&L[15].y<L[0].y-.03&&L[16].y<L[0].y-.03},
+ {n:"T-pose: arms out wide",e:"🤸",ok:L=>{if(!vis(L,[11,12,15,16]))return false;const sw=Math.abs(L[11].x-L[12].x),lo=Math.min(L[11].x,L[12].x),hi=Math.max(L[11].x,L[12].x),w1=L[15].x,w2=L[16].x;return Math.abs(L[15].y-L[11].y)<.12&&Math.abs(L[16].y-L[12].y)<.12&&(Math.min(w1,w2)<lo-.8*sw)&&(Math.max(w1,w2)>hi+.8*sw)}},
+ {n:"One hand up, one down",e:"🙋",ok:L=>{if(!vis(L,[0,11,12,15,16]))return false;const a=L[15].y<L[0].y-.03,b=L[16].y<L[0].y-.03,sh=(L[11].y+L[12].y)/2;return (a!=b)&&(a?L[16].y>sh:L[15].y>sh)}},
+ {n:"Hands on your head",e:"🤪",ok:L=>vis(L,[0,15,16])&&Math.abs(L[15].x-L[0].x)<.15&&Math.abs(L[16].x-L[0].x)<.15&&L[15].y<L[0].y+.02&&L[16].y<L[0].y+.02&&L[15].y>L[0].y-.2}];
+function vis(L,ix){return ix.every(i=>L[i]&&(L[i].visibility==null||L[i].visibility>.5))}
+window.__poses=POSES;
+async function poseStart(){const my=++token;$("go").classList.add("hide");$("nc").classList.add("hide");tag("Starting camera and pose model...");poseSim=false;
+  const ok=await cam();if(!ok){tag("");noCam()}
+  let lm=null;if(ok){try{lm=await loadPose()}catch(e){tag("The pose model could not load (internet?). Use the demo button.");lm=null}}
+  const order=POSES.map((p,i)=>i).sort(()=>Math.random()-.5).slice(0,3);let total=0,last=null;
+  for(let r=0;r<3;r++){if(my!=token)return;const P=POSES[order[r]];$("ex").innerHTML='<h1 style="text-align:center;font-size:40px;margin:10px 0 0">'+P.e+'</h1><p style="text-align:center;font-weight:800;font-size:20px">Round '+(r+1)+' of 3: '+P.n+'</p>';
+    const t0=performance.now();let hold=0,done=false;poseSim=false;
+    while(!done&&my==token){const el=(performance.now()-t0)/1000;if(el>12){tag("Time is up for this one");await wait(900);break}
+      tag("Strike the pose and hold it ("+Math.max(0,Math.ceil(12-el))+"s)");
+      let hit=poseSim;if(lm&&camOk&&!hit){try{const res=lm.detectForVideo(vid,performance.now());const L=res.landmarks&&res.landmarks[0];drawL(L);hit=!!L&&P.ok(L)}catch(e){}}
+      if(hit){hold+=1}else hold=0;if(hold>=8){const pts=Math.max(40,100-Math.round(el*5));total+=pts;last=snap();tag("Got it! +"+pts);await wait(900);done=true}
+      await wait(100)}}
+  if(my!=token)return;tag("");const p=last||snap();result("Pose challenge done",total,"3 poses",p,"Pose challenge")}
+function drawL(L){const c=$("ov"),x=c.getContext("2d");c.width=c.clientWidth||640;c.height=c.clientHeight||480;x.clearRect(0,0,c.width,c.height);if(!L)return;
+  const vw=vid.videoWidth,vh=vid.videoHeight,s=Math.max(c.width/vw,c.height/vh),ox=(c.width-vw*s)/2,oy=(c.height-vh*s)/2;x.fillStyle=B.accent;[0,11,12,13,14,15,16].forEach(i=>{const p=L[i];x.beginPath();x.arc(ox+p.x*vw*s,oy+p.y*vh*s,7,0,7);x.fill()})}
+/* ===== 3. jump timing game: motion from the camera ===== */
+let jumpSim=false;
+async function jumpStart(){const my=++token;$("go").classList.add("hide");$("nc").classList.add("hide");jumpSim=false;tag("Starting camera...");const ok=await cam();if(!ok){tag("");noCam()}
+  $("ex").innerHTML='<div class="trk"><div class="zn"></div><div class="mk" id="mk" style="left:0"></div></div>';
+  const sm=document.createElement("canvas");sm.width=48;sm.height=36;const sx=sm.getContext("2d",{willReadFrequently:true});let prev=null;
+  const energy=()=>{if(!ok||!vid.videoWidth)return{e:0,cy:.5};sx.drawImage(vid,0,0,48,36);const d=sx.getImageData(0,0,48,36).data;let n=0,sy=0;const g=new Float32Array(48*36);for(let i=0;i<g.length;i++){g[i]=(d[i*4]+d[i*4+1]+d[i*4+2])/3}
+    if(prev){for(let i=0;i<g.length;i++)if(Math.abs(g[i]-prev[i])>28){n++;sy+=Math.floor(i/48)}}prev=g;return{e:n/g.length,cy:n?sy/n/36:.5}};
+  // calm baseline
+  tag("Stand still for a moment...");let base=0,bn=0;for(let i=0;i<12;i++){const r=energy();if(i>3){base+=r.e;bn++}await wait(100)}base=base/Math.max(1,bn);const thr=Math.max(.07,base*4);
+  let total=0,best=null,bestS=-1;
+  for(let r=0;r<3;r++){if(my!=token)return;tag("Round "+(r+1)+" of 3: jump when the marker is in the green zone");const mk=$("mk"),w=$("ex").firstChild.clientWidth;
+    const t0=performance.now(),per=1800+r*-250;let jumped=false;jumpSim=false;let cool=0;
+    while(my==token&&performance.now()-t0<per*3&&!jumped){const ph=((performance.now()-t0)%per)/per,pos=ph<.5?ph*2:2-ph*2;mk.style.left=(pos*100)+"%";
+      const q=energy();const hit=jumpSim||(q.e>thr&&performance.now()-t0>600);
+      if(hit){jumped=true;const d=Math.abs(pos-.5);const pts=Math.max(0,Math.round(100-d*320));total+=pts;const s=snap();if(pts>bestS){bestS=pts;best=s}tag(pts>=80?"Perfect timing! +"+pts:pts>=40?"Good! +"+pts:"Too early or late: +"+pts);await wait(1100)}
+      await wait(40)}
+    if(!jumped){tag("No jump seen");await wait(900)}}
+  if(my!=token)return;tag("");const p=best||snap();result("Jump game done",total,"3 jumps",p,"Jump timing game")}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&!$("play").classList.contains("hide")){stopAll();show("menu")}});
+window.__team=()=>team;
+</script></body></html>
