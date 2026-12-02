@@ -18,18 +18,26 @@ input[type=range]{width:100%;margin:12px 0 0;height:34px}
 #out{width:100%;border-radius:18px;display:block;box-shadow:0 4px 16px rgba(0,0,0,.2)}
 .lab{font-weight:800;margin:14px 0 2px;font-size:15px}.chips.sm .chip{padding:9px 13px;min-height:40px;font-size:14px}.terms{font-size:12px;color:#51697a;line-height:1.4;margin:6px 0}
 .filebtn{display:inline-block;background:#e3eef5;color:#08283b;font-weight:700;padding:12px 16px;border-radius:14px;margin-top:6px;cursor:pointer}
+.occ{display:grid;grid-template-columns:1fr 1fr;gap:10px}.occ button{display:flex;flex-direction:column;align-items:center;gap:4px;background:#e3eef5;color:#08283b;font-weight:800;padding:16px 6px;border-radius:18px;font-size:16px;min-height:96px}.occ button i{font-style:normal;font-size:34px}
 .link{background:none;color:#51697a;text-decoration:underline;font-size:14px;font-weight:600;min-height:44px;margin:4px 0 0}
 input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px solid #cfe0e9;border-radius:14px;margin-top:6px}
 </style></head><body><div class="wrap">
 <div class="top"><div class="logo"><i id="ic"></i><span id="bn"></span></div><div class="ev" id="ev"></div></div>
 
-<section class="card" id="s-photo">
+<section class="card hide" id="s-occ">
+  <h1 style="font-size:24px">What are we celebrating?</h1>
+  <p class="muted" style="margin-bottom:12px">Pick an occasion. It sets the look, the frame and the texts. You can change everything later.</p>
+  <div class="occ" id="occg"></div>
+</section>
+
+<section class="card hide" id="s-photo">
   <div class="steps"><b class="on"></b><b></b><b></b><b></b></div>
   <h1 id="h-start" style="font-size:22px"></h1>
   <p class="muted" style="margin-bottom:10px">Smile! Your face becomes the player in a short game, and you can win <span id="prz"></span>.</p>
   <div id="cam"><video id="vid" playsinline muted autoplay></video><div id="count" class="hide"></div></div>
   <button id="snap" class="gold">Take photo</button>
   <button id="pick" class="alt">Use a photo from my phone</button>
+  <button id="chocc" class="link">Change occasion</button>
   <button id="sample" class="alt hide">Use a sample picture</button>
   <input id="file" type="file" accept="image/*" capture="user" class="hide">
   <p class="muted" id="camnote" style="margin-top:10px">Your photo stays on your phone and is not uploaded.</p>
@@ -113,8 +121,11 @@ $("terms").textContent="Draw terms (demo): one entry per person, winner chosen a
   const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=a;
   b.onclick=()=>{age=(age===a?"":a);[...$("ages").children].forEach(c=>c.classList.toggle("on",c.textContent===age))};
   $("ages").appendChild(b)});
-const SECS=["s-photo","s-crop","s-game","s-draw","s-result"];
+const SECS=["s-occ","s-photo","s-crop","s-game","s-draw","s-result"];
 function show(id){SECS.forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo(0,0)}
+const OCC=[["company","🏢","Company event"],["fair","🏪","Trade fair"],["birthday","🎂","Birthday"],["wedding","💍","Wedding"],["party","🎉","Party"],["graduation","🎓","Graduation"],["other","⭐","Other"]];
+OCC.forEach(([k,e,l])=>{const b=document.createElement("button");b.type="button";b.innerHTML="<i>"+e+"</i>"+l;b.onclick=()=>{STORE.add("occasion",{occ:k});location.href="index.html?theme="+k};$("occg").appendChild(b)});
+$("chocc").onclick=()=>{try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}location.href="index.html"};
 /* 1. photo */
 async function startCam(){
   $("snap").classList.remove("hide");
@@ -258,7 +269,7 @@ function chipRow(el,list,get,set){el.innerHTML="";list.forEach(([id,l])=>{const 
   b.onclick=()=>{set(id);[...el.children].forEach(c=>c.classList.toggle("on",c.dataset.id===get()));render()};el.appendChild(b)});
   [...el.children].forEach(c=>c.classList.toggle("on",c.dataset.id===get()))}
 function initEdit(){
-  flt="natural";bgid="original";cache={};frm=(THEME_KEY=="wedding")?"wedding":"logo";logoImg=null;picImg=null;$("fpicx").classList.add("hide");frameDefaults(frm);chipRow($("frm"),FRAMES,()=>frm,v=>{frm=v;frameDefaults(v)});
+  flt="natural";bgid="original";cache={};frm=B.frame||"logo";logoImg=null;picImg=null;$("fpicx").classList.add("hide");frameDefaults(frm);chipRow($("frm"),FRAMES,()=>frm,v=>{frm=v;frameDefaults(v)});
   base=document.createElement("canvas");base.width=EW;base.height=EH;const x=base.getContext("2d");
   const sc=Math.max(EW/photo.width,EH/photo.height);x.drawImage(photo,(EW-photo.width*sc)/2,(EH-photo.height*sc)/2,photo.width*sc,photo.height*sc);
   chipRow($("flt"),FILTERS,()=>flt,v=>flt=v);chipRow($("bgs"),BGS,()=>bgid,v=>{bgid=v;if(NEEDSEG.includes(v))needSeg()});
@@ -331,9 +342,8 @@ function applyLook(cv,f){
 const FRAMES=[["none","No frame"],["logo","Logo"],["wedding","Wedding"],["birthday","Birthday"]];
 let frm="logo",logoImg=null,picImg=null;
 function frameDefaults(k){const e=$("ft1"),f=$("ft2");
-  if(k=="logo"){e.value=B.name;f.value=B.event+" · "+B.tagline}
-  else if(k=="wedding"){e.value=(THEME_KEY=="wedding")?B.name:"Anna & Luca";f.value=(THEME_KEY=="wedding")?B.event:"14 June 2027"}
-  else if(k=="birthday"){e.value="Happy birthday, Marta!";f.value="Turning 40 · 12 May"}
+  const D={logo:[B.name,B.event+" · "+B.tagline],wedding:["Anna & Luca","14 June 2027"],birthday:["Happy birthday, Marta!","Turning 40 · 12 May"]};
+  const d=(k==B.frame)?[B.f1,B.f2]:D[k];if(d){e.value=d[0];f.value=d[1]}
   $("fedit").classList.toggle("hide",k=="none")}
 function loadImg(inp,cb){const f=inp.files&&inp.files[0];if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{cb(i);render()};i.src=u}
 $("ft1").oninput=$("ft2").oninput=()=>render();
@@ -393,5 +403,5 @@ $("dl").onclick=()=>{
     $("sv").textContent="Saved. On iPhone: if it opens as an image, press and hold it and choose Save to Photos."},"image/png")};
 $("site").onclick=()=>{STORE.add("click");setTimeout(()=>location.href=B.site,150)};
 $("again").onclick=()=>{age="";photo=null;face=null;seg=null;segP=null;[...$("ages").children].forEach(c=>c.classList.remove("on"));$("sv").textContent="";show("s-photo");startCam()};
-startCam();
+if(new URLSearchParams(location.search).get("theme")){show("s-photo");startCam()}else{document.querySelector(".top").classList.add("hide");show("s-occ")}
 </script></body></html>
