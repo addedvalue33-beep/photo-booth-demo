@@ -12,7 +12,8 @@
 <div class="k"><b id="n-f">0</b><span>Fact cards read</span></div>
 <div class="k"><b id="n-s">0</b><span>Prize draw entries</span></div>
 <div class="k"><b id="n-d">0</b><span>Pictures saved</span></div>
-<div class="k"><b id="n-c">0</b><span>Website visits</span></div></div>
+<div class="k"><b id="n-c">0</b><span>Website visits</span></div>
+<div class="k"><b id="n-e">0</b><span>Pictures with filter or background</span></div></div>
 <b>Age group (self-reported, optional)</b><div id="bars" style="margin-top:6px"></div>
 <p class="muted" id="cov"></p>
 <button id="ex" class="alt">Show example event data</button>
@@ -24,13 +25,13 @@
 <script src="shared.js"></script><script>
 const $=id=>document.getElementById(id);$("bn").textContent=BRAND.name;$("ic").textContent=BRAND.icon;$("ev").textContent=BRAND.event;$("back").href="index.html?theme="+THEME_KEY;
 const AGES=["Under 18","18-24","25-34","35-44","45-54","55+","Prefer not to say"];
-const EXAMPLE={p:184,g:171,avg:186,f:742,s:57,d:131,c:62,age:{"Under 18":6,"18-24":31,"25-34":52,"35-44":38,"45-54":19,"55+":8,"Prefer not to say":9}};
-function real(){const a=STORE.all(),r={p:0,g:0,avg:0,f:0,s:0,d:0,c:0,age:{}};let sum=0;a.forEach(e=>{
-  if(e.type=="participant"){r.p++;if(e.age)r.age[e.age]=(r.age[e.age]||0)+1}else if(e.type=="game"){r.g++;sum+=e.score}
-  else if(e.type=="fact")r.f++;else if(e.type=="download")r.d++;else if(e.type=="signup")r.s++;else if(e.type=="click")r.c++});
+const EXAMPLE={p:184,g:171,avg:186,f:742,s:57,d:131,c:62,e:88,age:{"Under 18":6,"18-24":31,"25-34":52,"35-44":38,"45-54":19,"55+":8,"Prefer not to say":9}};
+function real(){const a=STORE.all(),r={p:0,g:0,avg:0,f:0,s:0,d:0,c:0,e:0,age:{}};let sum=0;a.forEach(e=>{
+  if(e.type=="participant")r.p++;else if(e.type=="age")r.age[e.age]=(r.age[e.age]||0)+1;else if(e.type=="game"){r.g++;sum+=e.score}
+  else if(e.type=="fact")r.f++;else if(e.type=="download"){r.d++;if((e.filter&&e.filter!="natural")||(e.bg&&e.bg!="original"))r.e++}else if(e.type=="signup")r.s++;else if(e.type=="click")r.c++});
   r.avg=r.g?Math.round(sum/r.g):0;return r}
 function draw(d,ex){
-  $("n-p").textContent=d.p;$("n-g").textContent=d.avg;$("n-f").textContent=d.f;$("n-s").textContent=d.s;$("n-d").textContent=d.d;$("n-c").textContent=d.c;
+  $("n-p").textContent=d.p;$("n-g").textContent=d.avg;$("n-f").textContent=d.f;$("n-s").textContent=d.s;$("n-d").textContent=d.d;$("n-c").textContent=d.c;$("n-e").textContent=d.e;
   $("mode").textContent=ex?"EXAMPLE DATA (made up)":"LIVE: this device only";
   const tot=Object.values(d.age).reduce((a,b)=>a+b,0),mx=Math.max(1,...Object.values(d.age));
   $("bars").innerHTML=AGES.map(a=>{const n=d.age[a]||0;return `<div class="bar"><em>${a}</em><i style="width:${Math.round(n/mx*100)}%;min-width:${n?4:0}px"></i><span>${n}</span></div>`}).join("");
