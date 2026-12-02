@@ -22,15 +22,15 @@ body{background:#05080c;color:#fff}
 <script src="shared.js"></script>
 <script>
 const $=id=>document.getElementById(id),B=BRAND,KEY="pbdemo.tiles.v1";
-const COLS=48,ROWS=27,CW=20,CH=20;
+const COLS=64,ROWS=36,CW=15,CH=15;
 $("t").textContent=B.name+" mosaic wall";$("back").href="index.html?theme="+THEME_KEY;
 $("n").textContent="Each guest who ticks the box adds a small tile of their picture. Together the tiles form the logo, tinted in the brand colours. Single-device demo: tiles are stored in this browser only, so the wall shows pictures taken on this device. A real event wall needs a small server so every phone can send its tile to the screen.";
 function all(){try{return JSON.parse(localStorage.getItem(KEY)||"[]").filter(t=>t.theme==THEME_KEY)}catch(e){return[]}}
 function logoMask(){ /* the logo = brand icon above the name, drawn big, sampled to a grid */
   const c=document.createElement("canvas");c.width=COLS*10;c.height=ROWS*10;const x=c.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,c.width,c.height);
   x.fillStyle="#fff";x.textAlign="center";x.textBaseline="middle";
-  x.font="150px system-ui,'Apple Color Emoji','Segoe UI Emoji',sans-serif";x.fillText(B.icon,c.width/2,92);
-  let name=B.name,fs=118;do{x.font="900 "+fs+"px Georgia,serif";fs-=4}while(x.measureText(name).width>c.width*.9&&fs>30);x.fillText(name,c.width/2,215);
+  x.font="190px system-ui,'Apple Color Emoji','Segoe UI Emoji',sans-serif";x.fillText(B.icon,c.width/2,105);
+  let name=B.name,fs=170;do{x.font="900 "+fs+"px Georgia,serif";fs-=4}while(x.measureText(name).width>c.width*.94&&fs>30);x.fillText(name,c.width/2,285);
   const d=x.getImageData(0,0,c.width,c.height).data,m=[];
   for(let r=0;r<ROWS;r++)for(let q=0;q<COLS;q++){let s=0,n=0;for(let y=0;y<10;y+=3)for(let xx=0;xx<10;xx+=3){const i=((r*10+y)*c.width+q*10+xx)*4;s+=(d[i]+d[i+1]+d[i+2])/3;n++}m.push(s/n>110)}
   return {m,c}}
@@ -51,7 +51,10 @@ function draw(t){
   $("cnt").textContent=t.length?t.length+" guest"+(t.length>1?"s":"")+" on the wall":"No pictures yet";
   if(!t.length){x.fillStyle="#fff";x.font="700 28px system-ui,sans-serif";x.textAlign="center";x.fillText("Waiting for the first guest…",480,270)}}
 function ovl(){const x=$("ov").getContext("2d");x.clearRect(0,0,960,540);x.fillStyle="rgba(5,8,12,.82)";x.fillRect(0,0,960,540);
-  const s=LM.c;x.drawImage(s,0,0,960,540);x.globalCompositeOperation="source-in";const g=x.createLinearGradient(0,0,960,540);g.addColorStop(0,B.accent);g.addColorStop(1,"#fff");x.fillStyle=g;x.fillRect(0,0,960,540);x.globalCompositeOperation="source-over"}
+  const t=document.createElement("canvas");t.width=960;t.height=540;const u=t.getContext("2d");u.drawImage(LM.c,0,0,960,540);
+  const im=u.getImageData(0,0,960,540),d=im.data;for(let i=0;i<d.length;i+=4){const l=(d[i]+d[i+1]+d[i+2])/3;d[i]=d[i+1]=d[i+2]=255;d[i+3]=l>110?255:0}u.putImageData(im,0,0);
+  u.globalCompositeOperation="source-in";const g=u.createLinearGradient(0,0,960,540);g.addColorStop(0,B.accent);g.addColorStop(1,"#fff");u.fillStyle=g;u.fillRect(0,0,960,540);
+  x.drawImage(t,0,0)}
 function refresh(){load(t=>draw(t))}
 refresh();ovl();setInterval(refresh,2000);addEventListener("storage",refresh);
 $("rev").onclick=()=>{const o=$("ov");o.classList.toggle("on");$("rev").textContent=o.classList.contains("on")?"Hide the logo":"Reveal the logo"};
