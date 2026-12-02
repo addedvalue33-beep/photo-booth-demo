@@ -161,13 +161,13 @@ $("cok").onclick=()=>{
 const GW=360,GH=480,gc=$("gc"),g=gc.getContext("2d");g.scale(2,2);
 let P,items,run=false,over=false,inv=0,paused=false,tleft,last=0,pops,lives,factIdx,target=null,chomp=0,raf=0,hurt=0;
 function startGame(){
-  score=0;eaten=0;factsRead=0;lives=3;factIdx=0;tleft=B.gameSeconds;pops=[];
+  score=0;eaten=0;factsRead=0;lives=5;factIdx=0;tleft=B.gameSeconds;pops=[];lives=5;
   P={x:GW/2,y:GH/2,r:31,dx:0,dy:-1,sp:105};items=[];target=null;
   for(let i=0;i<5;i++)spawn("food");for(let i=0;i<3;i++)spawn("mine");spawn("fact");
   $("sc").textContent=0;$("tm").textContent=tleft;hearts();
   $("ghint").textContent="Touch and drag: your face follows your finger and keeps moving. Eat "+B.foods.join(" ")+" and the glowing ⭐ bites to learn something. Avoid "+B.mine+".";
   $("fact").classList.add("hide");$("fok").onclick=factOk;show("s-game");run=true;paused=false;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
-function hearts(){$("lives").textContent="❤️".repeat(Math.max(0,lives))+"🖤".repeat(Math.max(0,3-lives))}
+function hearts(){$("lives").textContent="❤️".repeat(Math.max(0,lives))+"🖤".repeat(Math.max(0,5-lives))}
 function spawn(kind){
   let x,y,t=0;do{x=30+Math.random()*(GW-60);y=40+Math.random()*(GH-80);t++}while(Math.hypot(x-P.x,y-P.y)<110&&t<30);
   const it={kind,x,y,r:kind=="fact"?22:18,e:kind=="mine"?B.mine:kind=="fact"?"⭐":B.foods[Math.floor(Math.random()*B.foods.length)],ph:Math.random()*6};
