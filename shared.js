@@ -47,6 +47,7 @@ window.THEMES = {
   graduation: {"name": "Class of 2027", "tagline": "Graduation day", "event": "Uni Bern · 27 June 2027", "icon": "🎓", "c1": "#1e3a8a", "c2": "#3b82f6", "accent": "#fde68a", "ink": "#0f1f4d", "foods": ["🎓", "📜", "⭐", "🥂"], "mine": "📚", "bg1": "#0f1f4d", "bg2": "#1e3a8a", "factsTitle": "Class facts", "facts": ["The class of 2027 has 212 graduates (made-up demo fact).", "The longest thesis had 311 pages.", "Most popular study spot: the library window seat.", "The class drank an estimated 40,000 coffees (demo fact).", "Three couples met in this class.", "Tip: group photo is at 16:00 on the main steps."], "prize": "a book voucher worth CHF 100", "perk": "Show this screen at the garden for a free drink.", "organiser": "Class of 2027 committee (made-up demo)", "frame": "logo", "f1": "Class of 2027", "f2": "Uni Bern · 27 June 2027", "site": "company.html?theme=graduation", "siteLabel": "graduation.example", "gameSeconds": 45},
   other: {"name": "My Event", "tagline": "Add your own title", "event": "Date and place", "icon": "⭐", "c1": "#374151", "c2": "#6b7280", "accent": "#fcd34d", "ink": "#111827", "foods": ["⭐", "🎈", "🍀", "🎁"], "mine": "🪨", "bg1": "#111827", "bg2": "#374151", "factsTitle": "Fun facts", "facts": ["This is a demo fact: you can write your own about the event.", "Replace these with facts guests will enjoy.", "Keep each fact to one or two sentences.", "Facts pop up when a guest eats a star in the game.", "Six facts fit the game, more can be added.", "Tip: add the schedule or a secret hint as the last fact."], "prize": "a surprise prize", "perk": "Show this screen at the host for a small gift.", "organiser": "Your event (made-up demo)", "frame": "logo", "f1": "My Event", "f2": "Date and place", "site": "company.html?theme=other", "siteLabel": "other.example", "gameSeconds": 45}
 };
+try{const cu=JSON.parse(localStorage.getItem('pbdemo.custom')||'null');if(cu){THEMES.custom=Object.assign({},THEMES[cu.base]||THEMES.company,cu.o||{})}}catch(e){}
 (function () {
   const q = new URLSearchParams(location.search).get("theme");
   const key = (q && THEMES[q]) ? q : (sessionStorage.getItem("pbtheme") || "company");
@@ -65,3 +66,7 @@ window.STORE = {
   },
   clear() { try { localStorage.removeItem(this.key); } catch (e) {} }
 };
+
+if (BRAND.logo) document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".logo i").forEach(i => { i.textContent = ""; i.style.background = "#fff"; i.style.overflow = "hidden"; i.innerHTML = '<img alt="" style="width:100%;height:100%;object-fit:contain" src="' + BRAND.logo + '">'; });
+});
