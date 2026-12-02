@@ -28,6 +28,7 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
   <h1 style="font-size:24px">What are we celebrating?</h1>
   <p class="muted" style="margin-bottom:12px">Pick an occasion. It sets the look, the frame and the texts. You can change everything later.</p>
   <div class="occ" id="occg"></div>
+  <a class="btn gold" href="booth.html?theme=company" style="margin-top:14px">🎮 Event games at the booth</a>
 </section>
 
 <section class="card hide" id="s-photo">
@@ -39,7 +40,7 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
   <button id="pick" class="alt">Choose from gallery</button>
   <button id="camapp" class="alt hide">Take photo with the phone's camera app</button>
   <button id="retry" class="alt hide">Try the live camera again</button>
-  <button id="chocc" class="link">Change occasion</button>
+  <button id="chocc" class="link">Change occasion</button><a class="btn alt" id="evg" href="booth.html">🎮 Event games at the booth</a>
   <button id="sample" class="alt hide">Use a sample picture</button>
   <input id="file" type="file" accept="image/*" class="hide">
   <input id="file2" type="file" accept="image/*" capture="user" class="hide">
@@ -131,7 +132,7 @@ const SECS=["s-occ","s-photo","s-crop","s-game","s-draw","s-result"];
 function show(id){SECS.forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo(0,0)}
 const OCC=[["company","🏢","Company event"],["fair","🏪","Trade fair"],["birthday","🎂","Birthday"],["wedding","💍","Wedding"],["party","🎉","Party"],["graduation","🎓","Graduation"],["other","⭐","Other"]];
 OCC.forEach(([k,e,l])=>{const b=document.createElement("button");b.type="button";b.innerHTML="<i>"+e+"</i>"+l;b.onclick=()=>{STORE.add("occasion",{occ:k});location.href="index.html?theme="+k};$("occg").appendChild(b)});
-$("chocc").onclick=()=>{try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}location.href="index.html"};
+$("evg").href="booth.html?theme="+THEME_KEY;$("chocc").onclick=()=>{try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}location.href="index.html"};
 /* 1. photo */
 let camTry=0,picking=false;
 function camFail(msg){stopCam();$("snap").classList.add("hide");$("camapp").classList.remove("hide");$("retry").classList.remove("hide");$("sample").classList.remove("hide");$("camnote").textContent=msg}
