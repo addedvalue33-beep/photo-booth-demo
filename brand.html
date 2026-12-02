@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Branding preview</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#eef3f6;color:#12303f}.w{max-width:1200px;margin:0 auto;padding:16px}
+h1{margin:0 0 4px}.g{display:grid;grid-template-columns:320px 1fr;gap:18px}@media(max-width:900px){.g{grid-template-columns:1fr}}
+.f{background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 14px rgba(0,0,0,.08)}label{display:block;font-size:13px;font-weight:700;margin:10px 0 3px}
+input[type=text],select{width:100%;font:inherit;padding:9px;border:2px solid #cfe0e9;border-radius:10px}input[type=color]{width:100%;height:40px;border:2px solid #cfe0e9;border-radius:10px;padding:2px}
+.r3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px;background:#0b5d8a;color:#fff;width:100%;margin-top:12px;cursor:pointer}button.a{background:#e3eef4;color:#12303f}
+.p{display:flex;gap:14px;flex-wrap:wrap}.p figure{margin:0}.p iframe{width:320px;height:620px;border:6px solid #12303f;border-radius:26px;background:#fff}.p figcaption{text-align:center;font-size:13px;margin-top:4px}
+.m{font-size:12px;color:#51697a;margin-top:10px;line-height:1.5}img.lg{width:48px;height:48px;object-fit:contain;vertical-align:middle;background:#eee;border-radius:50%}
+</style></head><body><div class="w"><h1>Branding preview</h1><p class="m">Set the client's look, then check the booth screens before the event. Everything stays in this browser.</p>
+<div class="g"><div class="f">
+<label>Company or event name</label><input type="text" id="name"><label>Tagline</label><input type="text" id="tag"><label>Event line (date, place)</label><input type="text" id="ev">
+<label>Occasion (sets texts, games and layout)</label><select id="base"><option value="company">Company event</option><option value="fair">Trade fair</option><option value="birthday">Birthday</option><option value="wedding">Wedding</option><option value="party">Party</option><option value="graduation">Graduation</option><option value="other">Other</option></select>
+<label>Emoji icon (used where no logo fits, e.g. mosaic wall)</label><input type="text" id="icon" maxlength="4">
+<label>Logo image (optional, stays on this device)</label><input type="file" id="logo" accept="image/*"><div id="lp" class="m"></div>
+<div class="r3"><div><label>Main</label><input type="color" id="c1"></div><div><label>Second</label><input type="color" id="c2"></div><div><label>Accent</label><input type="color" id="ac"></div></div>
+<button id="ap">Update preview</button><button class="a" id="rs">Reset to the sample company</button>
+<p class="m">Limits: the logo image shows in the page headers. The mosaic wall still draws the emoji icon and the name. Fonts are fixed in this demo.</p></div>
+<div class="p"><figure><iframe id="f1"></iframe><figcaption>Photo booth start</figcaption></figure><figure><iframe id="f2"></iframe><figcaption>Booth games</figcaption></figure></div></div></div>
+<script src="shared.js"></script>
+<script>
+const $=id=>document.getElementById(id);let logo="";
+function dark(h){const n=parseInt(h.slice(1),16),f=.28;return"#"+[n>>16&255,n>>8&255,n&255].map(v=>Math.round(v*f).toString(16).padStart(2,"0")).join("")}
+function load(){let cu=null;try{cu=JSON.parse(localStorage.getItem("pbdemo.custom")||"null")}catch(e){}const b=THEMES[(cu&&cu.base)||"company"],o=Object.assign({},b,cu&&cu.o||{});
+ $("base").value=(cu&&cu.base)||"company";$("name").value=o.name;$("tag").value=o.tagline;$("ev").value=o.event;$("icon").value=o.icon;$("c1").value=o.c1;$("c2").value=o.c2;$("ac").value=o.accent;logo=o.logo||"";$("lp").innerHTML=logo?'<img class="lg" src="'+logo+'"> logo set':"no logo set"}
+function save(){const base=$("base").value;localStorage.setItem("pbdemo.custom",JSON.stringify({base,o:{name:$("name").value,tagline:$("tag").value,event:$("ev").value,icon:$("icon").value||"⭐",c1:$("c1").value,c2:$("c2").value,accent:$("ac").value,ink:dark($("c1").value),logo}}));
+ $("f1").src="index.html?theme=custom&t="+Date.now();$("f2").src="booth.html?theme=custom&t="+Date.now()}
+$("ap").onclick=save;$("rs").onclick=()=>{localStorage.removeItem("pbdemo.custom");location.reload()};
+$("base").onchange=()=>{const b=THEMES[$("base").value];$("name").value=b.name;$("tag").value=b.tagline;$("ev").value=b.event;$("icon").value=b.icon;$("c1").value=b.c1;$("c2").value=b.c2;$("ac").value=b.accent;save()};
+$("logo").onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d"),s=Math.min(128/i.width,128/i.height);x.drawImage(i,(128-i.width*s)/2,(128-i.height*s)/2,i.width*s,i.height*s);logo=c.toDataURL("image/png");$("lp").innerHTML='<img class="lg" src="'+logo+'"> logo set';URL.revokeObjectURL(u);save()};i.src=u};
+load();save();
+</script></body></html>
