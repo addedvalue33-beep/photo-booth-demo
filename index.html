@@ -95,6 +95,8 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
     <label class="filebtn">Choose picture<input id="fpic" type="file" accept="image/*" hidden></label>
     <button type="button" id="fpicx" class="link hide">Remove small picture</button></div>
   </div>
+  <label class="chk"><input type="checkbox" id="mz"><span>Show my picture on the event's mosaic wall (a small tile). Untick to remove it.</span></label>
+  <a id="mzlink" class="link" style="display:block" target="_blank">Open the mosaic wall</a>
   <button id="dl" class="gold">Save my picture</button>
   <div id="sv" class="muted" style="margin-top:6px"></div>
   <p id="perk" style="margin-top:18px;font-weight:700"></p>
@@ -268,7 +270,14 @@ const NEEDSEG=["studio","blur","brand","alps","beach","space","party","disco"];
 function chipRow(el,list,get,set){el.innerHTML="";list.forEach(([id,l])=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=l;b.dataset.id=id;
   b.onclick=()=>{set(id);[...el.children].forEach(c=>c.classList.toggle("on",c.dataset.id===get()));render()};el.appendChild(b)});
   [...el.children].forEach(c=>c.classList.toggle("on",c.dataset.id===get()))}
-function initEdit(){
+let gid=Date.now();const TK="pbdemo.tiles.v1";
+function tl(){try{return JSON.parse(localStorage.getItem(TK)||"[]")}catch(e){return[]}}
+function savetl(a){try{localStorage.setItem(TK,JSON.stringify(a))}catch(e){}}
+function addTile(){const c=document.createElement("canvas");c.width=c.height=64;c.getContext("2d").drawImage(base,80,50,560,560,0,0,64,64);
+  const a=tl().filter(t=>t.id!==gid);a.push({id:gid,t:Date.now(),theme:THEME_KEY,d:c.toDataURL("image/jpeg",.8)});savetl(a);STORE.add("tile")}
+function removeTile(){savetl(tl().filter(t=>t.id!==gid))}
+$("mz").onchange=e=>{e.target.checked?addTile():removeTile()};$("mzlink").href="mosaic.html?theme="+THEME_KEY;
+function initEdit(){gid=Date.now();$("mz").checked=false;
   flt="natural";bgid="original";cache={};logoImg=null;picImg=null;$("fpicx").classList.add("hide");frameDefaults();
   base=document.createElement("canvas");base.width=EW;base.height=EH;const x=base.getContext("2d");
   x.fillStyle="#fff";x.fillRect(0,0,EW,EH);const sc=Math.max(EW/photo.width,EH/photo.height);x.drawImage(photo,(EW-photo.width*sc)/2,(EH-photo.height*sc)/2,photo.width*sc,photo.height*sc);
@@ -412,6 +421,6 @@ $("dl").onclick=()=>{
     document.body.appendChild(a);a.click();a.remove();STORE.add("download",{filter:flt,bg:bgid,frame:O.lay});
     $("sv").textContent="Saved. On iPhone: if it opens as an image, press and hold it and choose Save to Photos."},"image/png")};
 $("site").onclick=()=>{STORE.add("click");setTimeout(()=>location.href=B.site,150)};
-$("again").onclick=()=>{age="";photo=null;face=null;seg=null;segP=null;[...$("ages").children].forEach(c=>c.classList.remove("on"));$("sv").textContent="";show("s-photo");startCam()};
+$("again").onclick=()=>{$("mz").checked=false;age="";photo=null;face=null;seg=null;segP=null;[...$("ages").children].forEach(c=>c.classList.remove("on"));$("sv").textContent="";show("s-photo");startCam()};
 if(new URLSearchParams(location.search).get("theme")){show("s-photo");startCam()}else{document.querySelector(".top").classList.add("hide");show("s-occ")}
 </script></body></html>
