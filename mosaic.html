@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mosaic wall</title><link rel="stylesheet" href="base.css">
+<style>
+body{background:#05080c;color:#fff}
+.stage{max-width:1100px;margin:0 auto;padding:14px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.head h1{font-size:22px;margin:0}.head span{color:#9fb3c0;font-size:14px}
+.cv{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;margin:10px 0}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%}
+#ov{opacity:0;transition:opacity 2.4s ease}
+#ov.on{opacity:1}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+.bar button{width:auto;flex:1 1 140px;min-height:46px;padding:10px 14px}
+.bar a{color:#9fb3c0;font-size:13px;align-self:center;text-decoration:underline}
+.note{color:#9fb3c0;font-size:12px;margin-top:10px;line-height:1.5}
+</style></head><body><div class="stage">
+<div class="head"><h1 id="t">Mosaic wall</h1><span id="cnt"></span></div>
+<div class="cv"><canvas id="mz" width="960" height="540"></canvas><canvas id="ov" width="960" height="540"></canvas></div>
+<div class="bar"><button id="rev" class="gold">Reveal the logo</button><button id="demo" class="alt">Add 40 demo guests</button><button id="clr" class="alt">Clear wall</button><a id="back" href="index.html">Back to the photo booth</a></div>
+<p class="note" id="n"></p>
+</div>
+<script src="shared.js"></script>
+<script>
+const $=id=>document.getElementById(id),B=BRAND,KEY="pbdemo.tiles.v1";
+const COLS=48,ROWS=27,CW=20,CH=20;
+$("t").textContent=B.name+" mosaic wall";$("back").href="index.html?theme="+THEME_KEY;
+$("n").textContent="Each guest who ticks the box adds a small tile of their picture. Together the tiles form the logo, tinted in the brand colours. Single-device demo: tiles are stored in this browser only, so the wall shows pictures taken on this device. A real event wall needs a small server so every phone can send its tile to the screen.";
+function all(){try{return JSON.parse(localStorage.getItem(KEY)||"[]").filter(t=>t.theme==THEME_KEY)}catch(e){return[]}}
+function logoMask(){ /* the logo = brand icon above the name, drawn big, sampled to a grid */
+  const c=document.createElement("canvas");c.width=COLS*10;c.height=ROWS*10;const x=c.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,c.width,c.height);
+  x.fillStyle="#fff";x.textAlign="center";x.textBaseline="middle";
+  x.font="150px system-ui,'Apple Color Emoji','Segoe UI Emoji',sans-serif";x.fillText(B.icon,c.width/2,92);
+  let name=B.name,fs=118;do{x.font="900 "+fs+"px Georgia,serif";fs-=4}while(x.measureText(name).width>c.width*.9&&fs>30);x.fillText(name,c.width/2,215);
+  const d=x.getImageData(0,0,c.width,c.height).data,m=[];
+  for(let r=0;r<ROWS;r++)for(let q=0;q<COLS;q++){let s=0,n=0;for(let y=0;y<10;y+=3)for(let xx=0;xx<10;xx+=3){const i=((r*10+y)*c.width+q*10+xx)*4;s+=(d[i]+d[i+1]+d[i+2])/3;n++}m.push(s/n>110)}
+  return {m,c}}
+const LM=logoMask();
+const imgs=[];let loadedFor="";
+function load(cb){const t=all();const sig=t.map(a=>a.id).join();if(sig===loadedFor&&imgs.length===t.length)return cb(t);loadedFor=sig;imgs.length=0;let k=0;
+  if(!t.length)return cb(t);t.forEach((a,i)=>{const im=new Image();im.onload=im.onerror=()=>{imgs[i]=im;if(++k==t.length)cb(t)};im.src=a.d})}
+function draw(t){
+  const x=$("mz").getContext("2d");x.fillStyle="#05080c";x.fillRect(0,0,960,540);
+  const lg=x.createLinearGradient(0,0,960,540);lg.addColorStop(0,B.accent);lg.addColorStop(1,B.c2);
+  for(let r=0;r<ROWS;r++)for(let q=0;q<COLS;q++){
+    const on=LM.m[r*COLS+q],px=q*CW,py=r*CH;
+    if(t.length){const im=imgs[(r*COLS+q*7+r*3)%t.length];if(im&&im.width){x.globalAlpha=on?1:.55;x.drawImage(im,px,py,CW,CH)}}
+    x.globalAlpha=1;
+    if(on){x.globalCompositeOperation="multiply";x.fillStyle=(q+r)%2?B.c2:B.accent;x.globalAlpha=.78;x.fillRect(px,py,CW,CH);x.globalCompositeOperation="source-over";x.globalAlpha=.18;x.fillStyle="#fff";x.fillRect(px,py,CW,CH)}
+    else{x.fillStyle="#05080c";x.globalAlpha=.86;x.fillRect(px,py,CW,CH)}
+    x.globalAlpha=1;x.strokeStyle="rgba(0,0,0,.35)";x.strokeRect(px+.5,py+.5,CW-1,CH-1)}
+  $("cnt").textContent=t.length?t.length+" guest"+(t.length>1?"s":"")+" on the wall":"No pictures yet";
+  if(!t.length){x.fillStyle="#fff";x.font="700 28px system-ui,sans-serif";x.textAlign="center";x.fillText("Waiting for the first guest…",480,270)}}
+function ovl(){const x=$("ov").getContext("2d");x.clearRect(0,0,960,540);x.fillStyle="rgba(5,8,12,.82)";x.fillRect(0,0,960,540);
+  const s=LM.c;x.drawImage(s,0,0,960,540);x.globalCompositeOperation="source-in";const g=x.createLinearGradient(0,0,960,540);g.addColorStop(0,B.accent);g.addColorStop(1,"#fff");x.fillStyle=g;x.fillRect(0,0,960,540);x.globalCompositeOperation="source-over"}
+function refresh(){load(t=>draw(t))}
+refresh();ovl();setInterval(refresh,2000);addEventListener("storage",refresh);
+$("rev").onclick=()=>{const o=$("ov");o.classList.toggle("on");$("rev").textContent=o.classList.contains("on")?"Hide the logo":"Reveal the logo"};
+$("clr").onclick=()=>{if(!confirm("Remove all pictures from this demo wall?"))return;try{const a=JSON.parse(localStorage.getItem(KEY)||"[]").filter(t=>t.theme!=THEME_KEY);localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}refresh()};
+$("demo").onclick=()=>{ /* synthetic cartoon faces, clearly fake demo guests */
+  const a=JSON.parse(localStorage.getItem(KEY)||"[]"),skin=["#f2c9a5","#e0ac84","#c68642","#8d5524","#ffdbb4"],hair=["#2b1b12","#6b4423","#c9a227","#111","#a52a2a"],bgs=["#9fd8e8","#f6e7c1","#d9c2f0","#b7e4c7","#ffd6a5"];
+  for(let i=0;i<40;i++){const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d");
+    x.fillStyle=bgs[i%5];x.fillRect(0,0,64,64);x.fillStyle="#2f5d73";x.beginPath();x.ellipse(32,70,26,22,0,0,7);x.fill();
+    x.fillStyle=skin[(i*3)%5];x.beginPath();x.arc(32,30,15,0,7);x.fill();x.fillStyle=hair[(i*7)%5];x.beginPath();x.arc(32,26,16,Math.PI,0);x.fill();
+    x.fillStyle="#222";x.fillRect(26,32,3,3);x.fillRect(36,32,3,3);x.strokeStyle="#a0522d";x.beginPath();x.arc(32,38,5,.2,Math.PI-.2);x.stroke();
+    a.push({id:"demo"+Date.now()+i,t:Date.now(),theme:THEME_KEY,d:c.toDataURL("image/jpeg",.8),demo:1})}
+  try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}refresh()};
+</script></body></html>
