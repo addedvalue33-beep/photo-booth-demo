@@ -226,7 +226,7 @@ $("zoom").oninput=e=>{zoom=e.target.value/100;drawCrop()};
 $("cretake").onclick=()=>{photo=null;show("s-photo");startCam()};
 $("cok").onclick=()=>{
   face=document.createElement("canvas");face.width=face.height=160;cropTo(face.getContext("2d"),160);
-  STORE.add("participant");if(THEME_KEY=="fair"){hubShow()}else startGame()};
+  STORE.add("participant");if(THEME_KEY=="fair"){hubSave();hubShow()}else startGame()};
 $("cskip").onclick=()=>{face=document.createElement("canvas");face.width=face.height=160;cropTo(face.getContext("2d"),160);STORE.add("participant");
   score=250;eaten=0;factsRead=0;STORE.add("game",{score});finishGame()};
 
@@ -240,6 +240,12 @@ function lbShow(el,me){const a=lbGet().slice(0,5);el.innerHTML="";if(!a.length){
   a.forEach((r,i)=>{const li=document.createElement("li");li.textContent="Guest "+(String(r.id).slice(-3))+": "+r.s;if(r.id===me)li.className="me";el.appendChild(li)});
   if(!window.FXC)return;Promise.resolve(lbPend).then(()=>FXC.top(EVT(),5)).then(rows=>{if(!rows||!rows.length)return;el.innerHTML="";let mk=false;
     rows.forEach(r=>{const li=document.createElement("li");li.textContent=r.name+": "+r.score;if(!mk&&me&&lbLast&&r.name==="Guest "+String(lbLast.id).slice(-3)&&r.score===lbLast.s){li.className="me";mk=true}el.appendChild(li)})}).catch(()=>{})}
+/* keep the guest's photo for this visit, so "Play another game" in a booth game returns to this hub */
+function hubSave(){try{const k=Math.min(1,1000/Math.max(photo.width,photo.height)),c=document.createElement("canvas");c.width=Math.round(photo.width*k);c.height=Math.round(photo.height*k);c.getContext("2d").drawImage(photo,0,0,c.width,c.height);
+  sessionStorage.setItem("fx.hub.photo",c.toDataURL("image/jpeg",.85));sessionStorage.setItem("fx.hub.face",face.toDataURL("image/jpeg",.9))}catch(e){}}
+function hubRestore(cb){try{const p=sessionStorage.getItem("fx.hub.photo"),f=sessionStorage.getItem("fx.hub.face");if(!p||!f)return cb(false);
+  const ip=new Image(),jf=new Image();let n=0;const done=()=>{if(++n<2)return;photo=ip;face=document.createElement("canvas");face.width=face.height=160;face.getContext("2d").drawImage(jf,0,0,160,160);cb(true)};
+  ip.onload=done;jf.onload=done;ip.onerror=jf.onerror=()=>cb(false);ip.src=p;jf.src=f}catch(e){cb(false)}}
 let lastLb=0;
 function hubShow(){lbShow($("hlb"),lastLb);show("s-hub")}
 $("hh").onclick=()=>{flt="hero";result(false)};
@@ -507,5 +513,7 @@ $("dl").onclick=()=>{
     $("sv").textContent="Saved. On iPhone: if it opens as an image, press and hold it and choose Save to Photos."},"image/png")};
 $("site").onclick=()=>{STORE.add("click");setTimeout(()=>location.href=B.site,150)};
 $("again").onclick=()=>{$("mz").checked=false;age="";photo=null;face=null;seg=null;segP=null;[...$("ages").children].forEach(c=>c.classList.remove("on"));$("sv").textContent="";show("s-photo");startCam()};
-if(new URLSearchParams(location.search).get("theme")){show("s-photo");startCam()}else{document.querySelector(".top").classList.add("hide");show("s-occ")}
+if(new URLSearchParams(location.search).get("theme")){
+  const goPhoto=()=>{show("s-photo");startCam()};
+  if(THEME_KEY=="fair"&&new URLSearchParams(location.search).get("hub")==="1")hubRestore(ok=>{if(ok)hubShow();else goPhoto()});else goPhoto()}else{document.querySelector(".top").classList.add("hide");show("s-occ")}
 </script><script src="flash.js"></script></body></html>
