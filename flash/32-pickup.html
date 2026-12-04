@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pick up your picture</title><link rel="stylesheet" href="base.css"></head><body><div class="wrap"><div class="card" style="text-align:center">
+<h1>Your picture</h1><canvas id="c" width="280" height="280" style="width:100%;max-width:280px;border-radius:14px;background:#e3eef4"></canvas>
+<p class="muted" id="m"></p><p class="muted">Demo only. This page shows the tiny preview that is stored inside the QR code itself, so it works without a server. A real booth would put the full picture on a private download page and the QR would link to it (this needs hosting).</p>
+<a class="btn gold" id="d" href="#" download="booth-preview.png">Save this preview</a></div></div>
+<script>
+const h=location.hash.slice(1),c=document.getElementById("c"),x=c.getContext("2d");
+if(h&&h!="demo"){const i=new Image();i.onload=()=>{x.imageSmoothingEnabled=true;x.drawImage(i,0,0,280,280);document.getElementById("d").href=c.toDataURL("image/png");document.getElementById("m").textContent="Preview, 56 px."};i.onerror=()=>{document.getElementById("m").textContent="This code could not be read."};i.src="data:image/jpeg;base64,"+h}
+else{document.getElementById("m").textContent="This demo code carries no picture.";document.getElementById("d").style.display="none"}
+</script></body></html>
