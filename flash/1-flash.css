@@ -1,0 +1,33 @@
+/* Flash Experience premium dark skin: applies on every page that loads this file */
+:root{--fx-bg:#0b0d14;--fx-card:#151826;--fx-line:#262b3f;--fx-txt:#eef0f7;--fx-mut:#9aa3bd}
+html,body{background:var(--fx-bg)!important;color:var(--fx-txt)}
+body{background:radial-gradient(1200px 600px at 50% -10%,#1d2340 0%,var(--fx-bg) 60%)!important}
+.card{background:var(--fx-card)!important;color:var(--fx-txt);border:1px solid var(--fx-line);box-shadow:0 18px 50px rgba(0,0,0,.5)!important}
+.muted,.terms{color:var(--fx-mut)!important}
+h1{letter-spacing:.2px}
+button,.btn{background:#242a44;color:var(--fx-txt)}
+button.alt,.btn.alt,.chip,.occ button,.filebtn{background:#1d2237!important;color:var(--fx-txt)!important;border:1px solid var(--fx-line)}
+button.gold{background:var(--accent)!important;color:#1a1300!important;border:0}
+.chip.on{background:var(--c1)!important;color:#fff!important;border-color:transparent}
+.link{color:var(--fx-mut)!important;background:none!important;border:0!important}
+input[type=text],input[type=email]{background:#0f1220;color:var(--fx-txt);border-color:var(--fx-line)!important}
+label.chk{color:var(--fx-mut)}
+.steps b{background:#2a3050}.steps b.on{background:var(--accent)}
+#fact .c{background:var(--fx-card)!important;color:var(--fx-txt)}
+.top{color:var(--fx-txt)}
+/* language bar */
+#fxlang{display:flex;gap:6px;justify-content:center;margin:0 0 12px}
+#fxlang button{width:auto;margin:0;min-height:36px;padding:6px 14px;font-size:14px;border-radius:999px;background:#1d2237;color:var(--fx-mut);border:1px solid var(--fx-line)}
+#fxlang button.on{background:var(--accent);color:#1a1300;border-color:transparent}
+/* print dialog */
+#fxprint{position:fixed;inset:0;z-index:50;background:rgba(5,6,12,.88);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
+#fxprint .box{background:var(--fx-card);border:1px solid var(--fx-line);border-radius:22px;padding:18px;max-width:440px;width:100%;max-height:100%;overflow:auto}
+#fxprint canvas{width:100%;max-height:52vh;object-fit:contain;display:block;background:#333;border-radius:10px;margin:10px 0}
+#fxprint .row{display:flex;gap:8px}#fxprint .row button{margin:6px 0 0}
+#fxpsheet{display:none}
+@media print{
+ @page{size:4in 6in;margin:0}
+ body>*:not(#fxpsheet){display:none!important}
+ body{background:#fff!important}
+ #fxpsheet{display:block!important}#fxpsheet img{width:4in;height:6in;display:block}
+}
