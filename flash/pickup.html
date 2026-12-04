@@ -1,9 +1,15 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pick up your picture</title><link rel="stylesheet" href="base.css"></head><body><div class="wrap"><div class="card" style="text-align:center">
-<h1>Your picture</h1><canvas id="c" width="280" height="280" style="width:100%;max-width:280px;border-radius:14px;background:#e3eef4"></canvas>
-<p class="muted" id="m"></p><p class="muted">Demo only. This page shows the tiny preview that is stored inside the QR code itself, so it works without a server. A real booth would put the full picture on a private download page and the QR would link to it (this needs hosting).</p>
-<a class="btn gold" id="d" href="#" download="booth-preview.png">Save this preview</a></div></div>
+<h1>Your picture</h1><img id="im" alt="Your picture" style="display:none;width:100%;max-width:360px;border-radius:14px;background:#e3eef4"><canvas id="c" width="280" height="280" style="width:100%;max-width:280px;border-radius:14px;background:#e3eef4;display:none"></canvas>
+<p class="muted" id="m">Loading...</p><p class="muted" id="n"></p>
+<a class="btn gold" id="d" href="#" download="booth-picture.jpg" style="display:none">Save my picture</a></div></div>
+<script src="cloud.js?v=1"></script>
 <script>
-const h=location.hash.slice(1),c=document.getElementById("c"),x=c.getContext("2d");
-if(h&&h!="demo"){const i=new Image();i.onload=()=>{x.imageSmoothingEnabled=true;x.drawImage(i,0,0,280,280);document.getElementById("d").href=c.toDataURL("image/png");document.getElementById("m").textContent="Preview, 56 px."};i.onerror=()=>{document.getElementById("m").textContent="This code could not be read."};i.src="data:image/jpeg;base64,"+h}
-else{document.getElementById("m").textContent="This demo code carries no picture.";document.getElementById("d").style.display="none"}
+const h=location.hash.slice(1),$=id=>document.getElementById(id);
+if(/^c=[a-z]+\/[0-9a-f]+\.jpg$/.test(h)){
+  const url=FXC.pub(h.slice(2)),im=$("im");
+  im.onload=()=>{im.style.display="block";$("m").textContent="";$("n").textContent="Your picture is stored online on a server in the EU for this event only. Press and hold the picture to save it to Photos, or use the button.";
+    fetch(url).then(r=>r.blob()).then(b=>{$("d").href=URL.createObjectURL(b);$("d").style.display="inline-block"}).catch(()=>{})};
+  im.onerror=()=>{$("m").textContent="This picture is no longer available, or you are offline."};im.src=url}
+else if(h&&h!="demo"){const c=$("c"),x=c.getContext("2d"),i=new Image();i.onload=()=>{c.style.display="block";x.imageSmoothingEnabled=true;x.drawImage(i,0,0,280,280);$("d").href=c.toDataURL("image/png");$("d").style.display="inline-block";$("d").download="booth-preview.png";$("m").textContent="Preview only (the booth had no internet)."};i.onerror=()=>{$("m").textContent="This code could not be read."};i.src="data:image/jpeg;base64,"+h}
+else{$("m").textContent="This code carries no picture."}
 </script></body></html>
