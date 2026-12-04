@@ -27,30 +27,33 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
 <div class="top"><div class="logo"><i id="ic"></i><span id="bn"></span></div><div class="ev" id="ev"></div></div>
 
 <section class="card hide" id="s-occ">
-  <h1 style="font-size:24px">What are we celebrating?</h1>
-  <p class="muted" style="margin-bottom:12px">Pick an occasion. It sets the look, the frame and the texts. You can change everything later.</p>
+  <div class="pill" style="display:inline-block;background:#ffd23f;color:#08283b;font-weight:800;font-size:12px;border-radius:99px;padding:4px 10px;letter-spacing:.4px">PHOTO BOOTH FOR YOUR EVENT</div>
+  <h1 style="font-size:26px;line-height:1.2;margin:10px 0 6px">Your stand, your brand. A branded photo in 60 seconds.</h1>
+  <p style="font-size:17px;margin:0 0 6px"><b>Guests take a picture, get it in your frame, and take it home with a QR code. You get the leads and the results.</b></p>
+  <p class="muted" style="margin-bottom:12px">Try the demo for your event type. No app, no sign-up.</p>
   <div class="occ" id="occg"></div>
+  <details id="occmore" style="margin-top:14px"><summary style="cursor:pointer;font-weight:700;color:#51697a;padding:10px 0">Other occasions (birthday, wedding, party...)</summary><div class="occ" id="occg2" style="margin-top:8px"></div></details>
   <a class="btn gold" href="booth.html?theme=company" style="margin-top:14px">🎮 Event games at the booth</a>
 </section>
 
 <section class="card hide" id="s-photo">
-  <div class="steps"><b class="on"></b><b></b><b></b><b></b></div>
+  <div class="steps"><b class="on"></b><b></b><b></b></div>
   <h1 id="h-start" style="font-size:22px"></h1>
-  <p class="muted" style="margin-bottom:10px">Smile! Your face becomes the player in a short game, and you can win <span id="prz"></span>.</p>
+  <p class="muted" style="margin-bottom:10px">Smile! Take your picture and get it in the event frame. It takes about 30 seconds. Games and the prize draw (<span id="prz"></span>) are optional extras at the end.</p>
   <div id="cam"><video id="vid" playsinline muted autoplay></video><div id="count" class="hide"></div></div>
   <button id="snap" class="gold">Take photo</button>
   <button id="pick" class="alt">Choose from gallery</button>
   <button id="camapp" class="alt hide">Take photo with the phone's camera app</button>
   <button id="retry" class="alt hide">Try the live camera again</button>
   <button id="chocc" class="link">Change occasion</button><a class="btn alt" id="evg" href="booth.html">🎮 Event games at the booth</a>
-  <button id="sample" class="alt hide">Use a sample picture</button>
+  <button id="sample" class="alt hide">Use a sample picture</button><button id="webcam" class="alt hide">Use my webcam</button>
   <input id="file" type="file" accept="image/*" class="hide">
   <input id="file2" type="file" accept="image/*" capture="user" class="hide">
   <p class="muted" id="camnote" style="margin-top:10px">Your photo stays on your phone and is not uploaded.</p>
 </section>
 
 <section class="card hide" id="s-crop">
-  <div class="steps"><b class="on"></b><b class="on"></b><b></b><b></b></div>
+  <div class="steps"><b class="on"></b><b class="on"></b><b></b></div>
   <h1>Is this your game face?</h1>
   <canvas id="crop" width="440" height="440"></canvas>
   <input id="zoom" type="range" min="60" max="180" value="100" aria-label="Zoom">
@@ -101,7 +104,7 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
 </section>
 
 <section class="card hide" id="s-result">
-  <div class="steps"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></div>
+  <div class="steps"><b class="on"></b><b class="on"></b><b class="on"></b></div>
   <h1 id="rh">Make it yours</h1>
   <canvas id="out" width="1080" height="1350"></canvas>
   <div class="lab">Look</div><div class="chips" id="flt"></div><p class="muted" id="aist"></p><div class="hide" id="hmw"><div class="lab">AI mode</div><div class="chips" id="hm"></div><p class="muted" id="hmn"></p></div><label class="chk hide" id="hzw"><input type="checkbox" id="hz"><span>To create this look, my photo is sent for a few seconds to an AI server (Cloudflare, not stored). Tick to allow.</span></label>
@@ -117,9 +120,15 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
     <label class="filebtn">Choose picture<input id="fpic" type="file" accept="image/*" hidden></label>
     <button type="button" id="fpicx" class="link hide">Remove small picture</button></div>
   </div>
+  <button id="dl" class="gold">Save my picture</button>
+  <button id="prt" class="alt">Print</button>
+  <details id="xtra" style="margin-top:14px"><summary style="cursor:pointer;font-weight:800;padding:10px 0">Optional extras (all off by default)</summary>
+    <label class="chk"><input type="checkbox" id="xai"><span>🦸 AI looks (superhero, astronaut, AI cartoon...)</span></label>
+    <button type="button" id="xgame" class="alt">🎮 Play a game</button>
+    <button type="button" id="xdraw" class="alt">🎁 Enter the prize draw</button>
   <label class="chk"><input type="checkbox" id="mz"><span>Show my picture on the event's mosaic wall (a small 64 px tile, stored online in the EU until the event ends). Untick to remove it.</span></label>
   <a id="mzlink" class="link" style="display:block" target="_blank">Open the mosaic wall</a>
-  <button id="dl" class="gold">Save my picture</button>
+  </details>
   <div id="sv" class="muted" style="margin-top:6px"></div>
   <p id="perk" style="margin-top:18px;font-weight:700"></p>
   <button id="site">Visit <span id="sl"></span></button>
@@ -127,7 +136,7 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
   <button id="again" class="alt">Next guest</button>
 </section>
 </div>
-<script src="shared.js?v=2"></script><script src="cloud.js?v=1"></script><script src="ai.js?v=2"></script>
+<script src="shared.js?v=3"></script><script src="cloud.js?v=1"></script><script src="ai.js?v=2"></script>
 <script type="module">
 /* on-device background cut-out (MediaPipe selfie segmentation, runs in the phone's browser; photo is not uploaded) */
 try{if(location.search.includes("nomp"))throw new Error("simulated CDN failure");window.__mp=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs")}catch(e){window.__mpErr=String(e)}
@@ -137,7 +146,7 @@ window.dispatchEvent(new Event("mp-done"));
 const B=BRAND,$=id=>document.getElementById(id);
 let age="",photo=null,face=null,score=0,stream=null,zoom=1,offx=0,offy=0,eaten=0,factsRead=0;
 $("ic").textContent=B.icon;$("bn").textContent=B.name;$("ev").innerHTML=B.event+"<br>"+B.tagline;
-$("h-start").textContent="Hi! Join the "+B.name+" challenge";
+$("h-start").textContent="Hi! Get your "+B.name+" picture";
 $("prz").textContent=B.prize;document.querySelectorAll(".pz2").forEach(e=>e.textContent=B.prize);
 document.querySelectorAll(".org").forEach(e=>e.textContent=B.organiser);
 $("sl").textContent=B.siteLabel;$("perk").textContent=B.perk;
@@ -146,15 +155,21 @@ $("terms").textContent="Draw terms (demo): one entry per person, winner chosen a
   const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=a;
   b.onclick=()=>{age=(age===a?"":a);[...$("ages").children].forEach(c=>c.classList.toggle("on",c.textContent===age))};
   $("ages").appendChild(b)});
+const FULL=new URLSearchParams(location.search).get("flow")==="full";
 const SECS=["s-occ","s-photo","s-crop","s-game","s-hub","s-draw","s-result"];
 function show(id){SECS.forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo(0,0)}
 const OCC=[["flash","⚡","Flash Experience"],["company","🏢","Company event"],["fair","🏪","Trade fair"],["birthday","🎂","Birthday"],["wedding","💍","Wedding"],["party","🎉","Party"],["graduation","🎓","Graduation"],["other","⭐","Other"]];
-OCC.forEach(([k,e,l])=>{const b=document.createElement("button");b.type="button";b.innerHTML="<i>"+e+"</i>"+l;b.onclick=()=>{STORE.add("occasion",{occ:k});location.href="index.html?theme="+k};$("occg").appendChild(b)});
+OCC.sort((p,q)=>(["company","fair"].indexOf(q[0])+1)-(["company","fair"].indexOf(p[0])+1));
+OCC.forEach(([k,e,l])=>{const b=document.createElement("button");b.type="button";b.innerHTML="<i>"+e+"</i>"+l;b.onclick=()=>{STORE.add("occasion",{occ:k});location.href="index.html?theme="+k};$(k=="fair"||k=="company"?"occg":"occg2").appendChild(b)});
 $("evg").href="booth.html?theme="+THEME_KEY;$("chocc").onclick=()=>{try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}location.href="index.html"};
 /* 1. photo */
+const DESK=!matchMedia("(pointer:coarse)").matches&&!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1&&innerWidth<800);let camOK=!DESK;
+if(DESK){const sm=$("sample");sm.classList.remove("hide","alt");sm.classList.add("gold");sm.textContent="Use a sample picture (no camera needed)";$("cam").before(sm);$("snap").classList.add("hide");$("pick").classList.remove("alt");
+  const wb=$("webcam");wb.classList.remove("hide");wb.onclick=()=>{camOK=true;wb.classList.add("hide");startCam()};$("cam").after(wb);$("cam").classList.add("hide")}
 let camTry=0,picking=false;
-function camFail(msg){stopCam();$("snap").classList.add("hide");$("camapp").classList.remove("hide");$("retry").classList.remove("hide");$("sample").classList.remove("hide");$("camnote").textContent=msg}
+function camFail(msg){stopCam();$("snap").classList.add("hide");$("camapp").classList.remove("hide");$("retry").classList.remove("hide");$("sample").classList.remove("hide");if(DESK){$("camapp").classList.add("hide")}$("camnote").textContent=msg}
 async function startCam(){
+  if(!camOK)return;$("cam").classList.remove("hide");
   stopCam();const my=++camTry;
   $("snap").classList.remove("hide");$("snap").disabled=true;$("camapp").classList.add("hide");$("retry").classList.add("hide");$("camnote").textContent="Starting the camera...";
   try{
@@ -194,6 +209,7 @@ $("file").addEventListener("cancel",donePick);$("file2").addEventListener("cance
 function gotFile(e){const f=e.target.files[0];e.target.value="";if(!f){donePick();return}const r=new FileReader();r.onload=()=>{picking=false;loadPhoto(r.result)};r.onerror=()=>{donePick()};r.readAsDataURL(f)}
 $("file").onchange=gotFile;$("file2").onchange=gotFile;
 $("sample").onclick=()=>{
+  if(window.FXSAMPLE){loadPhoto(window.FXSAMPLE);return}
   const c=document.createElement("canvas");c.width=800;c.height=1000;const x=c.getContext("2d");
   const g=x.createLinearGradient(0,0,0,1000);g.addColorStop(0,"#9fd8e8");g.addColorStop(1,"#f6e7c1");x.fillStyle=g;x.fillRect(0,0,800,1000);
   x.fillStyle="#2f5d73";x.beginPath();x.ellipse(400,1050,330,380,0,0,7);x.fill();
@@ -225,7 +241,8 @@ $("zoom").oninput=e=>{zoom=e.target.value/100;drawCrop()};
 $("cretake").onclick=()=>{photo=null;show("s-photo");startCam()};
 $("cok").onclick=()=>{
   face=document.createElement("canvas");face.width=face.height=160;cropTo(face.getContext("2d"),160);
-  STORE.add("participant");if(THEME_KEY=="fair"){hubSave();hubShow()}else startGame()};
+  STORE.add("participant");if(THEME_KEY=="fair")hubSave();
+  if(FULL){if(THEME_KEY=="fair")hubShow();else startGame()}else result(false)};
 
 /* trade fair hub + local leaderboard (this booth device only) */
 const LBK="fx.lb."+THEME_KEY;
@@ -245,7 +262,7 @@ function hubRestore(cb){try{const p=sessionStorage.getItem("fx.hub.photo"),f=ses
   ip.onload=done;jf.onload=done;ip.onerror=jf.onerror=()=>cb(false);ip.src=p;jf.src=f}catch(e){cb(false)}}
 let lastLb=0;
 function hubShow(){lbShow($("hlb"),lastLb);show("s-hub")}
-$("hh").onclick=()=>{result(false);const c=[...$("flt").children].find(c=>c.dataset.id=="hero");if(c)c.click()};
+$("hh").onclick=()=>{result(false);$("xai").checked=true;updAi();const c=[...$("flt").children].find(c=>c.dataset.id=="hero");if(c)c.click()};
 $("hz").onchange=()=>{cFail="";render()};
 
 $("hg").onclick=()=>startGame();
@@ -343,6 +360,10 @@ function chipRow(el,list,get,set){el.innerHTML="";list.forEach(([id,l])=>{const 
   b.onclick=()=>{set(id);[...el.children].forEach(c=>c.classList.toggle("on",c.dataset.id===get()));render()};el.appendChild(b)});
   [...el.children].forEach(c=>c.classList.toggle("on",c.dataset.id===get()))}
 let gid=Date.now();const TK="pbdemo.tiles.v1";
+const AIIDS=["ai","hero","astronaut","comic","robot"];
+function updAi(){const on=$("xai").checked;[...$("flt").children].forEach(c=>{if(AIIDS.includes(c.dataset.id))c.classList.toggle("hide",!on)});if(!on&&AIIDS.includes(flt)){flt="natural";[...$("flt").children].forEach(c=>c.classList.toggle("on",c.dataset.id===flt));render()}}
+$("xai").onchange=updAi;$("xgame").onclick=()=>{if(THEME_KEY=="fair")hubShow();else startGame()};$("xdraw").onclick=()=>show("s-draw");
+$("prt").onclick=()=>{$("out").toBlob(b=>{const u=URL.createObjectURL(b),w=window.open("","_blank");if(!w){$("sv").textContent="Allow pop-ups to print, or save the picture and print it.";return}w.document.write('<img src="'+u+'" style="width:100%" onload="setTimeout(function(){print()},300)">');w.document.close();STORE.add("print")},"image/png")};
 function tl(){try{return JSON.parse(localStorage.getItem(TK)||"[]")}catch(e){return[]}}
 function savetl(a){try{localStorage.setItem(TK,JSON.stringify(a))}catch(e){}}
 function addTile(){const c=document.createElement("canvas");c.width=c.height=64;c.getContext("2d").drawImage(base,80,50,560,560,0,0,64,64);
@@ -352,10 +373,10 @@ let ct=null;
 function removeTile(){savetl(tl().filter(t=>t.id!==gid));if(ct){const p=ct;ct=null;p.then(t=>t&&FXC.hideTile(t.id,t.token)).catch(()=>{})}}
 $("mz").onchange=e=>{e.target.checked?addTile():removeTile()};$("mzlink").href="mosaic.html?theme="+THEME_KEY;
 function initEdit(){gid=Date.now();ct=null;aiRes=null;aiKey="";cRes={};cFail="";cBusy="";$("hz").checked=false;$("mz").checked=false;
-  flt="natural";bgid="original";cache={};logoImg=null;picImg=null;$("fpicx").classList.add("hide");frameDefaults();
+  flt="natural";bgid="original";cache={};$("xai").checked=false;$("xtra").open=false;logoImg=null;picImg=null;$("fpicx").classList.add("hide");frameDefaults();
   base=document.createElement("canvas");base.width=EW;base.height=EH;const x=base.getContext("2d");
   x.fillStyle="#fff";x.fillRect(0,0,EW,EH);const sc=Math.max(EW/photo.width,EH/photo.height);x.drawImage(photo,(EW-photo.width*sc)/2,(EH-photo.height*sc)/2,photo.width*sc,photo.height*sc);
-  chipRow($("flt"),FILTERS,()=>flt,v=>flt=v);chipRow($("bgs"),BGS.filter(b=>!O.bg||O.bg.includes(b[0])),()=>bgid,v=>{bgid=v;if(NEEDSEG.includes(v))needSeg()});
+  chipRow($("flt"),FILTERS,()=>flt,v=>flt=v);updAi();chipRow($("bgs"),BGS.filter(b=>!O.bg||O.bg.includes(b[0])),()=>bgid,v=>{bgid=v;if(NEEDSEG.includes(v))needSeg()});
   $("flt").classList.add("sm");$("bgs").classList.add("sm");$("sv").textContent="";updSeg();render()}
 function updSeg(){
   $("segst").textContent=segState=="loading"?"(preparing cut-out…)":segState=="fail"?"(cut-out unavailable)":"";
@@ -554,9 +575,9 @@ function render2(safe){
   o.save();o.beginPath();o.roundRect?o.roundRect(m,m,pw,ph,36):o.rect(m,m,pw,ph);o.clip();
   const s=Math.max(pw/EW,ph/EH);o.drawImage(w,m+(pw-EW*s)/2,m+(ph-EH*s)/2,EW*s,EH*s);o.restore();
   const by=m+30;
-  o.fillStyle=B.accent;o.beginPath();o.roundRect?o.roundRect(W-300,by,260,120,30):o.rect(W-300,by,260,120);o.fill();
+  if(score>0){o.fillStyle=B.accent;o.beginPath();o.roundRect?o.roundRect(W-300,by,260,120,30):o.rect(W-300,by,260,120);o.fill();
   o.fillStyle=B.ink;o.textAlign="center";o.font="800 28px system-ui,sans-serif";o.fillText("MY SCORE",W-170,by+48);
-  o.font="900 62px system-ui,sans-serif";o.fillText(score,W-170,by+104);
+  o.font="900 62px system-ui,sans-serif";o.fillText(score,W-170,by+104)}
   if(true){drawFrame(o,W,H,m)}else{
   o.textAlign="left";o.fillStyle="#fff";o.font="900 64px system-ui,sans-serif";o.fillText(B.name,m+10,1240);
   o.font="600 34px system-ui,sans-serif";o.fillText(B.event+"  ·  "+B.tagline,m+10,1292)}}
@@ -566,8 +587,15 @@ $("dl").onclick=()=>{
     document.body.appendChild(a);a.click();a.remove();STORE.add("download",{filter:flt,bg:bgid,frame:O.lay});
     $("sv").textContent="Saved. On iPhone: if it opens as an image, press and hold it and choose Save to Photos."},"image/png")};
 $("site").onclick=()=>{STORE.add("click");setTimeout(()=>location.href=B.site,150)};
-$("again").onclick=()=>{$("mz").checked=false;age="";photo=null;face=null;seg=null;segP=null;[...$("ages").children].forEach(c=>c.classList.remove("on"));$("sv").textContent="";show("s-photo");startCam()};
+$("again").onclick=()=>{$("mz").checked=false;age="";score=0;photo=null;face=null;seg=null;segP=null;[...$("ages").children].forEach(c=>c.classList.remove("on"));$("sv").textContent="";show("s-photo");startCam()};
 if(new URLSearchParams(location.search).get("theme")){
   const goPhoto=()=>{show("s-photo");startCam()};
   if(THEME_KEY=="fair"&&new URLSearchParams(location.search).get("hub")==="1")hubRestore(ok=>{if(ok)hubShow();else goPhoto()});else goPhoto()}else{document.querySelector(".top").classList.add("hide");show("s-occ")}
+
+/* ?tour=1 plays the base flow by itself in about 20 seconds, for a screen recording */
+if(new URLSearchParams(location.search).get("tour")){const bar=document.createElement("div");bar.style.cssText="position:fixed;left:0;right:0;top:0;z-index:9;background:#ffd23f;color:#08283b;font-weight:800;text-align:center;padding:8px;font-size:15px";bar.textContent="Demo walkthrough: photo, frame, take it home";document.body.appendChild(bar);
+  const T=(ms,f)=>setTimeout(f,ms),pick=id=>{const c=[...$("flt").children].find(c=>c.dataset.id===id);c&&c.click()};
+  T(2500,()=>$("sample").click());T(5500,()=>$("cok").click());
+  T(7500,()=>{$("ft1").value="Team "+B.name;$("ft1").dispatchEvent(new Event("input"))});
+  T(9000,()=>pick("pop"));T(11500,()=>pick("vintage"));T(14000,()=>pick("cartoon"));T(16500,()=>pick("natural"));T(18500,()=>{$("dl").scrollIntoView({behavior:"smooth"})})}
 </script><script src="flash.js"></script></body></html>
