@@ -15,6 +15,11 @@ input[type=range]{width:100%;margin:12px 0 0;height:34px}
 #fact .t{font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--c1)}
 #fact .x{font-size:20px;line-height:1.35;font-weight:700;margin:8px 0 4px}
 @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes dropin{0%{transform:translateY(-70px) scale(.82);opacity:0}60%{transform:translateY(10px) scale(1.02);opacity:1}100%{transform:none;opacity:1}}
+#out.pop{animation:dropin .7s cubic-bezier(.2,.8,.3,1.15)}
+#fxflash{position:fixed;inset:0;background:#fff;z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+#fxfly{position:fixed;z-index:50;width:72px;height:72px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.45);transition:all .8s cubic-bezier(.4,0,.6,1);pointer-events:none;object-fit:cover}
+#fxtoast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:50;background:#141d30;color:#ffd23f;font:800 15px system-ui,sans-serif;padding:10px 18px;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none}
 #out{width:100%;border-radius:18px;display:block;box-shadow:0 4px 16px rgba(0,0,0,.2)}
 .lab{font-weight:800;margin:14px 0 2px;font-size:15px}.chips.sm .chip{padding:9px 13px;min-height:40px;font-size:14px}.terms{font-size:12px;color:#51697a;line-height:1.4;margin:6px 0}
 .filebtn{display:inline-block;background:#e3eef5;color:#08283b;font-weight:700;padding:12px 16px;border-radius:14px;margin-top:6px;cursor:pointer}
@@ -144,7 +149,7 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
 <div id="attract" class="hide" style="position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 35%,var(--c2),var(--c1) 70%);color:#fff;cursor:pointer"><div id="atic" style="font-size:96px;animation:pul 1.6s ease-in-out infinite"></div><div id="atn" style="font-size:42px;font-weight:900;margin:8px 0"></div><div id="att" style="font-size:20px;opacity:.9"></div><div style="margin-top:28px;background:var(--accent);color:var(--ink);font-weight:900;font-size:26px;border-radius:99px;padding:16px 34px;animation:pul 1.6s ease-in-out infinite">Tap to get your picture</div></div>
 <div id="rbar" class="hide" style="position:fixed;left:0;right:0;bottom:0;z-index:19;background:#ffd23f;color:#08283b;font-weight:800;text-align:center;padding:12px;font-size:16px"></div>
 <style>@keyframes pul{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}</style>
-<script src="shared.js?v=4"></script><script src="cloud.js?v=1"></script><script src="ai.js?v=2"></script>
+<script src="shared.js?v=5"></script><script src="cloud.js?v=1"></script><script src="ai.js?v=2"></script>
 <script type="module">
 /* on-device background cut-out (MediaPipe selfie segmentation, runs in the phone's browser; photo is not uploaded) */
 try{if(location.search.includes("nomp"))throw new Error("simulated CDN failure");window.__mp=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs")}catch(e){window.__mpErr=String(e)}
@@ -205,11 +210,12 @@ $("snap").onclick=async()=>{
   $("snap").disabled=true;const c=$("count");c.classList.remove("hide");
   for(let i=3;i>0;i--){c.textContent=i;await sleep(800)}
   c.classList.add("hide");
+  const fl=document.createElement("div");fl.id="fxflash";document.body.appendChild(fl);requestAnimationFrame(()=>fl.style.opacity="1");await sleep(220);
   const v=$("vid"),cv=document.createElement("canvas");cv.width=v.videoWidth||720;cv.height=v.videoHeight||960;
   const x=cv.getContext("2d");x.translate(cv.width,0);x.scale(-1,1);x.drawImage(v,0,0,cv.width,cv.height);
   let lit=0;try{for(let i=1;i<6;i++)for(let j=1;j<6;j++){const d=x.getImageData(cv.width*i/6|0,cv.height*j/6|0,1,1).data;if(d[0]+d[1]+d[2]>30)lit++}}catch(e){lit=1}
   if(!v.videoWidth||lit==0){camFail("The camera picture is black. Use the phone's camera app instead, or try the live camera again.");$("snap").disabled=false;return}
-  loadPhoto(cv.toDataURL("image/jpeg",.92));$("snap").disabled=false};
+  loadPhoto(cv.toDataURL("image/jpeg",.92));fl.style.opacity="0";setTimeout(()=>fl.remove(),350);$("snap").disabled=false};
 $("pick").onclick=()=>{picking=true;stopCam();$("file").click()};
 $("camapp").onclick=()=>{picking=true;stopCam();$("file2").click()};
 const donePick=()=>{setTimeout(()=>{picking=false;wake()},600)};
@@ -355,7 +361,7 @@ $("enter").onclick=()=>{
 $("skip").onclick=()=>result(false);
 function ageLog(){if(age)STORE.add("age",{age})}
 function result(entered){ageLog();if(THEME_KEY=="fair")$("bkhub").classList.remove("hide");
-  $("rh").textContent=entered?"You're in the draw! Make your picture yours":"Make your picture yours";initEdit();show("s-result")}
+  $("rh").textContent=entered?"You're in the draw! Make your picture yours":"Make your picture yours";initEdit();show("s-result");const oc=$("out");oc.classList.remove("pop");void oc.offsetWidth;oc.classList.add("pop")}
 $("bkhub").onclick=()=>hubShow();
 /* 4. edit: looks (filters) and backgrounds, all on the phone */
 const EW=720,EH=778;let flt="natural",bgid="original",base=null,seg=null,segP=null,segState="idle",cache={};
@@ -374,7 +380,13 @@ $("xai").onchange=updAi;$("xgame").onclick=()=>{if(THEME_KEY=="fair")hubShow();e
 $("prt").onclick=()=>{$("out").toBlob(b=>{const u=URL.createObjectURL(b),w=window.open("","_blank");if(!w){$("sv").textContent="Allow pop-ups to print, or save the picture and print it.";return}w.document.write('<img src="'+u+'" style="width:100%" onload="setTimeout(function(){print()},300)">');w.document.close();STORE.add("print")},"image/png")};
 function tl(){try{return JSON.parse(localStorage.getItem(TK)||"[]")}catch(e){return[]}}
 function savetl(a){try{localStorage.setItem(TK,JSON.stringify(a))}catch(e){}}
-function addTile(){const c=document.createElement("canvas");c.width=c.height=64;c.getContext("2d").drawImage(base,80,50,560,560,0,0,64,64);
+function flyTile(cv){try{const i=new Image();i.id="fxfly";i.src=cv.toDataURL("image/jpeg",.8);document.body.appendChild(i);
+  const r=$("mz").getBoundingClientRect();i.style.left=(r.left+r.width/2-36)+"px";i.style.top=(r.top-40)+"px";
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{i.style.left=(innerWidth-60)+"px";i.style.top="12px";i.style.transform="scale(.45)";i.style.opacity=".25"}));
+  setTimeout(()=>i.remove(),900);
+  const t=document.createElement("div");t.id="fxtoast";t.textContent="Your tile is on the wall!";document.body.appendChild(t);
+  requestAnimationFrame(()=>t.style.opacity="1");setTimeout(()=>{t.style.opacity="0";setTimeout(()=>t.remove(),400)},1600)}catch(e){}}
+function addTile(){if(!base)return;const c=document.createElement("canvas");c.width=c.height=64;c.getContext("2d").drawImage(base,80,50,560,560,0,0,64,64);flyTile(c);
   const a=tl().filter(t=>t.id!==gid);a.push({id:gid,t:Date.now(),theme:THEME_KEY,d:c.toDataURL("image/jpeg",.8)});savetl(a);STORE.add("tile");
   if(window.FXC){const myg=gid;ct=new Promise(r=>c.toBlob(r,"image/jpeg",.8)).then(b=>FXC.addTile(EVT(),b)).then(t=>{try{const a=tl(),m=a.find(z=>z.id===myg);if(m){m.cloud=1;savetl(a)}}catch(e){}return t}).catch(()=>null)}}
 let ct=null;
@@ -388,7 +400,7 @@ function initEdit(){gid=Date.now();ct=null;aiRes=null;aiKey="";cRes={};cFail="";
   $("flt").classList.add("sm");$("bgs").classList.add("sm");$("sv").textContent="";updSeg();render()}
 function updSeg(){
   $("segst").textContent=segState=="loading"?"(preparing cut-out…)":segState=="fail"?"(cut-out unavailable)":"";
-  $("bgnote").textContent=segState=="fail"?"Background cut-out could not load on this device. Looks still work. Original background is kept.":
+  $("bgnote").textContent=segState=="fail"?"Background cut-out could not load (it needs internet once, or this device is too old). Looks still work. Original background is kept.":
     "Backgrounds are cut out automatically on your phone. Edges around hair can look rough.";}
 async function prepSeg(){ /* start early, while the guest plays */
   if(segP||!photo)return segP;segState="loading";
