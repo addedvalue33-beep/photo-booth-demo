@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flash Experience - branded photo booth for company events and trade fairs</title>
+<meta name="description" content="Flash Experience is the branded photo experience for your event: guests take branded photos and get them by QR code, play booth games, build a live mosaic wall - and you get the leads and the results dashboard. For trade fairs and company events.">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#0d0f1e;color:#eef;line-height:1.55}
+.w{max-width:1000px;margin:0 auto;padding:20px}
+.hero{text-align:center;padding:48px 16px 30px;background:radial-gradient(circle at 50% 20%,#3b3fd8,#14162b 75%)}
+.hero img{width:96px;height:96px}
+h1{font-size:40px;margin:10px 0 6px;letter-spacing:.5px}.hero .off{font-size:20px;max-width:640px;margin:0 auto;color:#cfd2ff}
+.pill{display:inline-block;background:#ffd23f;color:#14141f;font-weight:800;font-size:13px;border-radius:99px;padding:5px 12px;letter-spacing:.5px}
+.btn{display:inline-block;background:#ffd23f;color:#14141f;font-weight:800;border-radius:14px;padding:14px 22px;text-decoration:none;font-size:17px;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:#ffd23f;border:2px solid #ffd23f}
+h2{font-size:26px;margin:34px 0 12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.c{background:#181b31;border-radius:16px;padding:18px}.c b{font-size:17px;display:block;margin-bottom:4px}.c p{margin:0;color:#aab;font-size:15px}
+.step{display:flex;gap:14px;margin:12px 0}.step i{font-style:normal;background:#3b3fd8;color:#fff;font-weight:900;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 38px;font-size:18px}
+.demo a{color:#9fd8ff}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 3px;color:#aab}
+input,select,textarea{width:100%;font:inherit;padding:11px;border:2px solid #2c3050;border-radius:10px;background:#101229;color:#eef}
+.note{color:#889;font-size:13px;margin-top:10px}
+#out{white-space:pre-wrap;background:#101229;border:2px dashed #2c3050;border-radius:12px;padding:14px;margin-top:12px;font-size:14px;display:none}
+footer{margin:40px 0 20px;color:#667;font-size:13px;text-align:center}
+</style></head><body>
+<div class="hero"><div class="w">
+<span class="pill">PHOTO BOOTH FOR YOUR EVENT</span>
+<div style="margin-top:14px"><img src="logo-flash.svg" alt="Flash Experience logo"></div>
+<h1>Flash Experience</h1>
+<p class="off"><b>Your brand, in every guest's pocket.</b> A branded photo experience for trade fair stands and company events: guests take a fun photo in your frame, and you get the leads and the results.</p>
+<p style="margin-top:22px"><a class="btn" href="#book">Tell us about your event</a> <a class="btn ghost" href="index.html?theme=fair&tour=1">Watch the 20-second tour</a></p>
+</div></div>
+<div class="w">
+<h2>What you get</h2>
+<div class="g">
+<div class="c"><b>📸 Branded photos and prints</b><p>Every guest photo carries your logo, colours and event line. Saved to the phone, printed on site, or both.</p></div>
+<div class="c"><b>🎮 Booth games</b><p>Pose, scan and move challenges plus a face-in-the-game highscore run. Optional extras that keep people at your stand.</p></div>
+<div class="c"><b>🧩 Live mosaic wall</b><p>Guest photos build your logo live on a big screen, with a leaderboard and confetti when the logo completes. Fullscreen TV mode included.</p></div>
+<div class="c"><b>📊 Results dashboard</b><p>Participants, pictures, prize-draw entries, news opt-ins and activity by hour. Export everything as a CSV after the event.</p></div>
+<div class="c"><b>📲 QR photo delivery</b><p>Guests scan a code and download their photo. No app, no sign-up. Photos are stored in the EU and removed after the event.</p></div>
+<div class="c"><b>🌍 Four languages</b><p>The guest flow runs in English, German, French and Italian - ready for Swiss events.</p></div>
+</div>
+<h2>How it works at your stand</h2>
+<div class="step"><i>1</i><div><b>We brand it.</b> Your logo, colours, texts and frame, set up before the event. Occasions from trade fair to team day.</div></div>
+<div class="step"><i>2</i><div><b>Guests play.</b> Under 60 seconds per guest: photo, branded frame, QR code or print. An idle attract screen and automatic reset keep the booth ready.</div></div>
+<div class="step"><i>3</i><div><b>You get the results.</b> Opt-in leads and a live results page for your stand team, with CSV export for your CRM.</div></div>
+<h2>See it live</h2>
+<div class="g demo">
+<div class="c"><b>Guest flow</b><p><a href="index.html?theme=fair">Trade fair demo</a> · <a href="index.html?theme=ebike">Second brand (e-bikes)</a> · <a href="index.html?theme=fair&mode=event">Event mode with attract screen</a></p></div>
+<div class="c"><b>Big screen</b><p><a href="mosaic.html?theme=fair&tv=1">Mosaic wall in TV mode</a></p></div>
+<div class="c"><b>For organisers</b><p><a href="stats.html?theme=fair&demo=1">Results dashboard (demo data)</a> · <a href="brand.html">Branding preview</a></p></div>
+</div>
+<h2 id="book">Tell us about your event</h2>
+<p class="note" style="font-size:15px;color:#aab">A few lines are enough - we reply with a setup proposal for your stand or party.</p>
+<form id="f">
+<label>Your name</label><input id="fn" type="text" autocomplete="name">
+<label>Work email</label><input id="fe" type="text" inputmode="email" autocomplete="email">
+<label>Event type</label><select id="ft"><option>Trade fair stand</option><option>Company event / team day</option><option>Birthday or wedding</option><option>Other</option></select>
+<label>Event date (if known)</label><input id="fd" type="text" placeholder="e.g. 12 May 2027">
+<label>Expected guests</label><input id="fg" type="text" inputmode="numeric" placeholder="e.g. 300">
+<label>Anything else</label><textarea id="fm" rows="3" placeholder="Venue, hours, ideas..."></textarea>
+<p style="margin:14px 0 0"><button class="btn" type="submit">Prepare my request</button></p>
+<p class="note">This demo does not send or store anything by itself. The button opens your own mail app with the request written out, addressed to our placeholder mailbox (hello@flash-experience.example). Replace it with the real address when the page goes live.</p>
+<div id="out"></div>
+</form>
+<footer>Flash Experience - demo concept. Made in Switzerland. No cookies, no tracking on this page.</footer>
+</div>
+<script>
+document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();
+const g=id=>document.getElementById(id).value.trim();
+const lines=["New Flash Experience request","","Name: "+(g("fn")||"-"),"Email: "+(g("fe")||"-"),"Event type: "+g("ft"),"Event date: "+(g("fd")||"-"),"Expected guests: "+(g("fg")||"-"),"","Message:",g("fm")||"-"];
+const body=lines.join("\n");
+const o=document.getElementById("out");o.style.display="block";o.textContent="Your request (nothing was sent - your mail app opened a draft):\n\n"+body;
+location.href="mailto:hello@flash-experience.example?subject="+encodeURIComponent("Flash Experience request - "+g("ft")+(g("fn")?" - "+g("fn"):""))+"&body="+encodeURIComponent(body)});
+</script></body></html>
