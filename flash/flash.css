@@ -31,3 +31,20 @@ label.chk{color:var(--fx-mut)}
  body{background:#fff!important}
  #fxpsheet{display:block!important}#fxpsheet img{width:4in;height:6in;display:block}
 }
+/* readability fixes (Dec 4): links, summaries, labels on the dark cards */
+a{color:#9db8ff}a:visited{color:#c3b0ff}
+a.btn,a.btn.alt{color:var(--fx-txt)}a.btn.gold{color:#1a1300}
+.card summary,.card .lab,.card h2,.card h1,.card .sec h2{color:var(--fx-txt)!important}
+.card summary{padding:12px 0;font-size:16px}
+.it.f{color:#6ee7a0!important}
+.card small,.muted{color:#b4bcd2!important}
+.m small,.card .ev{color:#b4bcd2}
+#fxlang button{color:#c9d0e6}
+.link{color:#c9d0e6!important}
+/* game canvas: avoid clipping a repainting canvas with radius+overflow, and heavy shadows around it (Android Chrome tile glitch) */
+#s-game.card{box-shadow:none!important}
+#gwrap{overflow:visible!important;border-radius:0!important;background:transparent!important;isolation:isolate}
+#gc{border-radius:18px;background:#0e2a44;transform:translateZ(0);will-change:transform;backface-visibility:hidden}
+#fact{border-radius:18px}
+a.btn.gold{background:var(--accent)!important;color:#1a1300!important}
+.gm small{color:#4a6172!important}
