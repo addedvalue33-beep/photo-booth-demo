@@ -135,15 +135,16 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
   </details>
   <div id="sv" class="muted" style="margin-top:6px"></div>
   <p id="perk" style="margin-top:18px;font-weight:700"></p>
-  <button id="site">Visit <span id="sl"></span></button>
-  <button id="bkhub" class="alt hide">Back to challenges</button>
+  <button id="site">More about <span id="sl"></span></button>
+  <button id="bkhub" class="alt hide">Back to the stand hub</button>
   <button id="again" class="alt">Next guest</button>
 </section>
+<div id="orglinks" class="muted" style="text-align:center;font-size:13px;padding:6px 0 18px;line-height:1.8">Organising an event? <a href="pitch.html" style="color:inherit;font-weight:700">What Flash Experience offers</a> · <a id="orgstats" href="stats.html?demo=1" style="color:inherit">Results page demo</a> · <a href="brand.html" style="color:inherit">Branding preview</a></div>
 </div>
 <div id="attract" class="hide" style="position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 35%,var(--c2),var(--c1) 70%);color:#fff;cursor:pointer"><div id="atic" style="font-size:96px;animation:pul 1.6s ease-in-out infinite"></div><div id="atn" style="font-size:42px;font-weight:900;margin:8px 0"></div><div id="att" style="font-size:20px;opacity:.9"></div><div style="margin-top:28px;background:var(--accent);color:var(--ink);font-weight:900;font-size:26px;border-radius:99px;padding:16px 34px;animation:pul 1.6s ease-in-out infinite">Tap to get your picture</div></div>
 <div id="rbar" class="hide" style="position:fixed;left:0;right:0;bottom:0;z-index:19;background:#ffd23f;color:#08283b;font-weight:800;text-align:center;padding:12px;font-size:16px"></div>
 <style>@keyframes pul{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}</style>
-<script src="shared.js?v=3"></script><script src="cloud.js?v=1"></script><script src="ai.js?v=2"></script>
+<script src="shared.js?v=4"></script><script src="cloud.js?v=1"></script><script src="ai.js?v=2"></script>
 <script type="module">
 /* on-device background cut-out (MediaPipe selfie segmentation, runs in the phone's browser; photo is not uploaded) */
 try{if(location.search.includes("nomp"))throw new Error("simulated CDN failure");window.__mp=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs")}catch(e){window.__mpErr=String(e)}
@@ -152,11 +153,11 @@ window.dispatchEvent(new Event("mp-done"));
 <script>
 const B=BRAND,$=id=>document.getElementById(id);
 let age="",photo=null,face=null,score=0,stream=null,zoom=1,offx=0,offy=0,eaten=0,factsRead=0;
-$("ic").textContent=B.icon;$("bn").textContent=B.name;$("ev").innerHTML=B.event+"<br>"+B.tagline;
+$("ic").textContent=B.icon;$("bn").textContent=B.name;if(B.font)$("bn").style.fontFamily=B.font;$("ev").innerHTML=B.event+"<br>"+B.tagline;
 $("h-start").textContent="Hi! Get your "+B.name+" picture";
 $("prz").textContent=B.prize;document.querySelectorAll(".pz2").forEach(e=>e.textContent=B.prize);
 document.querySelectorAll(".org").forEach(e=>e.textContent=B.organiser);
-$("sl").textContent=B.siteLabel;$("perk").textContent=B.perk;
+$("sl").textContent=B.name;$("perk").textContent=B.perk;
 $("terms").textContent="Draw terms (demo): one entry per person, winner chosen at random and contacted by email. Your email is used only for the draw and, with your consent, news from "+B.organiser+". No purchase necessary.";
 ["Under 18","18-24","25-34","35-44","45-54","55+","Prefer not to say"].forEach(a=>{
   const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=a;
@@ -168,7 +169,7 @@ function show(id){SECS.forEach(s=>$(s).classList.toggle("hide",s!==id));window.s
 const OCC=[["flash","⚡","Flash Experience"],["company","🏢","Company event"],["fair","🏪","Trade fair"],["birthday","🎂","Birthday"],["wedding","💍","Wedding"],["party","🎉","Party"],["graduation","🎓","Graduation"],["other","⭐","Other"]];
 OCC.sort((p,q)=>(["company","fair"].indexOf(q[0])+1)-(["company","fair"].indexOf(p[0])+1));
 OCC.forEach(([k,e,l])=>{const b=document.createElement("button");b.type="button";b.innerHTML="<i>"+e+"</i>"+l;b.onclick=()=>{STORE.add("occasion",{occ:k});location.href="index.html?theme="+k};$(k=="fair"||k=="company"?"occg":"occg2").appendChild(b)});
-$("evg").href="booth.html?theme="+THEME_KEY;$("chocc").onclick=()=>{try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}location.href="index.html"};
+$("evg").href="booth.html?theme="+THEME_KEY;$("orgstats").href="stats.html?theme="+THEME_KEY+"&demo=1";$("chocc").onclick=()=>{try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}location.href="index.html"};
 /* 1. photo */
 const DESK=!matchMedia("(pointer:coarse)").matches&&!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1&&innerWidth<800);let camOK=!DESK;
 if(DESK){const sm=$("sample");sm.classList.remove("hide","alt");sm.classList.add("gold");sm.textContent="Use a sample picture (no camera needed)";$("cam").before(sm);$("snap").classList.add("hide");$("pick").classList.remove("alt");
@@ -380,7 +381,7 @@ let ct=null;
 function removeTile(){savetl(tl().filter(t=>t.id!==gid));if(ct){const p=ct;ct=null;p.then(t=>t&&FXC.hideTile(t.id,t.token)).catch(()=>{})}}
 $("mz").onchange=e=>{e.target.checked?addTile():removeTile()};$("mzlink").href="mosaic.html?theme="+THEME_KEY;
 function initEdit(){gid=Date.now();ct=null;aiRes=null;aiKey="";cRes={};cFail="";cBusy="";$("hz").checked=false;$("mz").checked=false;
-  flt="natural";bgid="original";cache={};$("xai").checked=false;$("xtra").open=false;logoImg=null;picImg=null;$("fpicx").classList.add("hide");frameDefaults();
+  flt="natural";bgid="original";cache={};$("xai").checked=false;$("xtra").open=false;logoImg=brandLogo();picImg=null;$("fpicx").classList.add("hide");frameDefaults();
   base=document.createElement("canvas");base.width=EW;base.height=EH;const x=base.getContext("2d");
   x.fillStyle="#fff";x.fillRect(0,0,EW,EH);const sc=Math.max(EW/photo.width,EH/photo.height);x.drawImage(photo,(EW-photo.width*sc)/2,(EH-photo.height*sc)/2,photo.width*sc,photo.height*sc);
   chipRow($("flt"),FILTERS,()=>flt,v=>flt=v);updAi();chipRow($("bgs"),BGS.filter(b=>!O.bg||O.bg.includes(b[0])),()=>bgid,v=>{bgid=v;if(NEEDSEG.includes(v))needSeg()});
@@ -527,6 +528,8 @@ const OC={
  other:{lay:"bar",f:["logo","pic"],l:["Title","Second line"],bg:null}};
 const O=OC[THEME_KEY]||OC.other;
 let logoImg=null,picImg=null;
+function brandLogo(){if(!B.logo)return null;const i=new Image();i.onload=()=>{try{render()}catch(e){}};i.src=B.logo;return i}
+logoImg=brandLogo();
 function frameDefaults(){$("ft1").value=B.f1||B.name;$("ft2").value=B.f2||B.event;$("l1").textContent=O.l[0];$("l2").textContent=O.l[1];
   $("lgrow").classList.toggle("hide",!O.f.includes("logo"));$("pcrow").classList.toggle("hide",!O.f.includes("pic"))}
 function loadImg(inp,cb){const f=inp.files&&inp.files[0];if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{cb(i);render()};i.src=u}
@@ -552,7 +555,7 @@ function drawFrame(o,W,H,m){
   else if(lay=="center"){
     if(picImg){circ(o,picImg,lx,cy,r);o.strokeStyle=B.accent;o.lineWidth=6;o.beginPath();o.arc(lx,cy,r,0,7);o.stroke();tx0=lx+r+16}}
   const cx=(tx0+tx1)/2,mw=tx1-tx0-(lay=="bar"?0:120);o.textAlign="center";o.fillStyle=B.ink;
-  fitText(o,t1,"900 {s}px Georgia,serif",mw,lay=="bar"?56:66);o.fillText(t1,cx,cy-4);
+  fitText(o,t1,"900 {s}px "+(B.font||"Georgia,serif"),mw,lay=="bar"?56:66);o.fillText(t1,cx,cy-4);
   if(lay!="bar"){const w1=o.measureText(t1).width;o.font="46px system-ui,sans-serif";o.fillText(B.icon,cx-w1/2-44,cy-4);o.fillText(B.icon,cx+w1/2+44,cy-4)}
   fitText(o,t2,"600 {s}px system-ui,sans-serif",mw,32);o.fillStyle=lay=="banner"?B.ink:B.c1;o.fillText(t2,cx,cy+44);o.textAlign="left"}
 let layer=null;
@@ -614,8 +617,8 @@ $("qrgo").onclick=async()=>{if(!$("qrc").checked||!window.FXC)return;$("qrgo").d
 const EVM=QS("mode")==="event";
 function QS(k){return new URLSearchParams(location.search).get(k)}
 if(EVM){const RESET=Math.max(15,parseInt(QS("reset"))||60),ATT=Math.max(10,parseInt(QS("attract"))||45);
-  const st=document.createElement("style");st.textContent="#chocc,#evg,#fedit,#bkhub{display:none!important}";document.head.appendChild(st);
-  $("atic").textContent=B.icon;$("atn").textContent=B.name;$("att").textContent=B.event+" · "+B.tagline;
+  const st=document.createElement("style");st.textContent="#chocc,#evg,#fedit,#bkhub,#orglinks{display:none!important}";document.head.appendChild(st);
+  if(B.logo){$("atic").innerHTML='<img alt="" src="'+B.logo+'" style="width:120px;height:120px">'}else{$("atic").textContent=B.icon}$("atn").textContent=B.name;if(B.font)$("atn").style.fontFamily=B.font;$("att").textContent=B.event+" · "+B.tagline;
   const at=$("attract"),rb=$("rbar");let last=Date.now(),first=true;
   const showAt=()=>{at.classList.remove("hide");at.style.display="flex"},hideAt=()=>{at.classList.add("hide");at.style.display="none"};
   hideAt();showAt();
