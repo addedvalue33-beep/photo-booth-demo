@@ -105,7 +105,7 @@ function snap(k){const c=document.createElement("canvas");c.width=c.height=480;c
 async function countdown(k,ms){ms=ms||800;for(const n of ["3","2","1"]){$("bg").textContent=n;await wait(ms)}$("bg").textContent="📸";await wait(250);const c=snap(k);$("bg").textContent="";return c}
 function openG(g,t,d,simKey){stopAll();game=g;show("play");$("pt").textContent=t;$("pd").textContent=d;$("ex").innerHTML="";$("tg").classList.add("hide");$("bg").textContent="";$("nc").classList.add("hide");$("go").classList.remove("hide");$("go").textContent=tr("Start");$("sim").dataset.k=simKey;$("sim").textContent=tr(simKey);$("ov").getContext("2d").clearRect(0,0,$("ov").width,$("ov").height)}
 function tag(s){const t=$("tg");t.textContent=s;t.classList.toggle("hide",!s)}
-$("bk").onclick=()=>{stopAll();show("menu")};$("again").onclick=$("bk").onclick;$("sx").onclick=$("bk").onclick;$("ox").onclick=$("bk").onclick;$("cb").onclick=$("bk").onclick;
+$("bk").onclick=()=>{stopAll();if(TH=="fair"){location.href="index.html?theme=fair&hub=1";return}show("menu")};$("again").onclick=$("bk").onclick;$("sx").onclick=$("bk").onclick;$("ox").onclick=$("bk").onclick;$("cb").onclick=$("bk").onclick;
 /* ===== result, frames, GIF, pickup, consent ===== */
 let S=null,gid=null,FS="std";
 const HDL={company:["EMPLOYEE OF THE YEAR","CEO FOR A DAY","TEAM LEGEND"],fair:["STAND STAR","FAIR FAVOURITE"],wedding:["BEST DRESSED GUEST","DANCE FLOOR KING","PARTY OF THE YEAR"],birthday:["PARTY ANIMAL","STAR OF THE DAY","LEGEND AT 40"],party:["PARTY STAR","DANCE FLOOR HERO"],graduation:["CLASS OF 2027 STAR","MOST LIKELY TO SUCCEED"]};
