@@ -1,0 +1,24 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#eaf4f8}
+body{background:linear-gradient(160deg,var(--c1),var(--c2));min-height:100vh;min-height:100dvh}
+.wrap{max-width:480px;margin:0 auto;padding:16px 16px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;color:#fff;padding:4px 2px 14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:.3px}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-style:normal;font-size:19px}
+.ev{font-size:12px;opacity:.85;text-align:right}
+.card{background:#fff;border-radius:22px;padding:22px 18px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+h1{font-size:26px;line-height:1.15;margin:0 0 8px}
+p{line-height:1.45;margin:0 0 14px}
+.muted{color:#51697a;font-size:13px}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:16px;padding:15px 18px;min-height:52px;width:100%;cursor:pointer;background:var(--c1);color:#fff;font-size:17px;display:block;text-align:center;text-decoration:none;margin:10px 0 0}
+button.alt,.btn.alt{background:#e3eef4;color:var(--ink)}
+button.gold{background:var(--accent);color:var(--ink)}
+button:disabled{opacity:.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chip{width:auto;margin:0;padding:11px 16px;min-height:44px;font-size:15px;background:#e3eef4;color:var(--ink);border-radius:999px}
+.chip.on{background:var(--c1);color:#fff}
+.hide{display:none!important}
+input[type=email]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px solid #cfe0e9;border-radius:14px;margin-top:6px}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;margin:10px 0;color:#34505f}
+label.chk input{width:22px;height:22px;flex:none;margin-top:1px}
+.steps{display:flex;gap:6px;margin:0 0 14px}.steps b{flex:1;height:5px;border-radius:3px;background:#d5e4ec}.steps b.on{background:var(--c1)}
