@@ -32,7 +32,7 @@ body.tv .cv{margin:6px 0}body.tv .head h1{font-size:32px}body.tv #lbp li{font-si
 <div class="bar"><button id="rev" class="gold">Reveal the logo</button><button id="demo" class="alt">Add 40 demo guests</button><button id="clr" class="alt">Clear wall</button><button id="cel" class="alt">Celebrate</button><button id="tvb" class="gold">TV mode (fullscreen)</button><a id="back" href="index.html">Back to the photo booth</a></div>
 <p class="note" id="n"></p>
 </div>
-<script src="shared.js?v=3"></script><script src="cloud.js?v=1"></script>
+<script src="shared.js?v=4"></script><script src="cloud.js?v=1"></script>
 <script>
 const $=id=>document.getElementById(id),B=BRAND,KEY="pbdemo.tiles.v1";
 const COLS=96,ROWS=54,CW=10,CH=10;
@@ -42,18 +42,22 @@ $("n").textContent="Each guest who ticks the box adds a small tile of their pict
 let cloudT=[];const EVN=window.FXC?FXC.event(THEME_KEY):THEME_KEY;
 function all(){try{return JSON.parse(localStorage.getItem(KEY)||"[]").filter(t=>t.theme==THEME_KEY&&!t.cloud).concat(cloudT)}catch(e){return cloudT}}
 function fetchCloud(){if(!window.FXC)return;FXC.tiles(EVN).then(r=>{cloudT=r.map(x=>({id:"c"+x.id,d:FXC.pub(x.path),theme:THEME_KEY,cl:1}));refresh()}).catch(()=>{})}
-function logoMask(){ /* the logo = brand icon above the name and tagline, drawn big, sampled to a grid */
+function logoMask(logo){ /* the logo = brand badge (or icon) above the name and tagline, drawn big, sampled to a grid */
   const c=document.createElement("canvas");c.width=COLS*10;c.height=ROWS*10;const x=c.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,c.width,c.height);
   x.fillStyle="#fff";x.strokeStyle="#fff";x.textAlign="center";x.textBaseline="middle";x.lineJoin="round";
-  x.font="210px system-ui,'Apple Color Emoji','Segoe UI Emoji',sans-serif";x.fillText(B.icon,c.width/2,120);
-  let name=B.name,fs=190;do{x.font="900 "+fs+"px Georgia,serif";fs-=4}while(x.measureText(name).width>c.width*.92&&fs>30);x.lineWidth=Math.max(3,fs/18);x.strokeText(name,c.width/2,330);x.fillText(name,c.width/2,330);
+  let la=null;
+  if(logo){const lc=document.createElement("canvas");lc.width=c.width;lc.height=c.height;lc.getContext("2d").drawImage(logo,c.width/2-110,10,220,220);la=lc.getContext("2d").getImageData(0,0,c.width,c.height).data}
+  else{x.font="210px system-ui,'Apple Color Emoji','Segoe UI Emoji',sans-serif";x.fillText(B.icon,c.width/2,120)}
+  let name=B.name,fs=190;do{x.font="900 "+fs+"px "+(B.font||"Georgia,serif");fs-=4}while(x.measureText(name).width>c.width*.92&&fs>30);x.lineWidth=Math.max(3,fs/18);x.strokeText(name,c.width/2,330);x.fillText(name,c.width/2,330);
   if(B.tagline){let f2=64;do{x.font="800 "+f2+"px system-ui,sans-serif";f2-=3}while(x.measureText(B.tagline).width>c.width*.8&&f2>20);x.lineWidth=2;x.strokeText(B.tagline,c.width/2,460);x.fillText(B.tagline,c.width/2,460)}
   const d=x.getImageData(0,0,c.width,c.height).data,m=[];
-  for(let r=0;r<ROWS;r++)for(let q=0;q<COLS;q++){let s=0,n=0;for(let y=0;y<10;y+=3)for(let xx=0;xx<10;xx+=3){const i=((r*10+y)*c.width+q*10+xx)*4;s+=(d[i]+d[i+1]+d[i+2])/3;n++}m.push(s/n>110)}
+  for(let r=0;r<ROWS;r++)for(let q=0;q<COLS;q++){let s=0,a=0,n=0;for(let y=0;y<10;y+=3)for(let xx=0;xx<10;xx+=3){const p=(r*10+y)*c.width+q*10+xx,i=p*4;s+=(d[i]+d[i+1]+d[i+2])/3;if(la)a+=la[i+3];n++}m.push(s/n>110||(la&&a/n>80))}
+  if(logo){x.globalCompositeOperation="source-over";const gr=x.createLinearGradient(0,0,c.width,0);x.drawImage(logo,c.width/2-110,10,220,220)}
   return {m,c}}
-const LM=logoMask();
+let LM=logoMask();
 const ONS=[];LM.m.forEach((v,i)=>{if(v)ONS.push(i)});let sd=7;const rnd2=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let i=ONS.length-1;i>0;i--){const j=Math.floor(rnd2()*(i+1));[ONS[i],ONS[j]]=[ONS[j],ONS[i]]}
 const RANK=new Map();ONS.forEach((cell,k)=>RANK.set(cell,k));let FILLED=0;
+if(B.logo){const li=new Image();li.onload=()=>{LM=logoMask(li);ONS.length=0;LM.m.forEach((v,i)=>{if(v)ONS.push(i)});let sd2=7;for(let i=ONS.length-1;i>0;i--){const j=Math.floor(((sd2=(sd2*16807)%2147483647)/2147483647)*(i+1));[ONS[i],ONS[j]]=[ONS[j],ONS[i]]}RANK.clear();ONS.forEach((cell,k)=>RANK.set(cell,k));refresh()};li.src=B.logo}
 const imgs=[];let loadedFor="";
 function load(cb){const t=all();const sig=t.map(a=>a.id).join();if(sig===loadedFor&&imgs.length===t.length)return cb(t);loadedFor=sig;imgs.length=0;let k=0;
   if(!t.length)return cb(t);t.forEach((a,i)=>{const im=new Image();if(a.cl)im.crossOrigin="anonymous";im.onload=im.onerror=()=>{imgs[i]=im;if(++k==t.length)cb(t)};im.src=a.d})}
