@@ -51,9 +51,9 @@ input[type=text],textarea,input[type=email]{width:100%;font:inherit;font-size:16
 <div id="fmag" class="hide"><input type="text" id="hd" list="hdl" maxlength="34"><datalist id="hdl"></datalist></div>
 <div id="fcam" class="hide"><input type="text" id="ht" maxlength="26" placeholder="#hashtag"><input type="text" id="hm" maxlength="40" placeholder="Message"></div></div>
 <div id="gw" class="sec hide"><img id="gp" alt="" style="width:100%;border-radius:12px"><button class="alt" id="gdl" data-s>Save as GIF</button></div>
-<label class="chk"><input type="checkbox" id="wl"><span data-s>Show my picture on the event's mosaic wall (small tile, you can untick to remove it).</span></label>
+<label class="chk"><input type="checkbox" id="wl"><span data-s>Show my picture on the event's mosaic wall (a small 64 px tile, stored online in the EU until the event ends). Untick to remove it.</span></label>
 <button class="gold" id="dl" data-s>Save my picture</button>
-<div id="pk" class="sec hide"><h2 data-s>Pick up your picture</h2><div class="qr"><img id="qi" alt="QR"><p class="muted" id="qt"></p></div></div>
+<div id="pk" class="sec hide"><h2 data-s>Pick up your picture</h2><label class="chk"><input type="checkbox" id="pkc"><span>I agree that my picture is stored online on a server in the EU so I can download it on my phone. It is removed after the event.</span></label><button class="alt" id="pkb" disabled>Create my download link</button><div class="qr hide" id="qrb"><img id="qi" alt="QR"><p class="muted" id="qt"></p></div></div>
 <div id="dr" class="sec"><h2 data-s>Prize draw and news</h2>
 <input type="email" id="em" data-p="Email (only needed to enter the draw or get news)" placeholder="Email">
 <label class="chk"><input type="checkbox" id="c1"><span id="c1t"></span></label>
@@ -65,7 +65,7 @@ input[type=text],textarea,input[type=email]{width:100%;font:inherit;font-size:16
 <div class="card hide" id="stats"><h1>This booth's numbers</h1><p class="muted">Counted on this booth device only. Several booths would need a small server to add up.</p><div id="sbody"></div><button class="alt" id="sx">Back</button></div>
 <div class="card hide" id="offp"><h1>Offline use</h1><div id="obody" class="muted"></div><button class="alt" id="ox">Back</button></div>
 </div>
-<script src="shared.js?v=2"></script>
+<script src="shared.js?v=2"></script><script src="cloud.js?v=1"></script>
 <script>
 const $=id=>document.getElementById(id),B=BRAND,TH=THEME_KEY;
 /* ---- languages (guest-facing texts) ---- */
@@ -142,8 +142,12 @@ function result(title,pts,line,photo,gname,o){o=o||{};stopAll();show("res");$("r
   if(team&&pts>0){try{const a=jget(MK,[]);a.push({theme:TH,team,mi:-1,pts,t:Date.now(),booth:gname});localStorage.setItem(MK,JSON.stringify(a))}catch(e){}}
   $("rn").textContent=(team?tr("Team {0} gets {1} points. ",tr(team),pts):tr("No team chosen, so no team points. "))+tr("The picture stays on this booth device unless you save it or tick the wall box.");
   $("gw").classList.toggle("hide",!S.frames);if(S.frames){const b=gifEncode(S.frames,200,60);S.gif=new Blob([b],{type:"image/gif"});$("gp").src=URL.createObjectURL(S.gif)}
-  resetConsent();pickup()}
-$("wl").onchange=e=>{try{let a=jget(TK,[]).filter(t=>t.id!==gid);if(e.target.checked){const c=document.createElement("canvas");c.width=c.height=64;c.getContext("2d").drawImage(S.tile,0,0,64,64);a.push({id:gid,t:Date.now(),theme:TH,d:c.toDataURL("image/jpeg",.8)})}localStorage.setItem(TK,JSON.stringify(a))}catch(x){}};
+  ctile=null;resetConsent();pickup()}
+var ctile=null;
+$("wl").onchange=e=>{const on=e.target.checked;try{let a=jget(TK,[]).filter(t=>t.id!==gid);if(on){const c=document.createElement("canvas");c.width=c.height=64;c.getContext("2d").drawImage(S.tile,0,0,64,64);a.push({id:gid,t:Date.now(),theme:TH,d:c.toDataURL("image/jpeg",.8)})}localStorage.setItem(TK,JSON.stringify(a))}catch(x){}
+  if(!window.FXC)return;if(on){const c=document.createElement("canvas");c.width=c.height=64;c.getContext("2d").drawImage(S.tile,0,0,64,64);const myg=gid;
+    ctile=new Promise(r=>c.toBlob(r,"image/jpeg",.8)).then(bl=>FXC.addTile(FXC.event(TH),bl)).then(t=>{try{const a=jget(TK,[]),m=a.find(z=>z.id===myg);if(m){m.cloud=1;localStorage.setItem(TK,JSON.stringify(a))}}catch(x){}return t}).catch(()=>null)}
+  else if(ctile){const p=ctile;ctile=null;p.then(t=>t&&FXC.hideTile(t.id,t.token)).catch(()=>{})}};
 function dlBlob(b,n){const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
 $("dl").onclick=()=>$("cv").toBlob(b=>dlBlob(b,"booth-picture.png"));$("gdl").onclick=()=>S&&S.gif&&dlBlob(S.gif,"booth-collage.gif");
 /* GIF: uncompressed-style LZW (clear code every 250 pixels), 216-colour palette. Simple and valid, files are bigger than a normal GIF. */
@@ -160,10 +164,14 @@ function gifEncode(frames,size,delay){const out=[],b=(...a)=>a.forEach(v=>out.pu
 window.__gif=gifEncode;
 /* QR pickup */
 function loadQr(){return new Promise(r=>{if(window.qrcode)return r(true);const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";s.onload=()=>r(!!window.qrcode);s.onerror=()=>r(false);document.head.appendChild(s)})}
-async function pickup(){const box=$("pk");box.classList.add("hide");if(!await loadQr())return;
+async function pickup(){const box=$("pk");box.classList.add("hide");$("pkc").checked=false;$("pkb").disabled=true;$("qrb").classList.add("hide");if(!await loadQr())return;
   const t=document.createElement("canvas");t.width=t.height=56;t.getContext("2d").drawImage(S.tile,0,0,56,56);const u=t.toDataURL("image/jpeg",.3).split(",")[1];
-  const base=location.href.replace(/[^\/]*$/,"")+"pickup.html";let link=base+"#"+u;if(link.length>1700)link=base+"#demo";
-  const q=qrcode(0,"L");q.addData(link);q.make();$("qi").src=q.createDataURL(4);$("qt").textContent=tr("Scan with your phone. Demo: the QR holds a tiny preview. A real booth would link to a private download page.");box.classList.remove("hide");window.__pk=link.length}
+  const base=location.href.replace(/[^\/]*$/,"")+"pickup.html";let link=base+"#"+u;if(link.length>1700)link=base+"#demo";window.__tiny=link;box.classList.remove("hide")}
+function showQr(link,txt){const q=qrcode(0,"L");q.addData(link);q.make();$("qi").src=q.createDataURL(4);$("qt").textContent=txt;$("qrb").classList.remove("hide");window.__pk=link}
+$("pkc").onchange=()=>{$("pkb").disabled=!$("pkc").checked};
+$("pkb").onclick=async()=>{if(!$("pkc").checked||!window.FXC)return;$("pkb").disabled=true;$("qt").textContent=tr("Uploading your picture...");$("qrb").classList.remove("hide");
+  try{const bl=await FXC.jpeg($("cv"),1080,380000),p=await FXC.upload(bl,"shares"),base=location.href.replace(/[^\/]*$/,"")+"pickup.html";showQr(base+"#c="+p,tr("Scan with your phone to download your picture."))}
+  catch(e){showQr(window.__tiny,tr("No internet connection to the server. This QR holds a tiny preview only."))}};
 /* consent: draw and marketing are separate, both optional */
 function resetConsent(){$("c1").checked=$("c2").checked=false;$("em").value="";$("dm").textContent="";$("ds").disabled=false}
 $("ds").onclick=()=>{const d=$("c1").checked,m=$("c2").checked,e=$("em").value.trim();if(!d&&!m){$("dm").textContent=tr("Tick at least one box to send.");return}
