@@ -122,6 +122,10 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
   </div>
   <button id="dl" class="gold">Save my picture</button>
   <button id="prt" class="alt">Print</button>
+  <button id="qrb" class="alt">📲 Get it on my phone (QR code)</button>
+  <div id="qrbox" class="hide"><label class="chk"><input type="checkbox" id="qrc"><span>I agree my picture is stored online on a server in the EU so I can download it on my phone. It is removed after the event.</span></label>
+    <button id="qrgo" class="gold" disabled>Show my QR code</button>
+    <div style="text-align:center"><img id="qri" alt="QR code" class="hide" style="width:250px;height:250px;image-rendering:pixelated;border:8px solid #fff;border-radius:8px;background:#fff;margin-top:10px"><p class="muted" id="qrt"></p></div></div>
   <details id="xtra" style="margin-top:14px"><summary style="cursor:pointer;font-weight:800;padding:10px 0">Optional extras (all off by default)</summary>
     <label class="chk"><input type="checkbox" id="xai"><span>🦸 AI looks (superhero, astronaut, AI cartoon...)</span></label>
     <button type="button" id="xgame" class="alt">🎮 Play a game</button>
@@ -136,6 +140,9 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
   <button id="again" class="alt">Next guest</button>
 </section>
 </div>
+<div id="attract" class="hide" style="position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 35%,var(--c2),var(--c1) 70%);color:#fff;cursor:pointer"><div id="atic" style="font-size:96px;animation:pul 1.6s ease-in-out infinite"></div><div id="atn" style="font-size:42px;font-weight:900;margin:8px 0"></div><div id="att" style="font-size:20px;opacity:.9"></div><div style="margin-top:28px;background:var(--accent);color:var(--ink);font-weight:900;font-size:26px;border-radius:99px;padding:16px 34px;animation:pul 1.6s ease-in-out infinite">Tap to get your picture</div></div>
+<div id="rbar" class="hide" style="position:fixed;left:0;right:0;bottom:0;z-index:19;background:#ffd23f;color:#08283b;font-weight:800;text-align:center;padding:12px;font-size:16px"></div>
+<style>@keyframes pul{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}</style>
 <script src="shared.js?v=3"></script><script src="cloud.js?v=1"></script><script src="ai.js?v=2"></script>
 <script type="module">
 /* on-device background cut-out (MediaPipe selfie segmentation, runs in the phone's browser; photo is not uploaded) */
@@ -588,9 +595,36 @@ $("dl").onclick=()=>{
     $("sv").textContent="Saved. On iPhone: if it opens as an image, press and hold it and choose Save to Photos."},"image/png")};
 $("site").onclick=()=>{STORE.add("click");setTimeout(()=>location.href=B.site,150)};
 $("again").onclick=()=>{$("mz").checked=false;age="";score=0;photo=null;face=null;seg=null;segP=null;[...$("ages").children].forEach(c=>c.classList.remove("on"));$("sv").textContent="";show("s-photo");startCam()};
-if(new URLSearchParams(location.search).get("theme")){
+if(new URLSearchParams(location.search).get("theme")||new URLSearchParams(location.search).get("mode")==="event"){
   const goPhoto=()=>{show("s-photo");startCam()};
   if(THEME_KEY=="fair"&&new URLSearchParams(location.search).get("hub")==="1")hubRestore(ok=>{if(ok)hubShow();else goPhoto()});else goPhoto()}else{document.querySelector(".top").classList.add("hide");show("s-occ")}
+
+
+/* QR delivery: upload to the free EU store, link to pickup.html */
+function loadQr(){return new Promise(r=>{if(window.qrcode)return r(true);const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";sc.onload=()=>r(!!window.qrcode);sc.onerror=()=>r(false);document.head.appendChild(sc)})}
+$("qrb").onclick=()=>{$("qrbox").classList.toggle("hide")};$("qrc").onchange=()=>{$("qrgo").disabled=!$("qrc").checked};
+$("qrgo").onclick=async()=>{if(!$("qrc").checked||!window.FXC)return;$("qrgo").disabled=true;$("qrt").textContent="Uploading your picture...";
+  try{const ok=await loadQr();if(!ok)throw new Error("qr lib");const bl=await FXC.jpeg($("out"),1080,380000),path=await FXC.upload(bl,"shares"),link=location.href.replace(/[^\/]*(\?.*)?$/,"")+"pickup.html#c="+path;
+    const qq=qrcode(0,"L");qq.addData(link);qq.make();$("qri").src=qq.createDataURL(4);$("qri").classList.remove("hide");$("qrt").textContent="Scan with your phone to download your picture.";window.__qr=link;STORE.add("pickup")}
+  catch(e){$("qrt").textContent="No internet connection to the online store, so no QR code. Use Save my picture instead.";window.__qrerr=String(e)}
+  $("qrgo").disabled=false};
+/* prize draw leads (kept on this device for the results page) */
+(function(){const o=$("enter").onclick;$("enter").onclick=()=>{const m=$("mail").value.trim(),ok=/^\S+@\S+\.\S+$/.test(m)&&$("cons").checked;if(ok){try{const a=JSON.parse(localStorage.getItem("pbdemo.leads")||"[]");a.push({t:Date.now(),name:$("nm").value.trim(),email:m,age:age,news:true});localStorage.setItem("pbdemo.leads",JSON.stringify(a))}catch(e){}}o()}})();
+/* event mode: ?mode=event[&reset=60][&attract=45]. Occasion and branding are locked, the booth goes back to the start by itself. */
+const EVM=QS("mode")==="event";
+function QS(k){return new URLSearchParams(location.search).get(k)}
+if(EVM){const RESET=Math.max(15,parseInt(QS("reset"))||60),ATT=Math.max(10,parseInt(QS("attract"))||45);
+  const st=document.createElement("style");st.textContent="#chocc,#evg,#fedit,#bkhub{display:none!important}";document.head.appendChild(st);
+  $("atic").textContent=B.icon;$("atn").textContent=B.name;$("att").textContent=B.event+" · "+B.tagline;
+  const at=$("attract"),rb=$("rbar");let last=Date.now(),first=true;
+  const showAt=()=>{at.classList.remove("hide");at.style.display="flex"},hideAt=()=>{at.classList.add("hide");at.style.display="none"};
+  hideAt();showAt();
+  at.onclick=()=>{hideAt();last=Date.now();if(first){first=false}};
+  ["pointerdown","keydown","touchstart","input"].forEach(ev=>addEventListener(ev,()=>{last=Date.now();rb.classList.add("hide")},{passive:true,capture:true}));
+  setInterval(()=>{const idle=(Date.now()-last)/1000,onPhoto=!$("s-photo").classList.contains("hide");
+    if(onPhoto){if(idle>ATT&&at.classList.contains("hide"))showAt();rb.classList.add("hide");return}
+    if(idle>RESET){location.reload();return}
+    if(idle>RESET-10){rb.textContent="Starting over in "+Math.ceil(RESET-idle)+" s. Touch the screen to keep going.";rb.classList.remove("hide")}else rb.classList.add("hide")},1000)}
 
 /* ?tour=1 plays the base flow by itself in about 20 seconds, for a screen recording */
 if(new URLSearchParams(location.search).get("tour")){const bar=document.createElement("div");bar.style.cssText="position:fixed;left:0;right:0;top:0;z-index:9;background:#ffd23f;color:#08283b;font-weight:800;text-align:center;padding:8px;font-size:15px";bar.textContent="Demo walkthrough: photo, frame, take it home";document.body.appendChild(bar);
