@@ -79,8 +79,8 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
   <a class="gm" href="mosaic.html?theme=fair"><span class="e">🧩</span><span><b>Mosaic wall</b><small>Add your face to the wall that forms the logo.</small></span></a>
   <button type="button" class="gm" id="hh"><span class="e">🦸</span><span><b>Hero transform</b><small>Turn your photo into a cartoon, superhero or company character.</small></span></button>
   <button type="button" class="gm" id="hg"><span class="e">🏆</span><span><b>Game and leaderboard</b><small>Play with your face and climb the top scores.</small></span></button>
-  <div class="lab">Top scores on this booth</div><ol id="hlb" class="lbx"></ol>
-  <p class="muted">Demo: scores and the mosaic are kept on this booth device. One shared leaderboard across several booths needs a server.</p>
+  <div class="lab">Top scores (all booths)</div><ol id="hlb" class="lbx"></ol>
+  <p class="muted">Top scores are shared by all booths that are online (only the name Guest and the score are stored, never a photo). Offline, scores stay on this device.</p>
   <button type="button" id="hskip" class="link">Skip, show my picture</button>
 </section>
 
@@ -89,7 +89,7 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
   <div class="big" style="font-size:44px;text-align:center">🎉</div>
   <h1 style="text-align:center">Score <span id="fs"></span></h1>
   <p style="text-align:center" id="fsub"></p>
-  <div id="lbw" class="hide"><div class="lab">Top scores on this booth</div><ol id="lbd" class="lbx"></ol></div>
+  <div id="lbw" class="hide"><div class="lab">Top scores (all booths)</div><ol id="lbd" class="lbx"></ol></div>
   <p><b>Enter the prize draw to win <span class="pz2"></span>, then style your picture.</b></p>
   <p class="muted" style="margin:0">Your age group (optional, for event statistics only):</p>
   <div class="chips" id="ages"></div>
@@ -105,7 +105,7 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
   <div class="steps"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></div>
   <h1 id="rh">Make it yours</h1>
   <canvas id="out" width="1080" height="1350"></canvas>
-  <div class="lab">Look</div><div class="chips" id="flt"></div>
+  <div class="lab">Look</div><div class="chips" id="flt"></div><p class="muted" id="aist"></p>
   <div class="lab">Background <span id="segst" class="muted"></span></div><div class="chips" id="bgs"></div>
   <p class="muted" id="bgnote"></p>
   <div id="fedit" class="hide">
@@ -118,7 +118,7 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
     <label class="filebtn">Choose picture<input id="fpic" type="file" accept="image/*" hidden></label>
     <button type="button" id="fpicx" class="link hide">Remove small picture</button></div>
   </div>
-  <label class="chk"><input type="checkbox" id="mz"><span>Show my picture on the event's mosaic wall (a small tile). Untick to remove it.</span></label>
+  <label class="chk"><input type="checkbox" id="mz"><span>Show my picture on the event's mosaic wall (a small 64 px tile, stored online in the EU until the event ends). Untick to remove it.</span></label>
   <a id="mzlink" class="link" style="display:block" target="_blank">Open the mosaic wall</a>
   <button id="dl" class="gold">Save my picture</button>
   <div id="sv" class="muted" style="margin-top:6px"></div>
@@ -128,7 +128,7 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
   <button id="again" class="alt">Next guest</button>
 </section>
 </div>
-<script src="shared.js?v=2"></script>
+<script src="shared.js?v=2"></script><script src="cloud.js?v=1"></script><script src="ai.js?v=1"></script>
 <script type="module">
 /* on-device background cut-out (MediaPipe selfie segmentation, runs in the phone's browser; photo is not uploaded) */
 try{if(location.search.includes("nomp"))throw new Error("simulated CDN failure");window.__mp=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs")}catch(e){window.__mpErr=String(e)}
@@ -233,9 +233,13 @@ $("cskip").onclick=()=>{face=document.createElement("canvas");face.width=face.he
 /* trade fair hub + local leaderboard (this booth device only) */
 const LBK="fx.lb."+THEME_KEY;
 function lbGet(){try{return JSON.parse(localStorage.getItem(LBK)||"[]")}catch(e){return[]}}
-function lbAdd(s){const a=lbGet();const id=Date.now();a.push({s,id});a.sort((p,q)=>q.s-p.s);try{localStorage.setItem(LBK,JSON.stringify(a.slice(0,30)))}catch(e){}return id}
-function lbShow(el,me){const a=lbGet().slice(0,5);el.innerHTML="";if(!a.length){const li=document.createElement("li");li.textContent="No scores yet. Be the first.";el.appendChild(li);return}
-  a.forEach((r,i)=>{const li=document.createElement("li");li.textContent="Guest "+(String(r.id).slice(-3))+": "+r.s;if(r.id===me)li.className="me";el.appendChild(li)})}
+const EVT=()=>window.FXC?FXC.event(THEME_KEY):THEME_KEY;let lbPend=null,lbLast=null;
+function lbAdd(s){const a=lbGet();const id=Date.now();a.push({s,id});a.sort((p,q)=>q.s-p.s);try{localStorage.setItem(LBK,JSON.stringify(a.slice(0,30)))}catch(e){}
+  lbLast={id,s};if(window.FXC)lbPend=FXC.addScore(EVT(),"Guest "+String(id).slice(-3),s).catch(()=>{});return id}
+function lbShow(el,me){const a=lbGet().slice(0,5);el.innerHTML="";if(!a.length){const li=document.createElement("li");li.textContent="No scores yet. Be the first.";el.appendChild(li)}
+  a.forEach((r,i)=>{const li=document.createElement("li");li.textContent="Guest "+(String(r.id).slice(-3))+": "+r.s;if(r.id===me)li.className="me";el.appendChild(li)});
+  if(!window.FXC)return;Promise.resolve(lbPend).then(()=>FXC.top(EVT(),5)).then(rows=>{if(!rows||!rows.length)return;el.innerHTML="";let mk=false;
+    rows.forEach(r=>{const li=document.createElement("li");li.textContent=r.name+": "+r.score;if(!mk&&me&&lbLast&&r.name==="Guest "+String(lbLast.id).slice(-3)&&r.score===lbLast.s){li.className="me";mk=true}el.appendChild(li)})}).catch(()=>{})}
 let lastLb=0;
 function hubShow(){lbShow($("hlb"),lastLb);show("s-hub")}
 $("hh").onclick=()=>{flt="hero";result(false)};
@@ -325,7 +329,7 @@ function result(entered){ageLog();if(THEME_KEY=="fair")$("bkhub").classList.remo
 $("bkhub").onclick=()=>hubShow();
 /* 4. edit: looks (filters) and backgrounds, all on the phone */
 const EW=720,EH=778;let flt="natural",bgid="original",base=null,seg=null,segP=null,segState="idle",cache={};
-const FILTERS=[["natural","Natural"],["bw","Black & white"],["vintage","Vintage"],["pop","Pop"],["cartoon","Cartoon"]];
+const FILTERS=[["natural","Natural"],["bw","Black & white"],["vintage","Vintage"],["pop","Pop"],["cartoon","Cartoon"],["ai","AI cartoon"]];
 const BGS=[["original","Original"],["studio","Studio"],["blur","Blurred"],["brand","Brand colours"],["alps","Alps"],["beach","Beach"],["space","Space"],["party","Party"],["disco","Disco"]];
 if(THEME_KEY=="fair")FILTERS.push(["hero","Superhero"],["mascot","Company character"]);
 const NEEDSEG=["studio","blur","brand","alps","beach","space","party","disco"];
@@ -336,10 +340,12 @@ let gid=Date.now();const TK="pbdemo.tiles.v1";
 function tl(){try{return JSON.parse(localStorage.getItem(TK)||"[]")}catch(e){return[]}}
 function savetl(a){try{localStorage.setItem(TK,JSON.stringify(a))}catch(e){}}
 function addTile(){const c=document.createElement("canvas");c.width=c.height=64;c.getContext("2d").drawImage(base,80,50,560,560,0,0,64,64);
-  const a=tl().filter(t=>t.id!==gid);a.push({id:gid,t:Date.now(),theme:THEME_KEY,d:c.toDataURL("image/jpeg",.8)});savetl(a);STORE.add("tile")}
-function removeTile(){savetl(tl().filter(t=>t.id!==gid))}
+  const a=tl().filter(t=>t.id!==gid);a.push({id:gid,t:Date.now(),theme:THEME_KEY,d:c.toDataURL("image/jpeg",.8)});savetl(a);STORE.add("tile");
+  if(window.FXC){const myg=gid;ct=new Promise(r=>c.toBlob(r,"image/jpeg",.8)).then(b=>FXC.addTile(EVT(),b)).then(t=>{try{const a=tl(),m=a.find(z=>z.id===myg);if(m){m.cloud=1;savetl(a)}}catch(e){}return t}).catch(()=>null)}}
+let ct=null;
+function removeTile(){savetl(tl().filter(t=>t.id!==gid));if(ct){const p=ct;ct=null;p.then(t=>t&&FXC.hideTile(t.id,t.token)).catch(()=>{})}}
 $("mz").onchange=e=>{e.target.checked?addTile():removeTile()};$("mzlink").href="mosaic.html?theme="+THEME_KEY;
-function initEdit(){gid=Date.now();$("mz").checked=false;
+function initEdit(){gid=Date.now();ct=null;aiRes=null;aiKey="";$("mz").checked=false;
   flt="natural";bgid="original";cache={};logoImg=null;picImg=null;$("fpicx").classList.add("hide");frameDefaults();
   base=document.createElement("canvas");base.width=EW;base.height=EH;const x=base.getContext("2d");
   x.fillStyle="#fff";x.fillRect(0,0,EW,EH);const sc=Math.max(EW/photo.width,EH/photo.height);x.drawImage(photo,(EW-photo.width*sc)/2,(EH-photo.height*sc)/2,photo.width*sc,photo.height*sc);
@@ -393,9 +399,16 @@ function bgDraw(x,id){
     for(let i=0;i<110;i++){x.save();x.translate(r()*W,r()*H);x.rotate(r()*6);x.fillStyle=cols[Math.floor(r()*5)];x.fillRect(-6,-3,12+r()*8,6);x.restore()}}
   else if(id=="disco"){x.fillStyle="#12081f";x.fillRect(0,0,W,H);const cs=["#ff2e93","#2ee6ff","#ffe14d","#8a5cff"];cs.forEach((c,i)=>{g=x.createRadialGradient(W*(.15+i*.24),H*(.2+(i%2)*.4),5,W*(.15+i*.24),H*(.2+(i%2)*.4),W*.5);g.addColorStop(0,c);g.addColorStop(1,"rgba(0,0,0,0)");x.globalAlpha=.75;x.fillStyle=g;x.fillRect(0,0,W,H)});x.globalAlpha=1}
 }
+/* on-device AI cartoon */
+let aiRes=null,aiKey="",aiBusy="";const aiK=()=>gid+"|"+bgid+"|"+segState;
+function aiNeed(w){const key=aiK();if(aiKey===key||aiBusy===key)return;aiBusy=key;
+  $("aist").textContent="Making your AI cartoon. The first time it loads a small model (8 MB), then it takes a few seconds. Your photo stays on this phone.";
+  const snap=document.createElement("canvas");snap.width=EW;snap.height=EH;snap.getContext("2d").drawImage(w,0,0);
+  FXAI.run(snap).then(c=>{aiRes=c;aiKey=key;aiBusy="";$("aist").textContent="";window.__ai="done";render()}).catch(e=>{aiBusy="";window.__ai="fail:"+e;$("aist").textContent="The AI cartoon could not load. It needs internet once. Try the Cartoon look instead.";if(flt=="ai"){flt="cartoon";[...$("flt").children].forEach(c=>c.classList.toggle("on",c.dataset.id===flt));render()}})}
 /* pixel looks */
 function applyLook(cv,f){
-  if(f=="natural")return;const x=cv.getContext("2d"),im=x.getImageData(0,0,EW,EH),d=im.data,n=EW*EH;
+  if(f=="natural")return;
+  if(f=="ai"){if(aiRes&&aiKey===aiK()){const g2=cv.getContext("2d");g2.imageSmoothingQuality="high";g2.drawImage(aiRes,0,0,EW,EH)}return}const x=cv.getContext("2d"),im=x.getImageData(0,0,EW,EH),d=im.data,n=EW*EH;
   const clamp=v=>v<0?0:v>255?255:v;
   if(f=="bw"){for(let i=0;i<d.length;i+=4){let l=.3*d[i]+.59*d[i+1]+.11*d[i+2];l=clamp((l-128)*1.12+128);d[i]=d[i+1]=d[i+2]=l}}
   else if(f=="vintage"){const cx=EW/2,cy=EH/2,mr=Math.hypot(cx,cy);for(let p=0,i=0;p<n;p++,i+=4){const r=d[i],g=d[i+1],b=d[i+2];
@@ -473,6 +486,7 @@ function render2(safe){
     mx.imageSmoothingQuality="high";mx.drawImage(sm,0,0,EW,EH);
     px.globalCompositeOperation="destination-in";px.drawImage(mk,0,0);x.drawImage(pc,0,0)}
   else x.drawImage(base,0,0);
+  if(flt=="ai")aiNeed(w);
   applyLook(w,flt);
   const c=$("out"),o=c.getContext("2d"),W=1080,H=1350;
   const gg=o.createLinearGradient(0,0,W,H);gg.addColorStop(0,B.c1);gg.addColorStop(1,B.c2);o.fillStyle=gg;o.fillRect(0,0,W,H);
