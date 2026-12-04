@@ -55,8 +55,7 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
   <canvas id="crop" width="440" height="440"></canvas>
   <input id="zoom" type="range" min="60" max="180" value="100" aria-label="Zoom">
   <p class="muted" style="text-align:center;margin:2px 0 0">Slide to zoom. Move the picture by dragging it.</p>
-  <button id="cok" class="gold">Looks good, play</button>
-  <button id="cskip" class="alt">Skip game (demo shortcut)</button>
+  <button id="cok" class="gold">Looks good, continue</button>
   <button id="cretake" class="alt">Retake photo</button>
 </section>
 
@@ -227,8 +226,6 @@ $("cretake").onclick=()=>{photo=null;show("s-photo");startCam()};
 $("cok").onclick=()=>{
   face=document.createElement("canvas");face.width=face.height=160;cropTo(face.getContext("2d"),160);
   STORE.add("participant");if(THEME_KEY=="fair"){hubSave();hubShow()}else startGame()};
-$("cskip").onclick=()=>{face=document.createElement("canvas");face.width=face.height=160;cropTo(face.getContext("2d"),160);STORE.add("participant");
-  score=250;eaten=0;factsRead=0;STORE.add("game",{score});finishGame()};
 
 /* trade fair hub + local leaderboard (this booth device only) */
 const LBK="fx.lb."+THEME_KEY;
