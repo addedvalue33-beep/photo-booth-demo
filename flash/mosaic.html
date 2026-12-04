@@ -13,50 +13,83 @@ body{background:#05080c;color:#fff}
 .bar button{width:auto;flex:1 1 140px;min-height:46px;padding:10px 14px}
 .bar a{color:#9fb3c0;font-size:13px;align-self:center;text-decoration:underline}
 .note{color:#9fb3c0;font-size:12px;margin-top:10px;line-height:1.5}
+.main{display:grid;grid-template-columns:1fr 250px;gap:12px;align-items:start}
+.cv{margin:10px 0 6px}
+#lbp{background:#0d141b;border-radius:14px;padding:12px 14px;margin-top:10px}#lbp h2{font-size:16px;margin:0 0 6px;color:#ffd23f}#lbp ol{margin:0;padding-left:22px;font-size:16px}#lbp li{padding:4px 0}#lbp li:first-child{font-weight:800;color:#ffd23f}
+.prog{height:12px;background:#16212b;border-radius:99px;overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#fff);transition:width 1s}
+#cf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#done{position:absolute;left:0;right:0;top:42%;text-align:center;font-size:44px;font-weight:900;text-shadow:0 4px 24px #000;opacity:0;transition:opacity .6s;pointer-events:none}#done.on{opacity:1}
+body.tv .bar,body.tv .note,body.tv #back{display:none!important}
+body.tv .stage{max-width:none;height:100vh;padding:10px 16px;display:flex;flex-direction:column}
+body.tv .main{flex:1;min-height:0;grid-template-columns:1fr 24vw}
+body.tv .cv{margin:6px 0}body.tv .head h1{font-size:32px}body.tv #lbp li{font-size:2.2vw}body.tv #lbp h2{font-size:2vw}body.tv{cursor:none}
+@media(max-width:760px){.main{grid-template-columns:1fr}}
 </style></head><body><div class="stage">
 <div class="head"><h1 id="t">Mosaic wall</h1><span id="cnt"></span></div>
-<div class="cv"><canvas id="mz" width="960" height="540"></canvas><canvas id="ov" width="960" height="540"></canvas></div>
-<div class="bar"><button id="rev" class="gold">Reveal the logo</button><button id="demo" class="alt">Add 40 demo guests</button><button id="clr" class="alt">Clear wall</button><a id="back" href="index.html">Back to the photo booth</a></div>
+<div class="prog"><i id="pg"></i></div>
+<div class="main"><div class="cv"><canvas id="mz" width="960" height="540"></canvas><canvas id="ov" width="960" height="540"></canvas><canvas id="cf" width="960" height="540"></canvas><div id="done"></div></div>
+<aside id="lbp"><h2>🏆 Top scores</h2><ol id="lb"><li>No scores yet</li></ol><p class="note" id="lbn" style="margin:8px 0 0"></p></aside></div>
+<div class="bar"><button id="rev" class="gold">Reveal the logo</button><button id="demo" class="alt">Add 40 demo guests</button><button id="clr" class="alt">Clear wall</button><button id="cel" class="alt">Celebrate</button><button id="tvb" class="gold">TV mode (fullscreen)</button><a id="back" href="index.html">Back to the photo booth</a></div>
 <p class="note" id="n"></p>
 </div>
-<script src="shared.js?v=2"></script><script src="cloud.js?v=1"></script>
+<script src="shared.js?v=3"></script><script src="cloud.js?v=1"></script>
 <script>
 const $=id=>document.getElementById(id),B=BRAND,KEY="pbdemo.tiles.v1";
-const COLS=64,ROWS=36,CW=15,CH=15;
+const COLS=96,ROWS=54,CW=10,CH=10;
+const QS=new URLSearchParams(location.search),GOAL=Math.max(5,parseInt(QS.get("goal"))||60),URLTV=QS.get("tv")==="1";
 $("t").textContent=B.name+" mosaic wall";$("back").href="index.html?theme="+THEME_KEY;
-$("n").textContent="Each guest who ticks the box adds a small tile of their picture. Together the tiles form the logo, tinted in the brand colours. Tiles are shared online between all booths of this event (stored on a server in the EU). Guests remove their tile by unticking the box. If the booth is offline, tiles stay on this device until it is back online.";
+$("n").textContent="Each guest who ticks the box adds a small tile of their picture. The logo fills in as guests join and is complete at "+GOAL+" guests (change with ?goal=100). Open with ?tv=1 or press TV mode for a clean fullscreen wall for a big screen. Tiles are shared online between all booths of this event (stored on a server in the EU). Guests remove their tile by unticking the box. If the booth is offline, tiles stay on this device until it is back online.";
 let cloudT=[];const EVN=window.FXC?FXC.event(THEME_KEY):THEME_KEY;
 function all(){try{return JSON.parse(localStorage.getItem(KEY)||"[]").filter(t=>t.theme==THEME_KEY&&!t.cloud).concat(cloudT)}catch(e){return cloudT}}
 function fetchCloud(){if(!window.FXC)return;FXC.tiles(EVN).then(r=>{cloudT=r.map(x=>({id:"c"+x.id,d:FXC.pub(x.path),theme:THEME_KEY,cl:1}));refresh()}).catch(()=>{})}
-function logoMask(){ /* the logo = brand icon above the name, drawn big, sampled to a grid */
+function logoMask(){ /* the logo = brand icon above the name and tagline, drawn big, sampled to a grid */
   const c=document.createElement("canvas");c.width=COLS*10;c.height=ROWS*10;const x=c.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,c.width,c.height);
-  x.fillStyle="#fff";x.textAlign="center";x.textBaseline="middle";
-  x.font="190px system-ui,'Apple Color Emoji','Segoe UI Emoji',sans-serif";x.fillText(B.icon,c.width/2,105);
-  let name=B.name,fs=170;do{x.font="900 "+fs+"px Georgia,serif";fs-=4}while(x.measureText(name).width>c.width*.94&&fs>30);x.fillText(name,c.width/2,285);
+  x.fillStyle="#fff";x.strokeStyle="#fff";x.textAlign="center";x.textBaseline="middle";x.lineJoin="round";
+  x.font="210px system-ui,'Apple Color Emoji','Segoe UI Emoji',sans-serif";x.fillText(B.icon,c.width/2,120);
+  let name=B.name,fs=190;do{x.font="900 "+fs+"px Georgia,serif";fs-=4}while(x.measureText(name).width>c.width*.92&&fs>30);x.lineWidth=Math.max(3,fs/18);x.strokeText(name,c.width/2,330);x.fillText(name,c.width/2,330);
+  if(B.tagline){let f2=64;do{x.font="800 "+f2+"px system-ui,sans-serif";f2-=3}while(x.measureText(B.tagline).width>c.width*.8&&f2>20);x.lineWidth=2;x.strokeText(B.tagline,c.width/2,460);x.fillText(B.tagline,c.width/2,460)}
   const d=x.getImageData(0,0,c.width,c.height).data,m=[];
   for(let r=0;r<ROWS;r++)for(let q=0;q<COLS;q++){let s=0,n=0;for(let y=0;y<10;y+=3)for(let xx=0;xx<10;xx+=3){const i=((r*10+y)*c.width+q*10+xx)*4;s+=(d[i]+d[i+1]+d[i+2])/3;n++}m.push(s/n>110)}
   return {m,c}}
 const LM=logoMask();
+const ONS=[];LM.m.forEach((v,i)=>{if(v)ONS.push(i)});let sd=7;const rnd2=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let i=ONS.length-1;i>0;i--){const j=Math.floor(rnd2()*(i+1));[ONS[i],ONS[j]]=[ONS[j],ONS[i]]}
+const RANK=new Map();ONS.forEach((cell,k)=>RANK.set(cell,k));let FILLED=0;
 const imgs=[];let loadedFor="";
 function load(cb){const t=all();const sig=t.map(a=>a.id).join();if(sig===loadedFor&&imgs.length===t.length)return cb(t);loadedFor=sig;imgs.length=0;let k=0;
   if(!t.length)return cb(t);t.forEach((a,i)=>{const im=new Image();if(a.cl)im.crossOrigin="anonymous";im.onload=im.onerror=()=>{imgs[i]=im;if(++k==t.length)cb(t)};im.src=a.d})}
 function draw(t){
+  FILLED=Math.min(ONS.length,Math.round(ONS.length*Math.min(1,t.length/GOAL)));$("pg").style.width=Math.min(100,t.length/GOAL*100)+"%";
+  if(t.length>=GOAL&&!fired){fired=true;let seen=false;try{seen=localStorage.getItem("fx.wall.done."+EVN+"."+GOAL)}catch(e){}if(!seen){try{localStorage.setItem("fx.wall.done."+EVN+"."+GOAL,"1")}catch(e){}celebrate()}}
+  if(t.length<GOAL)fired=false;
   const x=$("mz").getContext("2d");x.fillStyle="#05080c";x.fillRect(0,0,960,540);
   const lg=x.createLinearGradient(0,0,960,540);lg.addColorStop(0,B.accent);lg.addColorStop(1,B.c2);
   for(let r=0;r<ROWS;r++)for(let q=0;q<COLS;q++){
-    const on=LM.m[r*COLS+q],px=q*CW,py=r*CH;
+    const on=LM.m[r*COLS+q]&&(RANK.get(r*COLS+q)<FILLED),isLogo=LM.m[r*COLS+q],px=q*CW,py=r*CH;
     if(t.length){const im=imgs[(r*COLS+q*7+r*3)%t.length];if(im&&im.width){x.globalAlpha=on?1:.55;x.drawImage(im,px,py,CW,CH)}}
     x.globalAlpha=1;
     if(on){x.globalCompositeOperation="multiply";x.fillStyle=(q+r)%2?B.c2:B.accent;x.globalAlpha=.78;x.fillRect(px,py,CW,CH);x.globalCompositeOperation="source-over";x.globalAlpha=.18;x.fillStyle="#fff";x.fillRect(px,py,CW,CH)}
-    else{x.fillStyle="#05080c";x.globalAlpha=.86;x.fillRect(px,py,CW,CH)}
+    else{x.fillStyle="#05080c";x.globalAlpha=isLogo?.7:.86;x.fillRect(px,py,CW,CH);if(isLogo){x.globalAlpha=.22;x.fillStyle=B.accent;x.fillRect(px+3,py+3,CW-6,CH-6)}}
     x.globalAlpha=1;x.strokeStyle="rgba(0,0,0,.35)";x.strokeRect(px+.5,py+.5,CW-1,CH-1)}
-  $("cnt").textContent=t.length?t.length+" guest"+(t.length>1?"s":"")+" on the wall":"No pictures yet";
+  $("cnt").textContent=t.length?t.length+" of "+GOAL+" guests"+(t.length>=GOAL?" - logo complete!":""):"No pictures yet. Goal: "+GOAL+" guests";
   if(!t.length){x.fillStyle="#fff";x.font="700 28px system-ui,sans-serif";x.textAlign="center";x.fillText("Waiting for the first guest…",480,270)}}
 function ovl(){const x=$("ov").getContext("2d");x.clearRect(0,0,960,540);x.fillStyle="rgba(5,8,12,.82)";x.fillRect(0,0,960,540);
   const t=document.createElement("canvas");t.width=960;t.height=540;const u=t.getContext("2d");u.drawImage(LM.c,0,0,960,540);
   const im=u.getImageData(0,0,960,540),d=im.data;for(let i=0;i<d.length;i+=4){const l=(d[i]+d[i+1]+d[i+2])/3;d[i]=d[i+1]=d[i+2]=255;d[i+3]=l>110?255:0}u.putImageData(im,0,0);
   u.globalCompositeOperation="source-in";const g=u.createLinearGradient(0,0,960,540);g.addColorStop(0,B.accent);g.addColorStop(1,"#fff");u.fillStyle=g;u.fillRect(0,0,960,540);
   x.drawImage(t,0,0)}
+let fired=false;
+function celebrate(){const c=$("cf"),x=c.getContext("2d"),P=[],cols=["#ffd23f","#fff",B.accent,B.c2,"#ff5fa2","#4dd2ff","#7cff6b"];for(let i=0;i<260;i++)P.push({x:Math.random()*960,y:-Math.random()*540,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,w:6+Math.random()*8,h:4+Math.random()*6,c:cols[i%cols.length]});
+  const d=$("done");d.textContent="🎉 "+B.name+" logo complete! 🎉";d.classList.add("on");$("ov").classList.remove("on");let t0=performance.now();
+  (function f(now){x.clearRect(0,0,960,540);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});
+    if(now-t0<7000)requestAnimationFrame(f);else{x.clearRect(0,0,960,540);setTimeout(()=>d.classList.remove("on"),4000)}})(t0)}
+function lbLoad(){const L=$("lb");const show=a=>{L.innerHTML="";if(!a.length){L.innerHTML="<li>No scores yet</li>";return}a.slice(0,8).forEach(r=>{const li=document.createElement("li");li.textContent=r.name+": "+r.score;L.appendChild(li)})};
+  let loc=[];try{loc=JSON.parse(localStorage.getItem("fx.lb."+THEME_KEY)||"[]").map(r=>({name:"Guest "+String(r.id).slice(-3),score:r.s}))}catch(e){}show(loc);
+  if(window.FXC)FXC.top(EVN,8).then(r=>{if(r&&r.length)show(r)}).catch(()=>{})}
+lbLoad();setInterval(lbLoad,15000);
+function tv(on){document.body.classList.toggle("tv",on);if(on&&document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{})}
+$("tvb").onclick=()=>tv(true);$("cel").onclick=()=>celebrate();
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&!URLTV)document.body.classList.remove("tv")});
+if(URLTV){document.body.classList.add("tv");addEventListener("pointerdown",()=>{if(document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{})},{once:true})}
 function refresh(){load(t=>draw(t))}
 refresh();ovl();fetchCloud();setInterval(fetchCloud,15000);setInterval(refresh,2000);addEventListener("storage",refresh);
 $("rev").onclick=()=>{const o=$("ov");o.classList.toggle("on");$("rev").textContent=o.classList.contains("on")?"Hide the logo":"Reveal the logo"};
