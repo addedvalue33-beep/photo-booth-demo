@@ -104,7 +104,7 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
   <div class="steps"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></div>
   <h1 id="rh">Make it yours</h1>
   <canvas id="out" width="1080" height="1350"></canvas>
-  <div class="lab">Look</div><div class="chips" id="flt"></div><p class="muted" id="aist"></p><label class="chk hide" id="hzw"><input type="checkbox" id="hz"><span>To create this look, my photo is sent for a few seconds to an AI server (Cloudflare, not stored). Tick to allow.</span></label>
+  <div class="lab">Look</div><div class="chips" id="flt"></div><p class="muted" id="aist"></p><div class="hide" id="hmw"><div class="lab">AI mode</div><div class="chips" id="hm"></div><p class="muted" id="hmn"></p></div><label class="chk hide" id="hzw"><input type="checkbox" id="hz"><span>To create this look, my photo is sent for a few seconds to an AI server (Cloudflare, not stored). Tick to allow.</span></label>
   <div class="lab">Background <span id="segst" class="muted"></span></div><div class="chips" id="bgs"></div>
   <p class="muted" id="bgnote"></p>
   <div id="fedit" class="hide">
@@ -127,7 +127,7 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
   <button id="again" class="alt">Next guest</button>
 </section>
 </div>
-<script src="shared.js?v=2"></script><script src="cloud.js?v=1"></script><script src="ai.js?v=1"></script>
+<script src="shared.js?v=2"></script><script src="cloud.js?v=1"></script><script src="ai.js?v=2"></script>
 <script type="module">
 /* on-device background cut-out (MediaPipe selfie segmentation, runs in the phone's browser; photo is not uploaded) */
 try{if(location.search.includes("nomp"))throw new Error("simulated CDN failure");window.__mp=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs")}catch(e){window.__mpErr=String(e)}
@@ -247,6 +247,7 @@ let lastLb=0;
 function hubShow(){lbShow($("hlb"),lastLb);show("s-hub")}
 $("hh").onclick=()=>{result(false);const c=[...$("flt").children].find(c=>c.dataset.id=="hero");if(c)c.click()};
 $("hz").onchange=()=>{cFail="";render()};
+
 $("hg").onclick=()=>startGame();
 $("hskip").onclick=()=>result(false);
 /* 2. the game: your face eats, grows, avoids rocks, and each glowing bite teaches something */
@@ -410,10 +411,44 @@ function aiNeed(w){const key=aiK();if(aiKey===key||aiBusy===key)return;aiBusy=ke
   $("aist").textContent="Making your AI cartoon. The first time it loads a small model (8 MB), then it takes a few seconds. Your photo stays on this phone.";
   const snap=document.createElement("canvas");snap.width=EW;snap.height=EH;snap.getContext("2d").drawImage(w,0,0);
   FXAI.run(snap).then(c=>{aiRes=c;aiKey=key;aiBusy="";$("aist").textContent="";window.__ai="done";render()}).catch(e=>{aiBusy="";window.__ai="fail:"+e;$("aist").textContent="The AI cartoon could not load. It needs internet once. Try the Cartoon look instead.";if(flt=="ai"){flt="cartoon";[...$("flt").children].forEach(c=>c.classList.toggle("on",c.dataset.id===flt));render()}})}
+
+/* template mode: ready-made AI picture + guest face placed on it, all on the phone */
+let AIMODE=localStorage.getItem("fx.aimode")||"tpl";
+const OVAL=[10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109];
+let flP=null,tplC={};
+function getFL(){if(flP)return flP;flP=(async()=>{if(!window.__mp&&!window.__mpErr)await new Promise(r=>addEventListener("mp-done",r,{once:true}));
+  if(!window.__mp)throw new Error("no lib");const {FilesetResolver,FaceLandmarker}=window.__mp;
+  const fs=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+  return FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",delegate:"CPU"},runningMode:"IMAGE",numFaces:1})})().catch(e=>{flP=null;throw e});return flP}
+function faceGeo(fl,cv){const r=fl.detect(cv);if(!r.faceLandmarks||!r.faceLandmarks[0])return null;const L=r.faceLandmarks[0],W=cv.width,H=cv.height,P=i=>[L[i].x*W,L[i].y*H];
+  const av=(a,b)=>[(P(a)[0]+P(b)[0])/2,(P(a)[1]+P(b)[1])/2],le=av(33,133),re=av(362,263),em=[(le[0]+re[0])/2,(le[1]+re[1])/2];
+  const ov=OVAL.map(P),xs=ov.map(q=>q[0]),ys=ov.map(q=>q[1]);
+  return{em,ang:Math.atan2(re[1]-le[1],re[0]-le[0]),ov,fw:Math.max(...xs)-Math.min(...xs),de:Math.hypot(re[0]-le[0],re[1]-le[1])}}
+function loadTpl(id){return tplC[id]||(tplC[id]=new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(new Error("tpl"));im.src=window.FXTPL[id]}).then(async im=>{const c=document.createElement("canvas");c.width=512;c.height=640;c.getContext("2d").drawImage(im,0,0,512,640);
+  const g=window.FXTPLG&&window.FXTPLG[id];if(!g)throw new Error("no face in template");return{img:c,g}}))}
+async function placeFace(w,id){const fl=await getFL(),gg=faceGeo(fl,w);if(!gg)throw new Error("no face");const T=await loadTpl(id),tg=T.g;
+  const out=document.createElement("canvas");out.width=512;out.height=640;const x=out.getContext("2d");x.drawImage(T.img,0,0);
+  const sc=tg.fw/gg.fw*1.0,rot=tg.ang-gg.ang;
+  const lay=document.createElement("canvas");lay.width=512;lay.height=640;const lx=lay.getContext("2d");
+  lx.translate(tg.em[0],tg.em[1]);lx.rotate(rot);lx.scale(sc,sc);lx.translate(-gg.em[0],-gg.em[1]);lx.drawImage(w,0,0);lx.setTransform(1,0,0,1,0,0);
+  /* colour match: average skin colour on the cheeks of guest layer vs template */
+  const mean=(cv,pts)=>{const d=cv.getContext("2d");let r=0,g=0,b=0,n=0;pts.forEach(([px,py])=>{const q=d.getImageData(Math.max(0,Math.min(cv.width-5,px-2|0)),Math.max(0,Math.min(cv.height-5,py-2|0)),5,5).data;for(let i=0;i<q.length;i+=4){r+=q[i];g+=q[i+1];b+=q[i+2];n++}});return[r/n,g/n,b/n]};
+  const cheeks=g=>{const dx=g.de*.55,dy=g.de*.75,c=Math.cos(g.ang),s=Math.sin(g.ang);return[[-dx,dy],[dx,dy],[0,dy*.2]].map(([a,b])=>[g.em[0]+a*c-b*s,g.em[1]+a*s+b*c])};
+  const tc=cheeks(tg),gc=cheeks({em:tg.em,de:tg.de,ang:tg.ang});
+  const mT=mean(out,tc),mG=mean(lay,gc),off=[0,1,2].map(i=>Math.max(-45,Math.min(45,(mT[i]-mG[i])*.8)));
+  /* soft face mask from the guest oval, mapped onto the template */
+  const m=document.createElement("canvas");m.width=512;m.height=640;const mx=m.getContext("2d");
+  const cs=Math.cos(rot)*sc,sn=Math.sin(rot)*sc,pt=([a,b])=>{const u=a-gg.em[0],v=b-gg.em[1];return[tg.em[0]+u*cs-v*sn,tg.em[1]+u*sn+v*cs]};
+  const poly=gg.ov.map(pt),cx=poly.reduce((a,q)=>a+q[0],0)/poly.length,cy=poly.reduce((a,q)=>a+q[1],0)/poly.length,k=.9;
+  mx.filter="blur("+Math.max(3,tg.fw/14)+"px)";mx.fillStyle="#000";mx.beginPath();poly.forEach(([a,b],i)=>{const px=cx+(a-cx)*k,py=cy+(b-cy)*k;i?mx.lineTo(px,py):mx.moveTo(px,py)});mx.closePath();mx.fill();
+  const im2=lx.getImageData(0,0,512,640),d=im2.data;for(let i=0;i<d.length;i+=4){d[i]=Math.max(0,Math.min(255,d[i]+off[0]));d[i+1]=Math.max(0,Math.min(255,d[i+1]+off[1]));d[i+2]=Math.max(0,Math.min(255,d[i+2]+off[2]))}lx.putImageData(im2,0,0);
+  lx.globalCompositeOperation="destination-in";lx.drawImage(m,0,0);x.drawImage(lay,0,0);return out}
 /* cloud AI looks (Cloudflare Workers AI) */
-let cRes={},cBusy="";const cK=()=>flt+"|"+gid+"|"+bgid+"|"+segState;
+let cRes={},cBusy="";const cK=()=>AIMODE+"|"+flt+"|"+gid+"|"+bgid+"|"+segState;
 const cReady=()=>CLOUD.includes(flt)&&cRes[cK()];
 function cNeed(w){const key=cK();const st=$("aist");
+  if(AIMODE=="tpl"){if(cRes[key]||cBusy===key)return;cBusy=key;st.textContent="Placing your face on the ready-made picture...";const snap=document.createElement("canvas");snap.width=EW;snap.height=EH;snap.getContext("2d").drawImage(w,0,0);
+    placeFace(snap,flt).then(c=>{cRes[key]=c;cBusy="";window.__cl="done";if(cK()===key)st.textContent="";render()}).catch(e=>{cBusy="";window.__cl="fail:"+e;st.textContent=/no face/.test(e.message)?"No face found. Look straight into the camera with your whole face visible, then try again. Showing the simple filter instead.":"The ready-made look could not load. It needs internet once. Showing the simple filter instead.";cFail=key;render()});return}
   if(!$("hz").checked){st.textContent="Tick the box below to allow the AI look. Until then you see your normal photo.";return}
   if(cRes[key]||cBusy===key)return;cBusy=key;st.textContent="Creating your look with AI. This takes about 5 to 10 seconds...";
   const f=flt,c=document.createElement("canvas");c.width=512;c.height=640;const sw=EH*.8;c.getContext("2d").drawImage(w,(EW-sw)/2,0,sw,EH,0,0,512,640);
@@ -421,13 +456,15 @@ function cNeed(w){const key=cK();const st=$("aist");
     const go=n=>fetch(CF+"?style="+f+"&t="+n,{method:"POST",body:b,signal:ctl.signal}).then(r=>r.json().then(j=>{if(!r.ok||!j.image)throw new Error(j.error||r.status);return j.image})).catch(e=>{if(n<3)return go(n+1);throw e});
     go(1).then(b64=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(new Error("img"));im.src="data:image/jpeg;base64,"+b64})).then(im=>{clearTimeout(tm);cRes[key]=im;cBusy="";window.__cl="done";if(cK()===key)st.textContent="";render()}).catch(e=>{clearTimeout(tm);cBusy="";window.__cl="fail:"+e;st.textContent="The AI look is not available right now (offline or the free daily limit is used up). Showing the simple filter instead.";cFail=key;render()})},"image/jpeg",.9)}
 let cFail="";
+(function(){const L=[["tpl","Ready-made picture + my face"],["gen","New AI picture of me"]],el=$("hm");L.forEach(([id,l])=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=l;b.dataset.id=id;b.onclick=()=>{AIMODE=id;try{localStorage.setItem("fx.aimode",id)}catch(e){}cFail="";sync();render()};el.appendChild(b)});
+ function sync(){[...el.children].forEach(c=>c.classList.toggle("on",c.dataset.id===AIMODE));$("hmn").textContent=AIMODE=="tpl"?"Instant and free. Your face is placed on a ready-made picture on your phone and never leaves it. Looks less natural than a new AI picture.":"A new picture is created for you by AI (about 5 to 10 seconds). Your photo is sent to an AI server. Limited number per day."}sync()})();
 function busyOv(c,t){const x=c.getContext("2d");x.fillStyle="rgba(10,10,30,.72)";x.fillRect(0,0,EW,EH);x.fillStyle="#fff";x.textAlign="center";x.font="700 40px system-ui,sans-serif";
   const L=t.split("|");L.forEach((l,i)=>x.fillText(l,EW/2,EH/2-20+i*52));x.textAlign="start"}
 /* pixel looks */
 function applyLook(cv,f){
   if(f=="natural")return;
   if(f=="ai"){if(aiRes&&aiKey===aiK()){const g2=cv.getContext("2d");g2.imageSmoothingQuality="high";g2.drawImage(aiRes,0,0,EW,EH)}else busyOv(cv,"Creating your AI cartoon|please wait...");return}
-  if(CLOUD.includes(f)&&cFail!==cK()){const r=cRes[cK()],g2=cv.getContext("2d");if(r){g2.imageSmoothingQuality="high";const k=Math.max(EW/512,EH/640);g2.drawImage(r,(EW-512*k)/2,(EH-640*k)/2,512*k,640*k)}else busyOv(cv,$("hz").checked?"Creating your look|about 5 to 10 seconds...":"Tick the box below|to allow the AI look");return}
+  if(CLOUD.includes(f)&&cFail!==cK()){const r=cRes[cK()],g2=cv.getContext("2d");if(r){g2.imageSmoothingQuality="high";const k=Math.max(EW/512,EH/640);g2.drawImage(r,(EW-512*k)/2,(EH-640*k)/2,512*k,640*k)}else busyOv(cv,(AIMODE=="tpl"||$("hz").checked)?(AIMODE=="tpl"?"Placing your face|please wait...":"Creating your look|about 5 to 10 seconds..."):"Tick the box below|to allow the AI look");return}
   if(CLOUD.includes(f))f="hero";const x=cv.getContext("2d"),im=x.getImageData(0,0,EW,EH),d=im.data,n=EW*EH;
   const clamp=v=>v<0?0:v>255?255:v;
   if(f=="bw"){for(let i=0;i<d.length;i+=4){let l=.3*d[i]+.59*d[i+1]+.11*d[i+2];l=clamp((l-128)*1.12+128);d[i]=d[i+1]=d[i+2]=l}}
@@ -507,7 +544,7 @@ function render2(safe){
     px.globalCompositeOperation="destination-in";px.drawImage(mk,0,0);x.drawImage(pc,0,0)}
   else x.drawImage(base,0,0);
   if(flt=="ai")aiNeed(w);
-  $("hzw").classList.toggle("hide",!CLOUD.includes(flt));
+  $("hzw").classList.toggle("hide",!CLOUD.includes(flt)||AIMODE=="tpl");$("hmw").classList.toggle("hide",!CLOUD.includes(flt));
   if(CLOUD.includes(flt)){if(cFail&&cFail!==cK())cFail="";if(cFail!==cK())cNeed(w);else $("aist").textContent=$("aist").textContent||""}
   else if(flt!="ai")$("aist").textContent="";
   applyLook(w,flt);
