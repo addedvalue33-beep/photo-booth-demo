@@ -17,7 +17,7 @@ const PT=[
  [/^Touch and drag: your face follows your finger and keeps moving\. Eat (.*) and the glowing ⭐ bites to learn something\. Avoid (.*)\.$/,{de:m=>"Berühren und ziehen: dein Gesicht folgt deinem Finger und bewegt sich weiter. Iss "+m[1]+" und die leuchtenden ⭐ Happen, um etwas zu lernen. Meide "+m[2]+".",fr:m=>"Touche et glisse : ton visage suit ton doigt et continue d'avancer. Mange "+m[1]+" et les bouchées ⭐ lumineuses pour apprendre quelque chose. Évite "+m[2]+".",it:m=>"Tocca e trascina: il tuo volto segue il dito e continua a muoversi. Mangia "+m[1]+" e i bocconi ⭐ luminosi per imparare qualcosa. Evita "+m[2]+"."}]];
 function tr(s,d){const k=s.trim();if(d&&d[k])return s.replace(k,d[k]);if(lang!=="en"){for(const [re,o] of PT){const m=k.match(re);if(m&&o[lang])return s.replace(k,o[lang](m))}}return s}
 
-function apply(root){const d=L[lang];
+function apply(root){if(/booth\.html/.test(location.pathname))return;const d=L[lang];
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
  while(n=w.nextNode()){const p=n.parentNode;if(!p||/SCRIPT|STYLE|CANVAS/.test(p.nodeName))continue;
   if(!orig.has(n)){orig.set(n,n.nodeValue)}else if(n.nodeValue!==tr(orig.get(n),L[lang])&&n.nodeValue!==orig.get(n)){orig.set(n,n.nodeValue)}
