@@ -14,7 +14,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <div class="tag" id="tag">LIVE ON THIS DEVICE</div>
 <h1 id="t">Event results</h1>
 <p class="note" id="sub"></p>
-<div class="bar"><button class="gold" id="csv1">Download results (CSV)</button><button class="alt" id="csv2">Download opt-in list (CSV)</button><button class="alt" id="mock">Show demo data</button><button class="alt" id="clr">Clear this device</button><a class="btn alt" id="back" href="index.html">Back to the photo booth</a></div>
+<div class="bar"><button class="gold" id="csv1">Download results (CSV)</button><button class="alt" id="csv2">Download opt-in list (CSV)</button><button class="alt" id="mock">Show demo data</button><button class="alt" id="clr">Clear this device</button><a class="btn alt" id="back" href="index.html">Back to the photo booth</a><a class="btn alt" href="pitch.html">What Flash Experience offers</a></div>
 <div class="k" id="k"></div>
 <h2>Guest funnel</h2><div class="fun" id="fun"></div>
 <h2>Activity by hour</h2><div class="hrs" id="hrs"></div><div class="note" id="hl"></div>
@@ -23,7 +23,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <h2>Online (all booths, free backend)</h2><p class="note" id="on">Checking...</p>
 <p class="note" style="margin-top:20px">Where the numbers come from: this page counts what happened on <b>this booth device</b> (stored in the browser, nothing is sent). Scores and mosaic tiles are also kept online in the EU and are counted across booths when online. A multi-booth results page with logins needs a small backend; this is the mock-up of what the organiser would see.</p>
 </div>
-<script src="shared.js?v=3"></script><script src="cloud.js?v=1"></script>
+<script src="shared.js?v=4"></script><script src="cloud.js?v=1"></script>
 <script>
 const $=i=>document.getElementById(i),B=BRAND,qs=new URLSearchParams(location.search);
 $("t").textContent=B.name+" - event results";$("sub").textContent=B.event+" · "+B.tagline;$("back").href="index.html?theme="+THEME_KEY;
@@ -38,12 +38,12 @@ const iso=t=>new Date(t).toISOString().replace("T"," ").slice(0,19),q=v=>'"'+Str
 function render(){const d=data(),c=k=>d.ev.filter(e=>e.type==k).length;
   const P=c("participant"),D=c("download"),PR=c("print"),T=c("tile"),G=c("game"),S=c("signup"),CL=c("click"),news=d.lead.filter(l=>l.news).length;
   $("tag").textContent=MOCK?"DEMO DATA (made up)":"LIVE ON THIS DEVICE";$("mock").textContent=MOCK?"Show real data":"Show demo data";
-  $("k").innerHTML=[[P,"Participants"],[D+PR,"Pictures saved or printed"],[S,"Prize draw entries"],[news,"News opt-ins"],[T,"Mosaic wall joins"],[G,"Games played"],[CL,"Clicks to your website"]].map(([n,l])=>"<div><b>"+n+"</b><span>"+l+"</span></div>").join("");
+  $("k").innerHTML=[[P,"Participants"],[Math.min(P,D+PR),"Guests who saved or printed"],[S,"Prize draw entries"],[news,"News opt-ins"],[T,"Mosaic wall joins"],[G,"Games played"],[CL,"Clicks to your website"]].map(([n,l])=>"<div><b>"+n+"</b><span>"+l+"</span></div>").join("");
   const max=Math.max(1,P);$("fun").innerHTML=[["Took a picture",P],["Saved or printed it",Math.min(P,D+PR)],["Joined the mosaic",T],["Played a game",G],["Entered the prize draw",S],["Opted in to news",news]].map(([l,n])=>"<div><span>"+l+"</span><i style='width:"+Math.round(n/max*60)+"%;min-width:3px'></i><b>"+n+"</b></div>").join("");
   const h={};d.ev.forEach(e=>{const k=new Date(e.t).getHours();h[k]=(h[k]||0)+1});const hm=Math.max(1,...Object.values(h));$("hrs").innerHTML=Array.from({length:24},(_,i)=>"<i title='"+i+":00 - "+(h[i]||0)+"' style='height:"+Math.round((h[i]||0)/hm*100)+"%'></i>").join("");
   const top=Object.entries(h).sort((a,b)=>b[1]-a[1])[0];$("hl").textContent=top?"Busiest hour: "+top[0]+":00 ("+top[1]+" actions). Bars run from 0:00 to 23:00.":"No activity yet.";
   $("lt").innerHTML=d.lead.length?d.lead.slice().reverse().slice(0,30).map(l=>"<tr><td>"+iso(l.t)+"</td><td>"+(l.name||"")+"</td><td>"+l.email+"</td><td>"+(l.age||"")+"</td><td>"+(l.news?"yes":"no")+"</td></tr>").join(""):"<tr><td colspan=5 class='note'>No entries yet. Entries appear when a guest uses the optional prize draw.</td></tr>";
-  $("ln").textContent=d.lead.length?"Showing the latest 30 of "+d.lead.length+". The CSV has all of them. Only guests who ticked the consent box are listed.":""}
+  $("ln").textContent=d.lead.length?(d.lead.length<=30?"Showing all "+d.lead.length+" entries.":"Showing the latest 30 of "+d.lead.length+".")+" The CSV has all of them. Only guests who ticked the consent box are listed.":""}
 function dl(name,rows){const b=new Blob(["\ufeff"+rows.map(r=>r.map(q).join(",")).join("\n")],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove()}
 $("csv1").onclick=()=>{const d=data();dl("results-"+THEME_KEY+".csv",[["time","type","detail"]].concat(d.ev.map(e=>{const x=Object.assign({},e);delete x.t;delete x.type;return[iso(e.t),e.type,JSON.stringify(x)]})))};
 $("csv2").onclick=()=>{const d=data();dl("optins-"+THEME_KEY+".csv",[["time","first_name","email","age_group","news_opt_in"]].concat(d.lead.map(l=>[iso(l.t),l.name,l.email,l.age,l.news?"yes":"no"])))};
