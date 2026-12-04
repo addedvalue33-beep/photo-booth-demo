@@ -58,7 +58,7 @@ footer{margin:40px 0 20px;color:#667;font-size:13px;text-align:center}
 <label>Expected guests</label><input id="fg" type="text" inputmode="numeric" placeholder="e.g. 300">
 <label>Anything else</label><textarea id="fm" rows="3" placeholder="Venue, hours, ideas..."></textarea>
 <p style="margin:14px 0 0"><button class="btn" type="submit">Prepare my request</button></p>
-<p class="note">This demo does not send or store anything by itself. The button opens your own mail app with the request written out, addressed to our placeholder mailbox (hello@flash-experience.example). Replace it with the real address when the page goes live.</p>
+<p class="note">This demo does not send or store anything by itself. The button opens your own mail app with the request written out, addressed to our mailbox (addedvalue33@gmail.com).</p>
 <div id="out"></div>
 </form>
 <footer>Flash Experience - demo concept. Made in Switzerland. No cookies, no tracking on this page.</footer>
@@ -69,5 +69,5 @@ const g=id=>document.getElementById(id).value.trim();
 const lines=["New Flash Experience request","","Name: "+(g("fn")||"-"),"Email: "+(g("fe")||"-"),"Event type: "+g("ft"),"Event date: "+(g("fd")||"-"),"Expected guests: "+(g("fg")||"-"),"","Message:",g("fm")||"-"];
 const body=lines.join("\n");
 const o=document.getElementById("out");o.style.display="block";o.textContent="Your request (nothing was sent - your mail app opened a draft):\n\n"+body;
-location.href="mailto:hello@flash-experience.example?subject="+encodeURIComponent("Flash Experience request - "+g("ft")+(g("fn")?" - "+g("fn"):""))+"&body="+encodeURIComponent(body)});
+location.href="mailto:addedvalue33@gmail.com?subject="+encodeURIComponent("Flash Experience request - "+g("ft")+(g("fn")?" - "+g("fn"):""))+"&body="+encodeURIComponent(body)});
 </script></body></html>
