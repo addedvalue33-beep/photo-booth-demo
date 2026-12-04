@@ -19,13 +19,15 @@ body{background:#05080c;color:#fff}
 <div class="bar"><button id="rev" class="gold">Reveal the logo</button><button id="demo" class="alt">Add 40 demo guests</button><button id="clr" class="alt">Clear wall</button><a id="back" href="index.html">Back to the photo booth</a></div>
 <p class="note" id="n"></p>
 </div>
-<script src="shared.js?v=2"></script>
+<script src="shared.js?v=2"></script><script src="cloud.js?v=1"></script>
 <script>
 const $=id=>document.getElementById(id),B=BRAND,KEY="pbdemo.tiles.v1";
 const COLS=64,ROWS=36,CW=15,CH=15;
 $("t").textContent=B.name+" mosaic wall";$("back").href="index.html?theme="+THEME_KEY;
-$("n").textContent="Each guest who ticks the box adds a small tile of their picture. Together the tiles form the logo, tinted in the brand colours. Single-device demo: tiles are stored in this browser only, so the wall shows pictures taken on this device. A real event wall needs a small server so every phone can send its tile to the screen.";
-function all(){try{return JSON.parse(localStorage.getItem(KEY)||"[]").filter(t=>t.theme==THEME_KEY)}catch(e){return[]}}
+$("n").textContent="Each guest who ticks the box adds a small tile of their picture. Together the tiles form the logo, tinted in the brand colours. Tiles are shared online between all booths of this event (stored on a server in the EU). Guests remove their tile by unticking the box. If the booth is offline, tiles stay on this device until it is back online.";
+let cloudT=[];const EVN=window.FXC?FXC.event(THEME_KEY):THEME_KEY;
+function all(){try{return JSON.parse(localStorage.getItem(KEY)||"[]").filter(t=>t.theme==THEME_KEY&&!t.cloud).concat(cloudT)}catch(e){return cloudT}}
+function fetchCloud(){if(!window.FXC)return;FXC.tiles(EVN).then(r=>{cloudT=r.map(x=>({id:"c"+x.id,d:FXC.pub(x.path),theme:THEME_KEY,cl:1}));refresh()}).catch(()=>{})}
 function logoMask(){ /* the logo = brand icon above the name, drawn big, sampled to a grid */
   const c=document.createElement("canvas");c.width=COLS*10;c.height=ROWS*10;const x=c.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,c.width,c.height);
   x.fillStyle="#fff";x.textAlign="center";x.textBaseline="middle";
@@ -37,7 +39,7 @@ function logoMask(){ /* the logo = brand icon above the name, drawn big, sampled
 const LM=logoMask();
 const imgs=[];let loadedFor="";
 function load(cb){const t=all();const sig=t.map(a=>a.id).join();if(sig===loadedFor&&imgs.length===t.length)return cb(t);loadedFor=sig;imgs.length=0;let k=0;
-  if(!t.length)return cb(t);t.forEach((a,i)=>{const im=new Image();im.onload=im.onerror=()=>{imgs[i]=im;if(++k==t.length)cb(t)};im.src=a.d})}
+  if(!t.length)return cb(t);t.forEach((a,i)=>{const im=new Image();if(a.cl)im.crossOrigin="anonymous";im.onload=im.onerror=()=>{imgs[i]=im;if(++k==t.length)cb(t)};im.src=a.d})}
 function draw(t){
   const x=$("mz").getContext("2d");x.fillStyle="#05080c";x.fillRect(0,0,960,540);
   const lg=x.createLinearGradient(0,0,960,540);lg.addColorStop(0,B.accent);lg.addColorStop(1,B.c2);
@@ -56,7 +58,7 @@ function ovl(){const x=$("ov").getContext("2d");x.clearRect(0,0,960,540);x.fillS
   u.globalCompositeOperation="source-in";const g=u.createLinearGradient(0,0,960,540);g.addColorStop(0,B.accent);g.addColorStop(1,"#fff");u.fillStyle=g;u.fillRect(0,0,960,540);
   x.drawImage(t,0,0)}
 function refresh(){load(t=>draw(t))}
-refresh();ovl();setInterval(refresh,2000);addEventListener("storage",refresh);
+refresh();ovl();fetchCloud();setInterval(fetchCloud,15000);setInterval(refresh,2000);addEventListener("storage",refresh);
 $("rev").onclick=()=>{const o=$("ov");o.classList.toggle("on");$("rev").textContent=o.classList.contains("on")?"Hide the logo":"Reveal the logo"};
 $("clr").onclick=()=>{if(!confirm("Remove all pictures from this demo wall?"))return;try{const a=JSON.parse(localStorage.getItem(KEY)||"[]").filter(t=>t.theme!=THEME_KEY);localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}refresh()};
 $("demo").onclick=()=>{ /* synthetic cartoon faces, clearly fake demo guests */
