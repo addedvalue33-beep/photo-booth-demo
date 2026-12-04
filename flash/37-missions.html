@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team missions</title><link rel="stylesheet" href="base.css">
+<style>
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{margin:0;min-height:44px;font-size:15px}.tabs button.on{background:var(--accent);color:var(--ink)}
+.m{display:flex;gap:10px;align-items:center;padding:12px 0;border-top:1px solid #e3eef4}.m:first-of-type{border-top:0}
+.m b{flex:1;font-size:15px}.m small{display:block;font-weight:400;color:#51697a}
+.pts{background:var(--accent);color:var(--ink);border-radius:999px;padding:3px 10px;font-weight:800;font-size:13px;white-space:nowrap}
+.m button{width:auto;margin:0;padding:9px 14px;min-height:40px;font-size:14px}
+.m.done b{text-decoration:line-through;opacity:.55}.m.done button{background:#cfe9d8;color:#1d5b34}
+.lb{list-style:none;padding:0;margin:0}.lb li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #e3eef4}.lb li:first-child{border-top:0}
+.rk{width:30px;height:30px;border-radius:50%;background:#e3eef4;display:grid;place-items:center;font-weight:800}.lb li:first-child .rk{background:var(--accent)}
+.bar{flex:1}.bar i{display:block;height:12px;border-radius:6px;background:var(--c1);transition:width .6s}.bar span{font-weight:700;font-size:15px}
+.sc{font-weight:800;font-size:20px;min-width:52px;text-align:right}
+.rowb{display:flex;gap:8px}.rowb button{margin-top:10px}
+.big .card{padding:26px}.big .lb li{padding:16px 0}.big .bar i{height:22px}.big .sc{font-size:34px}.big .bar span{font-size:22px}
+</style></head><body><div class="wrap" id="w">
+<div class="top"><div class="logo"><i id="ic"></i><span id="nm"></span></div><div class="ev" id="ev"></div></div>
+<div class="tabs hide"><button id="tp" class="on">My team</button><button id="tb" class="alt">Live leaderboard</button></div>
+<div class="card" id="pv">
+ <h1>Team missions</h1><p class="muted">Pick your team, then finish photo missions together. Every mission earns points for the whole team.</p>
+ <div class="chips" id="teams"></div>
+ <div id="ml"></div>
+ <p class="muted" id="pn"></p>
+</div>
+<div class="card hide" id="bv"><h1>Team leaderboard</h1><p class="muted">Points come from the booth games. Every booth game played for a team adds to its score.</p><ol class="lb" id="lb"></ol><div class="rowb"><button class="alt" id="big">Big screen mode</button><button class="alt" id="demo">Simulate other teams</button></div><button class="alt" id="clr">Reset demo scores</button><p class="muted" id="bn"></p></div>
+<a class="btn gold" id="bg2" href="booth.html">Play the booth games</a><a class="btn alt" id="back" href="index.html">Back to the photo booth</a>
+</div>
+<script src="shared.js?v=2"></script>
+<script>
+const $=id=>document.getElementById(id),B=BRAND,KEY="pbdemo.missions.v1",ME="pbdemo.myteam."+THEME_KEY;
+$("ic").textContent=B.icon;$("nm").textContent=B.name;$("ev").textContent=B.event||"";$("bg2").href="booth.html?theme="+THEME_KEY;$("back").href="index.html?theme="+THEME_KEY;
+const MS={company:[["Team selfie with everyone in the team",50],["Photo with a colleague from another department",30],["Recreate a famous painting",40],["A pose that shows your team's motto",30],["Group photo with the product",40]],
+fair:[["Selfie at three different stands",60],["Photo with a stand host",30],["Team photo in front of the main sign",40],["Show the product in an unusual place",50]],
+birthday:[["Selfie with the birthday star",40],["Photo with the person you know longest",30],["Funniest group pose",30],["Photo with the cake",20]],
+wedding:[["Selfie with the couple",50],["Photo with someone from the other family",40],["Dance-floor group photo",30],["Photo with the flowers",20]]};
+const ML=MS[THEME_KEY]||[["Team selfie",40],["Funniest pose",30],["Photo with a stranger who becomes a friend",40],["Group photo of 5 or more",50]];
+const TEAMS=["Blue","Gold","Green","Red"],TC=["#2b7fd0","#e0a800","#2e9d5b","#cf4b4b"];
+const get=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]").filter(e=>e.theme==THEME_KEY)}catch(e){return[]}};
+const put=a=>{try{const o=JSON.parse(localStorage.getItem(KEY)||"[]").filter(e=>e.theme!=THEME_KEY);localStorage.setItem(KEY,JSON.stringify(o.concat(a)))}catch(e){}};
+let my=localStorage.getItem(ME)||"";
+function teams(){$("teams").innerHTML="";TEAMS.forEach(t=>{const b=document.createElement("button");b.className="chip"+(my==t?" on":"");b.textContent="Team "+t;b.onclick=()=>{my=t;localStorage.setItem(ME,t);render()};$("teams").appendChild(b)})}
+function missions(){const l=$("ml");l.innerHTML="";const ev=get();
+  ML.forEach((m,i)=>{const done=my&&ev.some(e=>e.team==my&&e.mi==i&&!e.demo);const d=document.createElement("div");d.className="m"+(done?" done":"");
+    d.innerHTML='<b></b><span class="pts">+'+m[1]+'</span><button></button>';d.querySelector("b").textContent=m[0];
+    const bt=d.querySelector("button");bt.textContent=done?"Done":"Mark done";bt.disabled=!my;
+    bt.onclick=()=>{let a=get();if(done)a=a.filter(e=>!(e.team==my&&e.mi==i&&!e.demo));else a.push({theme:THEME_KEY,team:my,mi:i,pts:m[1],t:Date.now()});put(a);render()};l.appendChild(d)});
+  $("pn").textContent=my?"You are playing for Team "+my+". The photo for each mission stays on your phone. Only the team name and points are counted.":"Choose a team first."}
+function scores(){const s={};TEAMS.forEach(t=>s[t]=0);get().forEach(e=>{if(s[e.team]!=null)s[e.team]+=e.pts});return s}
+function board(){const s=scores(),o=TEAMS.slice().sort((a,b)=>s[b]-s[a]),mx=Math.max(50,...Object.values(s));
+  $("lb").innerHTML=o.map((t,i)=>'<li><div class="rk">'+(i+1)+'</div><div class="bar"><span>Team '+t+'</span><i style="width:'+Math.max(3,s[t]/mx*100)+'%;background:'+TC[TEAMS.indexOf(t)]+'"></i></div><div class="sc">'+s[t]+'</div></li>').join("");
+  $("bn").textContent="Demo: scores are stored on this booth device. With several booths at one event, a small server would combine their scores. Use 'Simulate other teams' to see several teams."}
+function render(){teams();missions();board()}
+$("tp").onclick=()=>{$("pv").classList.remove("hide");$("bv").classList.add("hide");$("tp").className="on";$("tb").className="alt";render()};
+$("tb").onclick=()=>{$("bv").classList.remove("hide");$("pv").classList.add("hide");$("tb").className="on";$("tp").className="alt";render()};
+$("big").onclick=()=>{$("w").classList.toggle("big");$("w").style.maxWidth=$("w").classList.contains("big")?"900px":""};
+$("clr").onclick=()=>{put([]);render()};
+$("demo").onclick=()=>{const a=get();TEAMS.forEach(t=>{if(t==my)return;const n=1+Math.floor(Math.random()*3);for(let k=0;k<n;k++){const i=Math.floor(Math.random()*ML.length);a.push({theme:THEME_KEY,team:t,mi:i,pts:ML[i][1],t:Date.now(),demo:1})}});put(a);render()};
+setInterval(board,2000);addEventListener("storage",render);render();
+$("tb").click();
+</script></body></html>
