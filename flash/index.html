@@ -307,7 +307,7 @@ function draw(now){
   g.font="800 16px system-ui,sans-serif";g.fillStyle="#fff";for(const p of pops){g.globalAlpha=Math.min(1,p.t*2);g.fillText(p.s,p.x,p.y-(.7-p.t)*40)}g.globalAlpha=1}
 function endGame(){run=false;cancelAnimationFrame(raf);
   $("ft").textContent=lives<=0?"Out of lives":"Time's up";$("fx").textContent="Your score: "+score;$("fok").textContent="See my result";$("fact").classList.remove("hide");$("fok").onclick=finishGame;
-  STORE.add("game",{score});if(THEME_KEY=="fair")lastLb=lbAdd(score)}
+  STORE.add("game",{score});if(THEME_KEY=="fair")if(score>0)lastLb=lbAdd(score)}
 function finishGame(){$("fact").classList.add("hide");$("fok").onclick=factOk;
   $("fs").textContent=score;
   $("fsub").textContent=factsRead?"You learned "+factsRead+" fact"+(factsRead>1?"s":"")+" about "+B.name+".":"Nice run!";
