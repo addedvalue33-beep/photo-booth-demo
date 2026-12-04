@@ -21,6 +21,8 @@ input[type=range]{width:100%;margin:12px 0 0;height:34px}
 .occ{display:grid;grid-template-columns:1fr 1fr;gap:10px}.occ button{display:flex;flex-direction:column;align-items:center;gap:4px;background:#e3eef5;color:#08283b;font-weight:800;padding:16px 6px;border-radius:18px;font-size:16px;min-height:96px}.occ button i{font-style:normal;font-size:34px}
 .link{background:none;color:#51697a;text-decoration:underline;font-size:14px;font-weight:600;min-height:44px;margin:4px 0 0}
 input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px solid #cfe0e9;border-radius:14px;margin-top:6px}
+.gm{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;color:#08283b;border:2px solid #d5e4ec;margin:10px 0 0;font-weight:700;text-decoration:none;border-radius:16px;padding:14px 16px;min-height:52px;width:100%;font-size:17px}.gm .e{font-size:30px}.gm small{display:block;font-weight:400;color:#4a6172;font-size:13px}.gm b{font-size:17px}
+.lbx{margin:6px 0 10px;padding-left:24px}.lbx li{padding:3px 0}.lbx li.me{font-weight:800;color:#ffd23f}
 </style></head><body><div class="wrap">
 <div class="top"><div class="logo"><i id="ic"></i><span id="bn"></span></div><div class="ev" id="ev"></div></div>
 
@@ -67,11 +69,27 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
   <p class="muted" id="ghint" style="margin:8px 0 0"></p>
 </section>
 
+<section class="card hide" id="s-hub">
+  <h1 style="font-size:24px">Choose your challenge</h1>
+  <p class="muted">Your photo is ready. Pick what to do next. Everything runs on this booth screen, nothing needs your phone.</p>
+  <a class="gm" href="booth.html?theme=fair&g=pose"><span class="e">🕺</span><span><b>Pose challenge</b><small>Strike the poses. The booth camera takes a random picture.</small></span></a>
+  <a class="gm" href="booth.html?theme=fair&g=hunt"><span class="e">🔎</span><span><b>Scan to win</b><small>Scan a code to win, or take a picture with an item.</small></span></a>
+  <a class="gm" href="booth.html?theme=fair&g=jump"><span class="e">🦘</span><span><b>Move challenge</b><small>Jump and move. The booth camera checks you.</small></span></a>
+  <a class="gm" href="booth.html?theme=fair&g=collage"><span class="e">📸</span><span><b>Collage and GIF</b><small>3 photos with the company logo and a message. Get it with a QR code from the booth.</small></span></a>
+  <a class="gm" href="mosaic.html?theme=fair"><span class="e">🧩</span><span><b>Mosaic wall</b><small>Add your face to the wall that forms the logo.</small></span></a>
+  <button type="button" class="gm" id="hh"><span class="e">🦸</span><span><b>Hero transform</b><small>Turn your photo into a cartoon, superhero or company character.</small></span></button>
+  <button type="button" class="gm" id="hg"><span class="e">🏆</span><span><b>Game and leaderboard</b><small>Play with your face and climb the top scores.</small></span></button>
+  <div class="lab">Top scores on this booth</div><ol id="hlb" class="lbx"></ol>
+  <p class="muted">Demo: scores and the mosaic are kept on this booth device. One shared leaderboard across several booths needs a server.</p>
+  <button type="button" id="hskip" class="link">Skip, show my picture</button>
+</section>
+
 <section class="card hide" id="s-draw">
   <div class="steps"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></div>
   <div class="big" style="font-size:44px;text-align:center">🎉</div>
   <h1 style="text-align:center">Score <span id="fs"></span></h1>
   <p style="text-align:center" id="fsub"></p>
+  <div id="lbw" class="hide"><div class="lab">Top scores on this booth</div><ol id="lbd" class="lbx"></ol></div>
   <p><b>Enter the prize draw to win <span class="pz2"></span>, then style your picture.</b></p>
   <p class="muted" style="margin:0">Your age group (optional, for event statistics only):</p>
   <div class="chips" id="ages"></div>
@@ -106,6 +124,7 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px;border:2px 
   <div id="sv" class="muted" style="margin-top:6px"></div>
   <p id="perk" style="margin-top:18px;font-weight:700"></p>
   <button id="site">Visit <span id="sl"></span></button>
+  <button id="bkhub" class="alt hide">Back to challenges</button>
   <button id="again" class="alt">Next guest</button>
 </section>
 </div>
@@ -128,7 +147,7 @@ $("terms").textContent="Draw terms (demo): one entry per person, winner chosen a
   const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=a;
   b.onclick=()=>{age=(age===a?"":a);[...$("ages").children].forEach(c=>c.classList.toggle("on",c.textContent===age))};
   $("ages").appendChild(b)});
-const SECS=["s-occ","s-photo","s-crop","s-game","s-draw","s-result"];
+const SECS=["s-occ","s-photo","s-crop","s-game","s-hub","s-draw","s-result"];
 function show(id){SECS.forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo(0,0)}
 const OCC=[["flash","⚡","Flash Experience"],["company","🏢","Company event"],["fair","🏪","Trade fair"],["birthday","🎂","Birthday"],["wedding","💍","Wedding"],["party","🎉","Party"],["graduation","🎓","Graduation"],["other","⭐","Other"]];
 OCC.forEach(([k,e,l])=>{const b=document.createElement("button");b.type="button";b.innerHTML="<i>"+e+"</i>"+l;b.onclick=()=>{STORE.add("occasion",{occ:k});location.href="index.html?theme="+k};$("occg").appendChild(b)});
@@ -207,9 +226,21 @@ $("zoom").oninput=e=>{zoom=e.target.value/100;drawCrop()};
 $("cretake").onclick=()=>{photo=null;show("s-photo");startCam()};
 $("cok").onclick=()=>{
   face=document.createElement("canvas");face.width=face.height=160;cropTo(face.getContext("2d"),160);
-  STORE.add("participant");startGame()};
+  STORE.add("participant");if(THEME_KEY=="fair"){hubShow()}else startGame()};
 $("cskip").onclick=()=>{face=document.createElement("canvas");face.width=face.height=160;cropTo(face.getContext("2d"),160);STORE.add("participant");
   score=250;eaten=0;factsRead=0;STORE.add("game",{score});finishGame()};
+
+/* trade fair hub + local leaderboard (this booth device only) */
+const LBK="fx.lb."+THEME_KEY;
+function lbGet(){try{return JSON.parse(localStorage.getItem(LBK)||"[]")}catch(e){return[]}}
+function lbAdd(s){const a=lbGet();const id=Date.now();a.push({s,id});a.sort((p,q)=>q.s-p.s);try{localStorage.setItem(LBK,JSON.stringify(a.slice(0,30)))}catch(e){}return id}
+function lbShow(el,me){const a=lbGet().slice(0,5);el.innerHTML="";if(!a.length){const li=document.createElement("li");li.textContent="No scores yet. Be the first.";el.appendChild(li);return}
+  a.forEach((r,i)=>{const li=document.createElement("li");li.textContent="Guest "+(String(r.id).slice(-3))+": "+r.s;if(r.id===me)li.className="me";el.appendChild(li)})}
+let lastLb=0;
+function hubShow(){lbShow($("hlb"),lastLb);show("s-hub")}
+$("hh").onclick=()=>{flt="hero";result(false)};
+$("hg").onclick=()=>startGame();
+$("hskip").onclick=()=>result(false);
 /* 2. the game: your face eats, grows, avoids rocks, and each glowing bite teaches something */
 const GW=360,GH=480,gc=$("gc"),g=gc.getContext("2d");g.scale(2,2);
 let P,items,run=false,over=false,inv=0,paused=false,tleft,last=0,pops,lives,factIdx,target=null,chomp=0,raf=0,hurt=0;
@@ -276,11 +307,11 @@ function draw(now){
   g.font="800 16px system-ui,sans-serif";g.fillStyle="#fff";for(const p of pops){g.globalAlpha=Math.min(1,p.t*2);g.fillText(p.s,p.x,p.y-(.7-p.t)*40)}g.globalAlpha=1}
 function endGame(){run=false;cancelAnimationFrame(raf);
   $("ft").textContent=lives<=0?"Out of lives":"Time's up";$("fx").textContent="Your score: "+score;$("fok").textContent="See my result";$("fact").classList.remove("hide");$("fok").onclick=finishGame;
-  STORE.add("game",{score})}
+  STORE.add("game",{score});if(THEME_KEY=="fair")lastLb=lbAdd(score)}
 function finishGame(){$("fact").classList.add("hide");$("fok").onclick=factOk;
   $("fs").textContent=score;
   $("fsub").textContent=factsRead?"You learned "+factsRead+" fact"+(factsRead>1?"s":"")+" about "+B.name+".":"Nice run!";
-  $("mail").value="";$("cons").checked=false;$("mail").style.borderColor="";show("s-draw")}
+  $("mail").value="";$("cons").checked=false;$("mail").style.borderColor="";if(THEME_KEY=="fair"){lbShow($("lbd"),lastLb);$("lbw").classList.remove("hide")}show("s-draw")}
 /* 3. draw entry, then the branded picture */
 $("enter").onclick=()=>{
   const m=$("mail").value.trim();
@@ -289,12 +320,14 @@ $("enter").onclick=()=>{
   STORE.add("signup");result(true)};
 $("skip").onclick=()=>result(false);
 function ageLog(){if(age)STORE.add("age",{age})}
-function result(entered){ageLog();
+function result(entered){ageLog();if(THEME_KEY=="fair")$("bkhub").classList.remove("hide");
   $("rh").textContent=entered?"You're in the draw! Make your picture yours":"Make your picture yours";initEdit();show("s-result")}
+$("bkhub").onclick=()=>hubShow();
 /* 4. edit: looks (filters) and backgrounds, all on the phone */
 const EW=720,EH=778;let flt="natural",bgid="original",base=null,seg=null,segP=null,segState="idle",cache={};
 const FILTERS=[["natural","Natural"],["bw","Black & white"],["vintage","Vintage"],["pop","Pop"],["cartoon","Cartoon"]];
 const BGS=[["original","Original"],["studio","Studio"],["blur","Blurred"],["brand","Brand colours"],["alps","Alps"],["beach","Beach"],["space","Space"],["party","Party"],["disco","Disco"]];
+if(THEME_KEY=="fair")FILTERS.push(["hero","Superhero"],["mascot","Company character"]);
 const NEEDSEG=["studio","blur","brand","alps","beach","space","party","disco"];
 function chipRow(el,list,get,set){el.innerHTML="";list.forEach(([id,l])=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=l;b.dataset.id=id;
   b.onclick=()=>{set(id);[...el.children].forEach(c=>c.classList.toggle("on",c.dataset.id===get()));render()};el.appendChild(b)});
@@ -375,6 +408,14 @@ function applyLook(cv,f){
       const gx=-lum[p-EW-1]-2*lum[p-1]-lum[p+EW-1]+lum[p-EW+1]+2*lum[p+1]+lum[p+EW+1],gy=-lum[p-EW-1]-2*lum[p-EW]-lum[p-EW+1]+lum[p+EW-1]+2*lum[p+EW]+lum[p+EW+1];
       edge[p]=Math.hypot(gx,gy)>150?1:0}
     for(let p=0,i=0;p<n;p++,i+=4){const l=lum[p];for(let k=0;k<3;k++){let v=l+(d[i+k]-l)*1.35;v=Math.round(v/48)*48+10;d[i+k]=clamp(v)}if(edge[p]){d[i]=d[i+1]=d[i+2]=25}}}
+  else if(f=="hero"||f=="mascot"){
+    const h2=s=>[1,3,5].map(i=>parseInt(s.substr(i,2),16)),sh=(c,k)=>c.map(v=>Math.round(v*k));
+    const st=f=="hero"?[[15,18,56],[43,62,168],[224,49,63],[255,216,74]]:[sh(h2(B.c1),.45),h2(B.c1),h2(B.c2),h2(B.accent)];
+    const lum=new Float32Array(n);for(let p=0,i=0;p<n;p++,i+=4)lum[p]=clamp((.3*d[i]+.59*d[i+1]+.11*d[i+2]-128)*1.25+128);
+    for(let y=0;y<EH;y++)for(let xx=0;xx<EW;xx++){const p=y*EW+xx,i=p*4;let e=0;
+      if(y>0&&y<EH-1&&xx>0&&xx<EW-1){const gx=-lum[p-EW-1]-2*lum[p-1]-lum[p+EW-1]+lum[p-EW+1]+2*lum[p+1]+lum[p+EW+1],gy=-lum[p-EW-1]-2*lum[p-EW]-lum[p-EW+1]+lum[p+EW-1]+2*lum[p+EW]+lum[p+EW+1];e=Math.hypot(gx,gy)>(f=="hero"?130:150)}
+      let l=lum[p];if(f=="hero"){const dx=xx%9-4,dy=y%9-4;if((dx*dx+dy*dy)<((l%64)/64)*16)l=Math.max(0,l-40)}
+      const t=Math.min(3,Math.floor(l/64)),c=e?[18,18,24]:st[t];d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2]}}
   x.putImageData(im,0,0)}
 
 const OC={
