@@ -48,3 +48,5 @@ a.btn,a.btn.alt{color:var(--fx-txt)}a.btn.gold{color:#1a1300}
 #fact{border-radius:18px}
 a.btn.gold{background:var(--accent)!important;color:#1a1300!important}
 .gm small{color:#4a6172!important}
+#fact .t{color:var(--accent)!important}
+.top .ev{max-width:58%}
