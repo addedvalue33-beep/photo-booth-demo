@@ -89,5 +89,5 @@ if("serviceWorker" in navigator&&/^https?:/.test(location.protocol)){try{navigat
 document.addEventListener("DOMContentLoaded",()=>{try{
  const b=document.createElement("div");b.id="fxnet";
  b.style.cssText="position:fixed;left:8px;bottom:8px;z-index:60;font:700 11px system-ui,sans-serif;color:#fff;padding:4px 9px;border-radius:99px;opacity:.85;pointer-events:none";
- const up=()=>{const on=navigator.onLine;b.textContent=on?"Online":"Offline - saved copy";b.style.background=on?"#2f9e44":"#b45309"};
+ const up=()=>{const on=navigator.onLine;b.textContent="Offline - saved copy";b.style.background="#b45309";b.style.display=on?"none":"block"};
  up();addEventListener("online",up);addEventListener("offline",up);document.body.appendChild(b)}catch(e){}});
