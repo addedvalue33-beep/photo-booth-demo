@@ -1,73 +1,226 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flash Experience - branded photo booth for company events and trade fairs</title>
-<meta name="description" content="Flash Experience is the branded photo experience for your event: guests take branded photos and get them by QR code, play booth games, build a live mosaic wall - and you get the leads and the results dashboard. For trade fairs and company events.">
+<title>Flash Experience - Your logo on every guest's phone</title>
+<meta name="description" content="Flash Experience is the branded guest experience for trade fairs and company events: branded photos, a live mosaic wall and the results dashboard. From CHF 999 per event.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Flash Experience">
+<meta property="og:description" content="Your logo on every guest's phone. Branded photos, mosaic wall and results for trade fairs and team days.">
+<link rel="icon" href="flash-badge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="pitch-assets.css">
 <style>
-*{box-sizing:border-box}body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#0d0f1e;color:#eef;line-height:1.55}
-.w{max-width:1000px;margin:0 auto;padding:20px}
-.hero{text-align:center;padding:48px 16px 30px;background:radial-gradient(circle at 50% 20%,#3b3fd8,#14162b 75%)}
-.hero img{width:96px;height:96px}
-h1{font-size:40px;margin:10px 0 6px;letter-spacing:.5px}.hero .off{font-size:20px;max-width:640px;margin:0 auto;color:#cfd2ff}
-.pill{display:inline-block;background:#ffd23f;color:#14141f;font-weight:800;font-size:13px;border-radius:99px;padding:5px 12px;letter-spacing:.5px}
-.btn{display:inline-block;background:#ffd23f;color:#14141f;font-weight:800;border-radius:14px;padding:14px 22px;text-decoration:none;font-size:17px;border:0;cursor:pointer}
-.btn.ghost{background:transparent;color:#ffd23f;border:2px solid #ffd23f}
-h2{font-size:26px;margin:34px 0 12px}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.c{background:#181b31;border-radius:16px;padding:18px}.c b{font-size:17px;display:block;margin-bottom:4px}.c p{margin:0;color:#aab;font-size:15px}
-.step{display:flex;gap:14px;margin:12px 0}.step i{font-style:normal;background:#3b3fd8;color:#fff;font-weight:900;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 38px;font-size:18px}
-.demo a{color:#9fd8ff}
-label{display:block;font-size:13px;font-weight:700;margin:12px 0 3px;color:#aab}
-input,select,textarea{width:100%;font:inherit;padding:11px;border:2px solid #2c3050;border-radius:10px;background:#101229;color:#eef}
-.note{color:#889;font-size:13px;margin-top:10px}
-#out{white-space:pre-wrap;background:#101229;border:2px dashed #2c3050;border-radius:12px;padding:14px;margin-top:12px;font-size:14px;display:none}
-footer{margin:40px 0 20px;color:#667;font-size:13px;text-align:center}
+:root{--ink:#0B0D1E;--surface:#14172E;--line:#2A2E55;--text:#F2F3FF;--muted:#A9AED0;--accent:#FFD21F;--accent-ink:#14110A}
+*{box-sizing:border-box}body{font-family:'Inter',system-ui,sans-serif;margin:0;background:var(--ink);color:var(--text);font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:'Space Grotesk','Inter',system-ui,sans-serif;letter-spacing:-.015em;line-height:1.07}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+/* nav + sticky cta */
+.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.nav img{height:34px}
+.langs{display:flex;gap:6px}
+.langs button{font:700 12px 'Inter',sans-serif;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.langs button.on{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+#sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(11,13,30,.92);backdrop-filter:blur(8px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s ease}
+#sticky.on{transform:none}
+#sticky .in{max-width:1120px;margin:0 auto;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+#sticky b{font-family:'Space Grotesk',sans-serif}
+/* hero */
+.hero{padding:64px 0 96px;background:radial-gradient(900px 500px at 85% -10%,rgba(91,61,245,.5),rgba(255,61,139,.12) 45%,transparent 70%)}
+.hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.pill{display:inline-block;border:1px solid var(--line);color:var(--muted);font-weight:700;font-size:12px;letter-spacing:.14em;border-radius:99px;padding:6px 14px}
+.hero h1{font-size:56px;margin:18px 0 14px}
+.hero .sub{font-size:19px;color:var(--muted);max-width:30em;margin:0 0 26px}
+.cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:800;border-radius:14px;padding:15px 26px;text-decoration:none;font-size:17px;border:0;cursor:pointer;font-family:'Inter',sans-serif}
+.btn:active{transform:scale(.97)}
+.tlink{color:var(--text);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+/* mockup */
+.mock{position:relative;min-height:430px}
+.tv{width:100%;border:10px solid #1A1D3A;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.fill{width:100%;background-size:cover;background-repeat:no-repeat}
+.phone{position:absolute;left:-24px;bottom:-28px;width:172px;border:8px solid #1A1D3A;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55);background:#000}
+
+/* proof */
+.proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;display:flex;gap:36px;flex-wrap:wrap;align-items:baseline}
+.proof b{font-family:'Space Grotesk',sans-serif;font-size:30px;color:var(--accent)}
+.proof span{color:var(--muted);font-size:14px}
+.proof .src{margin-left:auto;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+/* feature rows */
+.row{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:48px 0}
+.row.flip .shot{order:2}
+.row h2{font-size:32px;margin:0 0 12px}
+.row p{color:var(--muted);margin:0 0 8px}
+.shot{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#000}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:99px;padding:9px 16px;color:var(--text);font-size:14px;font-weight:600}
+.chip svg{width:18px;height:18px;color:var(--accent)}
+/* icons in 44px chips */
+.ic{width:44px;height:44px;flex:none;border-radius:12px;background:#1A1D3A;color:var(--accent);display:grid;place-items:center}
+.ic svg{width:22px;height:22px}
+/* brands */
+.brands{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.brand{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;gap:16px;align-items:center;text-decoration:none;color:var(--text)}
+.brand img{width:56px;height:56px;border-radius:14px;background:#fff;padding:6px}
+.brand b{font-size:18px;display:block}
+.brand small{color:var(--muted)}
+/* price */
+.price{text-align:center;padding:64px 0}
+.price .p{font-family:'Space Grotesk',sans-serif;font-size:44px;color:var(--accent);font-weight:700}
+/* form */
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+label{display:block;font-size:13px;font-weight:700;margin:0 0 4px;color:var(--muted)}
+input,select,textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0F1126;color:var(--text)}
+.ful{grid-column:1/-1}
+.note{color:var(--muted);font-size:13px}
+#out{white-space:pre-wrap;background:#0F1126;border:1px dashed var(--line);border-radius:12px;padding:14px;margin-top:12px;font-size:14px;display:none}
+footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);font-size:13px}
+footer .fin{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+footer img{height:26px;opacity:.9}
+h2.sec{font-size:32px;margin:0 0 20px}
+@media(max-width:860px){
+ section{padding:64px 0}
+ .hero{padding:40px 0 64px}
+ .hero .grid{grid-template-columns:1fr}
+ .hero h1{font-size:36px;line-height:1.1}
+ .row{grid-template-columns:1fr;gap:20px;padding:32px 0}
+ .row.flip .shot{order:0}
+ .brands{grid-template-columns:1fr}
+ form{grid-template-columns:1fr}
+ #sticky .in b{display:none}
+ .mock{min-height:0}
+ .phone{width:120px;left:-8px}
+}
 </style></head><body>
-<div class="hero"><div class="w">
-<span class="pill">PHOTO BOOTH FOR YOUR EVENT</span>
-<div style="margin-top:14px"><img src="logo-flash.svg" alt="Flash Experience logo"></div>
-<h1>Flash Experience</h1>
-<p class="off"><b>Your brand, in every guest's pocket.</b> A branded photo experience for trade fair stands and company events: guests take a fun photo in your frame, and you get the leads and the results.</p>
-<p style="margin-top:22px"><a class="btn" href="#book">Tell us about your event</a> <a class="btn ghost" href="index.html?theme=fair&tour=1">Watch the 20-second tour</a></p>
+<div class="w nav">
+  <img src="flash-wordmark.svg" alt="Flash Experience">
+  <div class="langs"><button id="len" class="on">EN</button><button id="lde">DE</button></div>
+</div>
+<div class="hero"><div class="w grid">
+  <div>
+    <span class="pill" data-i="pill">BRANDED GUEST EXPERIENCE FOR TRADE FAIRS</span>
+    <h1 data-i="h1">Your logo on every guest's phone.</h1>
+    <p class="sub" data-i="sub">Guests take branded photos, build your logo live on the big screen, and you get the leads.</p>
+    <div class="cta">
+      <a class="btn" href="#book" data-i="cta1">Get a quote for my event</a>
+      <a class="tlink" href="mosaic.html?theme=fair&tv=1" data-i="cta2">See the wall live</a>
+    </div>
+  </div>
+  <div class="mock">
+    <div class="tv"><div class="fill s-tv" style="aspect-ratio:88/55" role="img" aria-label="Mosaic wall forming the client logo on a big screen"></div></div>
+    <div class="phone"><div class="fill s-phone" style="aspect-ratio:50/111" role="img" aria-label="Guest photo in the branded frame on a phone"></div></div>
+  </div>
 </div></div>
 <div class="w">
-<h2>What you get</h2>
-<div class="g">
-<div class="c"><b>📸 Branded photos and prints</b><p>Every guest photo carries your logo, colours and event line. Saved to the phone, printed on site, or both.</p></div>
-<div class="c"><b>🎮 Booth games</b><p>Pose, scan and move challenges plus a face-in-the-game highscore run. Optional extras that keep people at your stand.</p></div>
-<div class="c"><b>🧩 Live mosaic wall</b><p>Guest photos build your logo live on a big screen, with a leaderboard and confetti when the logo completes. Fullscreen TV mode included.</p></div>
-<div class="c"><b>📊 Results dashboard</b><p>Participants, pictures, prize-draw entries, news opt-ins and activity by hour. Export everything as a CSV after the event.</p></div>
-<div class="c"><b>📲 QR photo delivery</b><p>Guests scan a code and download their photo. No app, no sign-up. Photos are stored in the EU and removed after the event.</p></div>
-<div class="c"><b>🌍 Four languages</b><p>The guest flow runs in English, German, French and Italian - ready for Swiss events.</p></div>
+  <div class="proof">
+    <div><b>86</b><br><span data-i="p1">guests at one stand</span></div>
+    <div><b>21</b><br><span data-i="p2">prize-draw entries</span></div>
+    <div><b>11</b><br><span data-i="p3">news opt-ins</span></div>
+    <span class="src" data-i="psrc">numbers from the demo event</span>
+  </div>
 </div>
-<h2>How it works at your stand</h2>
-<div class="step"><i>1</i><div><b>We brand it.</b> Your logo, colours, texts and frame, set up before the event. Occasions from trade fair to team day.</div></div>
-<div class="step"><i>2</i><div><b>Guests play.</b> Under 60 seconds per guest: photo, branded frame, QR code or print. An idle attract screen and automatic reset keep the booth ready.</div></div>
-<div class="step"><i>3</i><div><b>You get the results.</b> Opt-in leads and a live results page for your stand team, with CSV export for your CRM.</div></div>
-<h2>See it live</h2>
-<div class="g demo">
-<div class="c"><b>Guest flow</b><p><a href="index.html?theme=fair">Trade fair demo</a> · <a href="index.html?theme=ebike">Second brand (e-bikes)</a> · <a href="index.html?theme=fair&mode=event">Event mode with attract screen</a></p></div>
-<div class="c"><b>Big screen</b><p><a href="mosaic.html?theme=fair&tv=1">Mosaic wall in TV mode</a></p></div>
-<div class="c"><b>For organisers</b><p><a href="stats.html?theme=fair&demo=1">Results dashboard (demo data)</a> · <a href="brand.html">Branding preview</a></p></div>
+<div class="w">
+  <div class="row">
+    <div><h2 data-i="r1h">Every guest adds one tile. By the end of the day, they have built your logo.</h2>
+    <p data-i="r1p">Guest photos fill a live mosaic wall at your stand. When the goal is reached, the wall sweeps into your crisp logo with confetti. Fullscreen TV mode included.</p></div>
+    <div class="shot"><div class="fill s-tv" style="aspect-ratio:4/3;background-position:center 30%" role="img" aria-label="The mosaic wall reveal"></div></div>
+  </div>
+  <div class="row flip">
+    <div><h2 data-i="r2h">A branded photo in 60 seconds.</h2>
+    <p data-i="r2p">Photo, your frame, done. Guests save it by QR code or take a print. No app, no sign-up, works in four languages.</p></div>
+    <div class="shot"><div class="fill s-phone" style="aspect-ratio:4/3;background-position:center 20%" role="img" aria-label="Branded guest photo on a phone"></div></div>
+  </div>
+  <div class="row">
+    <div><h2 data-i="r3h">Results your team can use.</h2>
+    <p data-i="r3p">Participants, prize-draw entries, news opt-ins and activity by hour, live on a results page. Export everything as CSV after the event.</p></div>
+    <div class="shot"><div class="fill s-stats" style="aspect-ratio:4/3;background-position:center 15%" role="img" aria-label="The organiser results dashboard"></div></div>
+  </div>
+  <div class="chips" id="chips" style="padding-bottom:24px"></div>
 </div>
-<h2 id="book">Tell us about your event</h2>
-<p class="note" style="font-size:15px;color:#aab">A few lines are enough - we reply with a setup proposal for your stand or party.</p>
-<form id="f">
-<label>Your name</label><input id="fn" type="text" autocomplete="name">
-<label>Work email</label><input id="fe" type="text" inputmode="email" autocomplete="email">
-<label>Event type</label><select id="ft"><option>Trade fair stand</option><option>Company event / team day</option><option>Birthday or wedding</option><option>Other</option></select>
-<label>Event date (if known)</label><input id="fd" type="text" placeholder="e.g. 12 May 2027">
-<label>Expected guests</label><input id="fg" type="text" inputmode="numeric" placeholder="e.g. 300">
-<label>Anything else</label><textarea id="fm" rows="3" placeholder="Venue, hours, ideas..."></textarea>
-<p style="margin:14px 0 0"><button class="btn" type="submit">Prepare my request</button></p>
-<p class="note">This demo does not send or store anything by itself. The button opens your own mail app with the request written out, addressed to our mailbox (addedvalue33@gmail.com).</p>
-<div id="out"></div>
-</form>
-<footer>Flash Experience - demo concept. Made in Switzerland. No cookies, no tracking on this page.</footer>
+<div class="w">
+  <h2 class="sec" data-i="bh">Same booth, your brand.</h2>
+  <div class="brands">
+    <a class="brand" href="index.html?theme=fair"><img src="logo-bergquell.svg" alt=""><span><b>Bergquell</b><small data-i="b1">Swiss mineral water, serif and gold</small></span></a>
+    <a class="brand" href="index.html?theme=ebike"><img src="logo-voltvelo.svg" alt=""><span><b>Voltvelo</b><small data-i="b2">E-bikes, bold sans and lime</small></span></a>
+  </div>
+  <p class="note" data-i="bn" style="margin-top:10px">Two fictional demo brands - click through the full guest flow for each.</p>
 </div>
+<div class="w price">
+  <p class="p" data-i="price">From CHF 999 per event.</p>
+  <a class="btn" href="#book" data-i="cta1b">Get a quote for my event</a>
+</div>
+<div class="w" style="padding-bottom:96px">
+  <h2 class="sec" id="book" data-i="fh">Tell us about your event</h2>
+  <p class="note" data-i="fn0" style="font-size:15px;margin-bottom:14px">A few lines are enough - we reply with a setup proposal for your stand or party.</p>
+  <form id="f">
+    <div><label data-i="l1">Your name</label><input id="fn" type="text" autocomplete="name"></div>
+    <div><label data-i="l2">Work email</label><input id="fe" type="text" inputmode="email" autocomplete="email"></div>
+    <div><label data-i="l3">Event type</label><select id="ft"><option data-i="o1">Trade fair stand</option><option data-i="o2">Company event / team day</option><option data-i="o3">Birthday or wedding</option><option data-i="o4">Other</option></select></div>
+    <div><label data-i="l4">Event date (if known)</label><input id="fd" type="text" placeholder="e.g. 12 May 2027"></div>
+    <div><label data-i="l5">Expected guests</label><input id="fg" type="text" inputmode="numeric" placeholder="e.g. 300"></div>
+    <div class="ful"><label data-i="l6">Anything else</label><textarea id="fm" rows="3" placeholder="Venue, hours, ideas..."></textarea></div>
+    <div class="ful"><button class="btn" type="submit" style="width:100%" data-i="send">Get a quote for my event</button></div>
+  </form>
+  <p class="note" data-i="fn1">The button opens your own mail app with the request written out, addressed to addedvalue33@gmail.com. Nothing is sent or stored by this page.</p>
+  <div id="out"></div>
+</div>
+<div id="sticky"><div class="in"><b data-i="sprice">From CHF 999 per event.</b><a class="btn" href="#book" data-i="scta">Get a quote for my event</a></div></div>
+<footer><div class="w fin">
+  <img src="flash-wordmark-mono.svg" alt="Flash Experience">
+  <span data-i="foot">Made in Switzerland. No cookies, no tracking on this page. Demo concept.</span>
+</div></footer>
 <script>
+const I={de:{
+pill:"MARKENERLEBNIS FÜR MESSESTÄNDE",
+h1:"Ihr Logo auf dem Handy jedes Gastes.",
+sub:"Gäste machen Fotos in Ihrem Design, bauen live Ihr Logo an der Wand, und Sie erhalten die Leads.",
+cta1:"Offerte für meinen Anlass",cta1b:"Offerte für meinen Anlass",cta2:"Wand live ansehen",
+p1:"Gäste an einem Stand",p2:"Verlosungs-Teilnahmen",p3:"News-Opt-ins",psrc:"Zahlen aus dem Demo-Anlass",
+r1h:"Jeder Gast setzt ein Kästchen. Am Ende des Tages haben alle zusammen Ihr Logo gebaut.",
+r1p:"Gästefotos füllen eine Live-Mosaikwand an Ihrem Stand. Erreicht die Wand das Ziel, verwandelt sie sich mit Konfetti in Ihr scharfes Logo. Vollbild-TV-Modus inklusive.",
+r2h:"Ein Markenfoto in 60 Sekunden.",
+r2p:"Foto, Ihr Rahmen, fertig. Gäste speichern es per QR-Code oder nehmen einen Druck mit. Keine App, keine Anmeldung, in vier Sprachen.",
+r3h:"Resultate, die Ihr Team nutzen kann.",
+r3p:"Teilnehmende, Verlosungs-Einträge, News-Opt-ins und Aktivität pro Stunde, live auf einer Resultatseite. Nach dem Anlass alles als CSV exportieren.",
+bh:"Dieselbe Booth, Ihre Marke.",
+b1:"Mineralwasser aus der Schweiz, Serifen und Gold",b2:"E-Bikes, fette Grotesk und Lime",
+bn:"Zwei erfundene Demo-Marken - klicken Sie sich durch den kompletten Gastablauf.",
+price:"Ab CHF 999 pro Anlass.",sprice:"Ab CHF 999 pro Anlass.",scta:"Offerte anfordern",
+fh:"Erzählen Sie uns von Ihrem Anlass",
+fn0:"Ein paar Zeilen genügen - wir antworten mit einem Aufbau-Vorschlag für Ihren Stand oder Anlass.",
+l1:"Ihr Name",l2:"Arbeits-E-Mail",l3:"Anlasstyp",o1:"Messestand",o2:"Firmenanlass / Teamtag",o3:"Geburtstag oder Hochzeit",o4:"Anderes",
+l4:"Datum (falls bekannt)",l5:"Erwartete Gäste",l6:"Sonst noch etwas",
+send:"Offerte für meinen Anlass",
+fn1:"Der Knopf öffnet Ihre eigene Mail-App mit dem fertig geschriebenen Text an addedvalue33@gmail.com. Diese Seite sendet und speichert nichts.",
+foot:"Made in Switzerland. Keine Cookies, kein Tracking auf dieser Seite. Demo-Konzept.",
+chips:["Booth-Spiele","QR-Fotoübergabe","Vier Sprachen","EU-Speicher","Läuft offline","Drucken vor Ort"],
+ty:"Ihre Mail-App hat einen Entwurf an addedvalue33@gmail.com geöffnet. Senden Sie ihn ab - wir antworten innert einem Arbeitstag mit einer Offerte."
+},en:{
+chips:["Booth games","QR photo delivery","Four languages","EU storage","Works offline","On-site printing"],
+ty:"Your mail app opened a draft to addedvalue33@gmail.com. Send it and we reply within 1 working day with a quote."
+}};
+const CHIPIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+let lang=localStorage.getItem("fx.pitch.lang")||((navigator.language||"").toLowerCase().startsWith("de")?"de":"en");
+function applyLang(){const d=I[lang]||{};
+  document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;
+    if(!el.dataset.en)el.dataset.en=el.textContent;
+    el.textContent=(lang==="de"&&d[k])?d[k]:el.dataset.en});
+  document.documentElement.lang=lang;
+  document.getElementById("len").classList.toggle("on",lang==="en");
+  document.getElementById("lde").classList.toggle("on",lang==="de");
+  const cl=(lang==="de"?I.de.chips:I.en.chips).map(c=>'<span class="chip">'+CHIPIC+c+'</span>').join("");
+  document.getElementById("chips").innerHTML=cl}
+document.getElementById("len").onclick=()=>{lang="en";localStorage.setItem("fx.pitch.lang",lang);applyLang()};
+document.getElementById("lde").onclick=()=>{lang="de";localStorage.setItem("fx.pitch.lang",lang);applyLang()};
+applyLang();
+/* sticky bar after hero */
+const st=document.getElementById("sticky");
+addEventListener("scroll",()=>{st.classList.toggle("on",scrollY>innerHeight*.7)},{passive:true});
+/* form: mail draft only */
 document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();
 const g=id=>document.getElementById(id).value.trim();
 const lines=["New Flash Experience request","","Name: "+(g("fn")||"-"),"Email: "+(g("fe")||"-"),"Event type: "+g("ft"),"Event date: "+(g("fd")||"-"),"Expected guests: "+(g("fg")||"-"),"","Message:",g("fm")||"-"];
 const body=lines.join("\n");
-const o=document.getElementById("out");o.style.display="block";o.textContent="Your request (nothing was sent - your mail app opened a draft):\n\n"+body;
+const o=document.getElementById("out");o.style.display="block";o.textContent=((lang==="de"?I.de.ty:I.en.ty))+"\n\n"+body;
 location.href="mailto:addedvalue33@gmail.com?subject="+encodeURIComponent("Flash Experience request - "+g("ft")+(g("fn")?" - "+g("fn"):""))+"&body="+encodeURIComponent(body)});
 </script></body></html>
