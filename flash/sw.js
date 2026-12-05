@@ -1,6 +1,6 @@
 /* Flash Experience offline cache: pages, brand assets, and the CDN libraries and models (QR, face cut-out, AI cartoon). First visit online saves everything; after that the booth keeps working without internet. */
-const C="flash-v2";
-const LOCAL=["index.html","booth.html","mosaic.html","missions.html","company.html","stats.html","pickup.html","pitch.html","brand.html","shared.js","cloud.js","flash.js","ai.js","base.css","flash.css","logo-flash.svg","logo-bergquell.svg","logo-voltvelo.svg"];
+const C="flash-v3";
+const LOCAL=["index.html","booth.html","mosaic.html","missions.html","company.html","stats.html","pickup.html","pitch.html","brand.html","shared.js","cloud.js","flash.js","ai.js","base.css","flash.css","fonts.css","logo-flash.svg","logo-bergquell.svg","logo-voltvelo.svg","flash-wordmark.svg","flash-wordmark-mono.svg","flash-mark.svg","flash-badge.svg"];
 const CDN=["https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js",
 "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs",
 "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm/vision_wasm_internal.js",
