@@ -146,7 +146,7 @@ function result(title,pts,line,photo,gname,o){o=o||{};stopAll();show("res");$("r
 var ctile=null;
 $("wl").onchange=e=>{const on=e.target.checked;try{let a=jget(TK,[]).filter(t=>t.id!==gid);if(on){const c=document.createElement("canvas");c.width=c.height=64;c.getContext("2d").drawImage(S.tile,0,0,64,64);a.push({id:gid,t:Date.now(),theme:TH,d:c.toDataURL("image/jpeg",.8)})}localStorage.setItem(TK,JSON.stringify(a))}catch(x){}
   if(!window.FXC)return;if(on){const c=document.createElement("canvas");c.width=c.height=64;c.getContext("2d").drawImage(S.tile,0,0,64,64);const myg=gid;
-    ctile=new Promise(r=>c.toBlob(r,"image/jpeg",.8)).then(bl=>FXC.addTile(FXC.event(TH),bl)).then(t=>{try{const a=jget(TK,[]),m=a.find(z=>z.id===myg);if(m){m.cloud=1;localStorage.setItem(TK,JSON.stringify(a))}}catch(x){}return t}).catch(()=>null)}
+    ctile=new Promise(r=>c.toBlob(r,"image/jpeg",.8)).then(bl=>FXC.addTile(FXC.event(TH),bl)).then(t=>{try{const a=jget(TK,[]),m=a.find(z=>z.id===myg);if(m){m.cloud=1;localStorage.setItem(TK,JSON.stringify(a))}}catch(x){}return t}).catch(()=>{try{FXC.queueTile(FXC.event(TH),myg,c.toDataURL("image/jpeg",.8))}catch(x){}return null})}
   else if(ctile){const p=ctile;ctile=null;p.then(t=>t&&FXC.hideTile(t.id,t.token)).catch(()=>{})}};
 function dlBlob(b,n){const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
 $("dl").onclick=()=>$("cv").toBlob(b=>dlBlob(b,"booth-picture.png"));$("gdl").onclick=()=>S&&S.gif&&dlBlob(S.gif,"booth-collage.gif");
