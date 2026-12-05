@@ -447,7 +447,7 @@ function flyTile(cv){try{const RM=matchMedia("(prefers-reduced-motion: reduce)")
   setTimeout(()=>i.remove(),900)}catch(e){}}
 function addTile(){if(!base)return;const c=document.createElement("canvas");c.width=c.height=64;c.getContext("2d").drawImage(base,80,50,560,560,0,0,64,64);flyTile(c);
   const a=tl().filter(t=>t.id!==gid);a.push({id:gid,t:Date.now(),theme:THEME_KEY,d:c.toDataURL("image/jpeg",.8)});savetl(a);STORE.add("tile");
-  if(window.FXC){const myg=gid;ct=new Promise(r=>c.toBlob(r,"image/jpeg",.8)).then(b=>FXC.addTile(EVT(),b)).then(t=>{try{const a=tl(),m=a.find(z=>z.id===myg);if(m){m.cloud=1;savetl(a)}}catch(e){}return t}).catch(()=>null)}}
+  if(window.FXC){const myg=gid;ct=new Promise(r=>c.toBlob(r,"image/jpeg",.8)).then(b=>FXC.addTile(EVT(),b)).then(t=>{try{const a=tl(),m=a.find(z=>z.id===myg);if(m){m.cloud=1;savetl(a)}}catch(e){}return t}).catch(()=>{try{FXC.queueTile(EVT(),myg,c.toDataURL("image/jpeg",.8))}catch(e){}return null})}}
 let ct=null;
 function removeTile(){savetl(tl().filter(t=>t.id!==gid));if(ct){const p=ct;ct=null;p.then(t=>t&&FXC.hideTile(t.id,t.token)).catch(()=>{})}}
 $("mz").onchange=e=>{e.target.checked?addTile():removeTile()};$("mzlink").href="mosaic.html?theme="+THEME_KEY;
