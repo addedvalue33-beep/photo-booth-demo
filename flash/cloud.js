@@ -17,4 +17,18 @@ const F=window.FXC={
   jpeg(cv,maxW,maxBytes){return new Promise(res=>{const k=Math.min(1,maxW/cv.width),c=document.createElement("canvas");c.width=Math.round(cv.width*k);c.height=Math.round(cv.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(cv,0,0,c.width,c.height);
     let q=.88;const t=()=>c.toBlob(b=>{if(b.size>maxBytes&&q>.4){q-=.12;t()}else res(b)},"image/jpeg",q);t()})}
 };
+
+/* Offline upload queue: a tile that fails to upload (venue wifi down) is kept on this device and retried with backoff when the connection is back. On success the local tile is marked as cloud so the wall never shows it twice. */
+const TQ="fx.tqueue.v1";
+const tq=()=>{try{return JSON.parse(localStorage.getItem(TQ)||"[]")}catch(e){return[]}};
+const tqSave=a=>{try{localStorage.setItem(TQ,JSON.stringify(a.slice(-40)))}catch(e){}};
+let flushing=false;
+async function flushQ(){if(flushing||!navigator.onLine||!tq().length)return;flushing=true;const a=tq(),it=a[0];
+  try{const bl=await (await fetch(it.d)).blob();await F.addTile(it.ev,bl);
+    try{const L=JSON.parse(localStorage.getItem("pbdemo.tiles.v1")||"[]"),m=L.find(z=>z.id===it.id);if(m){m.cloud=1;localStorage.setItem("pbdemo.tiles.v1",JSON.stringify(L))}}catch(e){}
+    a.shift();tqSave(a);flushing=false;setTimeout(flushQ,1500)}
+  catch(e){flushing=false;setTimeout(flushQ,15000)}}
+F.queueTile=(ev,id,dataUrl)=>{try{const a=tq();if(!a.some(x=>x.id===id)){a.push({ev,id,d:dataUrl});tqSave(a)}}catch(e){}flushQ()};
+window.addEventListener("online",()=>setTimeout(flushQ,2500));
+setTimeout(flushQ,5000);
 })();
