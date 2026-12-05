@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Event results</title><link rel="stylesheet" href="base.css">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="flash-badge.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Event results</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="base.css">
 <style>
 body{background:#0b1220;color:#fff}.w{max-width:980px;margin:0 auto;padding:16px}
 h1{font-size:24px;margin:6px 0}h2{font-size:17px;margin:22px 0 8px}
@@ -9,12 +9,16 @@ h1{font-size:24px;margin:6px 0}h2{font-size:17px;margin:22px 0 8px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #1f2b44}th{color:#9fb3c0;font-weight:600}
 .note{color:#9fb3c0;font-size:13px;line-height:1.5}.tag{display:inline-block;background:#ffd23f;color:#08283b;font-weight:800;font-size:12px;border-radius:99px;padding:3px 10px}
 .hrs{display:flex;align-items:flex-end;gap:3px;height:90px;margin:6px 0}.hrs i{flex:1;background:var(--accent);border-radius:3px 3px 0 0;min-height:2px}
-.fun div{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:14px}.fun i{display:block;height:20px;background:linear-gradient(90deg,var(--accent),#fff);border-radius:4px}.fun span{min-width:150px}
+.fun div{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:14px}.fun i{display:block;height:20px;background:var(--accent);border-radius:4px}.fun span{min-width:150px}
+.bar button.alt,.bar a.alt{background:transparent!important;color:#F2F3FF!important;border:1.5px solid #FFFFFF33!important}
+.bar button.alt:hover,.bar a.alt:hover{background:#FFFFFF14!important}
+#clr{border-color:#FF3D8B66!important;color:#FF9DBF!important;margin-left:auto}
+.k b{font-variant-numeric:tabular-nums}
 </style></head><body><div class="w">
 <div class="tag" id="tag">LIVE ON THIS DEVICE</div>
 <h1 id="t">Event results</h1>
 <p class="note" id="sub"></p>
-<div class="bar"><button class="gold" id="csv1">Download results (CSV)</button><button class="alt" id="csv2">Download opt-in list (CSV)</button><button class="alt" id="mock">Show demo data</button><button class="alt" id="clr">Clear this device</button><a class="btn alt" id="back" href="index.html">Back to the photo booth</a><a class="btn alt" href="pitch.html">What Flash Experience offers</a></div>
+<div class="bar"><button class="gold" id="csv1">Download results (CSV)</button><button class="alt" id="csv2">Download opt-in list (CSV)</button><button class="alt" id="mock">Show demo data</button><a class="btn alt" id="back" href="index.html">Back to the photo booth</a><a class="btn alt" href="pitch.html">What Flash Experience offers</a><button class="alt" id="clr">Clear this device</button></div>
 <div class="k" id="k"></div>
 <h2>Guest funnel</h2><div class="fun" id="fun"></div>
 <h2>Activity by hour</h2><div class="hrs" id="hrs"></div><div class="note" id="hl"></div>
@@ -26,7 +30,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <script src="shared.js?v=5"></script><script src="cloud.js?v=1"></script>
 <script>
 const $=i=>document.getElementById(i),B=BRAND,qs=new URLSearchParams(location.search);
-$("t").textContent=B.name+" - event results";$("sub").textContent=B.event+" · "+B.tagline;$("back").href="index.html?theme="+THEME_KEY;
+$("t").textContent=B.name+" \u00b7 Event results";$("sub").textContent=B.event+" · "+B.tagline;$("back").href="index.html?theme="+THEME_KEY;
 let MOCK=qs.get("demo")==="1";
 function mockData(){const ev=[],lead=[],now=Date.now(),names=["Anna","Luca","Marc","Sofia","Jonas","Léa","Matteo","Nina","Tom","Elena","Paul","Clara"],ages=["18-24","25-34","35-44","45-54","55+","Prefer not to say"];
   let seed=3;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -38,7 +42,7 @@ const iso=t=>new Date(t).toISOString().replace("T"," ").slice(0,19),q=v=>'"'+Str
 function render(){const d=data(),c=k=>d.ev.filter(e=>e.type==k).length;
   const P=c("participant"),D=c("download"),PR=c("print"),T=c("tile"),G=c("game"),S=c("signup"),CL=c("click"),news=d.lead.filter(l=>l.news).length;
   $("tag").textContent=MOCK?"DEMO DATA (made up)":"LIVE ON THIS DEVICE";$("mock").textContent=MOCK?"Show real data":"Show demo data";
-  $("k").innerHTML=[[P,"Participants"],[Math.min(P,D+PR),"Guests who saved or printed"],[S,"Prize draw entries"],[news,"News opt-ins"],[T,"Mosaic wall joins"],[G,"Games played"],[CL,"Clicks to your website"]].map(([n,l])=>"<div><b>"+n+"</b><span>"+l+"</span></div>").join("");
+  $("k").innerHTML=[[P,"Participants"],[news,"Opt-in leads"],[S,"Prize draw entries"],[Math.min(P,D+PR),"Guests who saved or printed"],[T,"Mosaic wall joins"],[G,"Games played"],[CL,"Clicks to your website"]].map(x=>"<div><b>"+x[0]+"</b><span>"+x[1]+"</span></div>").join("");
   const max=Math.max(1,P);$("fun").innerHTML=[["Took a picture",P],["Saved or printed it",Math.min(P,D+PR)],["Joined the mosaic",T],["Played a game",G],["Entered the prize draw",S],["Opted in to news",news]].map(([l,n])=>"<div><span>"+l+"</span><i style='width:"+Math.round(n/max*60)+"%;min-width:3px'></i><b>"+n+"</b></div>").join("");
   const h={};d.ev.forEach(e=>{const k=new Date(e.t).getHours();h[k]=(h[k]||0)+1});const hm=Math.max(1,...Object.values(h));$("hrs").innerHTML=Array.from({length:24},(_,i)=>"<i title='"+i+":00 - "+(h[i]||0)+"' style='height:"+Math.round((h[i]||0)/hm*100)+"%'></i>").join("");
   const top=Object.entries(h).sort((a,b)=>b[1]-a[1])[0];$("hl").textContent=top?"Busiest hour: "+top[0]+":00 ("+top[1]+" actions). Bars run from 0:00 to 23:00.":"No activity yet.";
