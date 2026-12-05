@@ -44,7 +44,16 @@ $("t").textContent=B.name+" mosaic wall";$("back").href="index.html?theme="+THEM
 $("n").textContent="Each guest who ticks the box adds a small tile of their picture. The logo fills in as guests join and is complete at "+GOAL+" guests (change with ?goal=100). Open with ?tv=1 or press TV mode for a clean fullscreen wall for a big screen. Demo wall: the wall and scores on this device can be cleared any time.";
 let cloudT=[];const EVN=window.FXC?FXC.event(THEME_KEY):THEME_KEY;
 function all(){try{return JSON.parse(localStorage.getItem(KEY)||"[]").filter(t=>t.theme==THEME_KEY&&!t.cloud).concat(cloudT)}catch(e){return cloudT}}
-function fetchCloud(){if(!window.FXC)return;FXC.tiles(EVN).then(r=>{cloudT=r.map(x=>({id:"c"+x.id,d:FXC.pub(x.path),theme:THEME_KEY,cl:1}));refresh()}).catch(()=>{})}
+/* Offline wall cache: the last cloud tiles (list + 64px pictures) live in localStorage, so the wall renders immediately and keeps working when the venue wifi drops. Refreshed on every successful fetch. */
+const MCL="fx.mcache.list."+EVN,MCI="fx.mcache.img."+EVN;let mcTimer=0;
+function cacheCloud(){if(!window.FXC)return;try{localStorage.setItem(MCL,JSON.stringify(cloudT.map(t=>({id:t.id,d:t.d}))))}catch(e){}
+  let map={};try{map=JSON.parse(localStorage.getItem(MCI)||"{}")}catch(e){}
+  const keep={};cloudT.forEach(t=>keep[t.d]=1);Object.keys(map).forEach(k=>{if(!keep[k])delete map[k]});
+  cloudT.slice(0,400).forEach(t=>{if(map[t.d])return;const im=new Image();im.crossOrigin="anonymous";
+    im.onload=()=>{try{const c=document.createElement("canvas");c.width=c.height=64;c.getContext("2d").drawImage(im,0,0,64,64);map[t.d]=c.toDataURL("image/jpeg",.7);
+      clearTimeout(mcTimer);mcTimer=setTimeout(()=>{try{localStorage.setItem(MCI,JSON.stringify(map))}catch(e){}},1500)}catch(e){}};im.onerror=()=>{};im.src=t.d})}
+function cachedCloud(){try{const L=JSON.parse(localStorage.getItem(MCL)||"[]"),M=JSON.parse(localStorage.getItem(MCI)||"{}");cloudT=L.filter(t=>M[t.d]).map(t=>({id:t.id,d:M[t.d],theme:THEME_KEY,cl:0}))}catch(e){}}
+function fetchCloud(){if(!window.FXC)return;FXC.tiles(EVN).then(r=>{cloudT=r.map(x=>({id:"c"+x.id,d:FXC.pub(x.path),theme:THEME_KEY,cl:1}));cacheCloud();refresh()}).catch(()=>{})}
 
 /* logo mask: bold display-sans name covering at least 40% of canvas height, brand badge on top, tagline below */
 function logoMask(logo){
@@ -188,7 +197,7 @@ function refresh(){load(t=>{
   if(!anim)paint();
   $("cnt").textContent=t.length?t.length+" of "+GOAL+" guests"+(t.length>=GOAL?" - logo complete!":""):"No pictures yet. Goal: "+GOAL+" guests";
   if(!t.length){const x=$("mz").getContext("2d");paint();x.fillStyle="#fff";x.font="700 28px 'Inter',system-ui,sans-serif";x.textAlign="center";x.fillText("Waiting for the first guest…",480,270)}})}
-refresh();fetchCloud();setInterval(fetchCloud,15000);addEventListener("storage",refresh);
+cachedCloud();refresh();fetchCloud();setInterval(fetchCloud,15000);addEventListener("storage",refresh);
 $("rev").onclick=()=>{const o=$("ov");ovManual=!ovManual;
   if(ovManual){paintOv(1);o.classList.add("on");o.style.opacity=""}
   else{o.classList.remove("on");paintOv(0)}
