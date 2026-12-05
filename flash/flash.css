@@ -16,8 +16,8 @@ label.chk{color:var(--fx-mut)}
 #fact .c{background:var(--fx-card)!important;color:var(--fx-txt)}
 .top{color:var(--fx-txt)}
 /* language bar */
-#fxlang{display:flex;gap:6px;justify-content:center;margin:0 0 12px}
-#fxlang button{width:auto;margin:0;min-height:36px;padding:6px 14px;font-size:14px;border-radius:999px;background:#1d2237;color:var(--fx-mut);border:1px solid var(--fx-line)}
+#fxlang{display:flex;gap:5px;justify-content:flex-end;margin:0 0 8px}
+#fxlang button{width:auto;margin:0;min-height:30px;padding:3px 10px;font-size:12px;font-weight:700;border-radius:999px;background:#1d2237;color:var(--fx-mut);border:1px solid var(--fx-line)}
 #fxlang button.on{background:var(--accent);color:#1a1300;border-color:transparent}
 /* print dialog */
 #fxprint{position:fixed;inset:0;z-index:50;background:rgba(5,6,12,.88);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
@@ -50,3 +50,10 @@ a.btn.gold{background:var(--accent)!important;color:#1a1300!important}
 .gm small{color:#4a6172!important}
 #fact .t{color:var(--accent)!important}
 .top .ev{max-width:58%}
+
+/* reduced motion: cross-fades only, no bounces, no confetti (JS also checks this) */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.15s!important;scroll-behavior:auto!important}
+}
+/* tactile press feedback */
+button:active,.btn:active,.chip:active{transform:scale(.97);transition:transform .09s}
