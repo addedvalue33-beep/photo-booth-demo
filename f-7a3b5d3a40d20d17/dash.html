@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flash Company · Event Dashboard (internal)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0B0B10;--paper:#F4F1EA;--flash:#FFD23F;--glow:#6E4BFF}
+*{box-sizing:border-box;margin:0}
+body{background:var(--night);color:var(--paper);font:400 17px/1.5 Inter,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:48px 20px}
+.brand{font:700 13px Inter;letter-spacing:.22em;margin-bottom:28px}
+.card{background:#15151d;border:1px solid #ffffff22;border-radius:24px;padding:32px 36px;width:min(92vw,720px)}
+h1{font:600 clamp(28px,4vw,40px) Fraunces,serif;margin-bottom:6px}
+.sub{color:#b4b0c0;font-size:15px;margin-bottom:10px}
+label{display:block;font-weight:600;font-size:14px;margin:18px 0 6px;color:#cfcbe0}
+input{width:100%;min-height:52px;font:600 17px Inter,sans-serif;border-radius:12px;border:2px solid #ffffff33;background:#0f0f16;color:#fff;padding:0 16px}
+input:focus{outline:none;border-color:var(--flash)}
+button.main{margin-top:26px;width:100%;min-height:56px;font:700 18px Inter,sans-serif;border:0;border-radius:14px;background:var(--flash);color:#0B0B10;cursor:pointer}
+button.main:disabled{opacity:.5}
+.note{margin-top:14px;font-size:14px;color:#9b97ab;min-height:20px}
+.ok{color:#7ee2a8}.err{color:#ff9d9d}
+#dash{display:none}
+.pill{display:inline-block;background:#6E4BFF33;color:#cfc4ff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;margin-left:8px;vertical-align:middle}
+.sample{display:inline-block;background:#FFD23F22;color:var(--flash);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;margin-left:8px;vertical-align:middle}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:18px}
+.stat{background:#0f0f16;border:1px solid #ffffff1a;border-radius:16px;padding:16px 18px}
+.stat b{display:block;font:600 34px Fraunces,serif;color:var(--flash)}
+.stat span{font:600 12.5px Inter;color:#9b97ab;letter-spacing:.04em}
+.state{margin-top:22px;padding:26px;border:1px dashed #ffffff2a;border-radius:16px;text-align:center;color:#9b97ab;font-size:15px}
+.row{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+button.ghost{flex:1;min-height:52px;font:700 15px Inter;border:2px solid #ffffff33;border-radius:12px;background:transparent;color:var(--paper);cursor:pointer;min-width:180px}
+button.ghost:hover{border-color:var(--flash)}
+.foot{margin-top:26px;font-size:12.5px;color:#6f6b80;max-width:640px;text-align:center}
+</style>
+</head>
+<body>
+<div class="brand">FLASH COMPANY</div>
+<div class="card" id="login">
+<h1>Event Dashboard</h1>
+<p class="sub">Sign in as the event host. You only ever see totals for your own event. No guest names, no photos, no contact details.</p>
+<label for="em">Email</label><input id="em" type="email" autocomplete="off" placeholder="host@example.com">
+<label for="pw">Password</label><input id="pw" type="password">
+<button class="main" id="loginbtn">Sign in</button>
+<p class="note" id="loginmsg"></p>
+</div>
+<div class="card" id="dash">
+<h1>Event Dashboard<span class="pill" id="evid"></span><span class="sample">Sample data</span></h1>
+<p class="sub">Totals only. Nothing here identifies a guest.</p>
+<div class="state" id="state-loading">Loading totals…</div>
+<div class="state" id="state-error" style="display:none">Could not load the totals. Check the connection and try again.</div>
+<div class="state" id="state-empty" style="display:none">No guests yet. Totals appear after the first stored photo.</div>
+<div class="grid" id="stats" style="display:none"></div>
+<div class="row"><button class="ghost" id="csvbtn">Download CSV (totals)</button><button class="ghost" id="signout">Sign out</button></div>
+</div>
+<p class="foot">Internal test build. Test data only. Numbers are aggregates; individual guests are never shown or exported.</p>
+<script>
+const BK={url:'https://hvptotpztlyclenfyazf.supabase.co',key:'sb_publishable_k_nTwVu4yNnM6XK9S9K7-A_58ygp9U8'};
+const $=id=>document.getElementById(id);
+let JWT=null,STATS=null;
+const METRICS=[['guests_total','Guests with stored photo'],['consent_wall','On the event wall'],['consent_host','Shared with the host'],['consent_cards','Guests who chose cards'],['contacts','Contact details given'],['claims_created','Phone links created'],['claims_used','Phone links claimed once'],['card_opens','Reward claims (campaign total)'],['card_denied','Card links refused'],['links_locked','Links locked after failures'],['day3_opens','Day-3 cards opened (campaign total)'],['day14_claims','Day-14 rewards claimed (campaign total)']];
+async function login(email,pw){
+ const r=await fetch(BK.url+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:BK.key,'content-type':'application/json'},body:JSON.stringify({email,password:pw})});
+ if(!r.ok)return false;const j=await r.json();JWT=j.access_token;return !!JWT}
+async function loadStats(){
+ const r=await fetch(BK.url+'/rest/v1/rpc/event_stats',{method:'POST',headers:{apikey:BK.key,authorization:'Bearer '+JWT,'content-type':'application/json'},body:'{}'});
+ if(!r.ok)return null;const j=await r.json();return j&&j.event_id?j:null}
+function show(st){['state-loading','state-error','state-empty','stats'].forEach(i=>$(i).style.display='none');if(st)$(st).style.display=st==='stats'?'grid':'block'}
+function render(){
+ if(!STATS){show('state-error');return}
+ $('evid').textContent=STATS.event_id;
+ if(!STATS.guests_total){show('state-empty');return}
+ $('stats').innerHTML=METRICS.map(m=>'<div class="stat"><b>'+STATS[m[0]]+'</b><span>'+m[1]+'</span></div>').join('');
+ show('stats')}
+function csv(){const rows=[['metric','value'],['event_id',STATS.event_id],['exported_at',new Date().toISOString()],['sample_data','yes']].concat(METRICS.map(m=>[m[0],STATS[m[0]]]));return rows.map(r=>r.join(',')).join('\n')}
+$('loginbtn').onclick=async()=>{$('loginmsg').textContent='Signing in…';$('loginmsg').className='note';
+ if(await login($('em').value.trim(),$('pw').value)){$('login').style.display='none';$('dash').style.display='block';show('state-loading');STATS=await loadStats();render()}
+ else{$('loginmsg').textContent='Sign-in failed. Check email and password.';$('loginmsg').className='note err'}};
+$('csvbtn').onclick=()=>{if(!STATS)return;const b=new Blob([csv()],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='event-stats-'+STATS.event_id+'.csv';a.click()};
+$('signout').onclick=()=>{JWT=null;STATS=null;$('dash').style.display='none';$('login').style.display='block';$('pw').value=''};
+/* test harness */
+const q=new URLSearchParams(location.search);
+if(q.get('htest6'))setTimeout(async()=>{const out=[];const expect=(n,c)=>out.push((c?'PASS':'FAIL')+' '+n);
+expect('login host A',await login('host-a@flash-company.demo',q.get('hpw')||''));
+show('state-loading');STATS=await loadStats();
+expect('stats load for host event',!!STATS&&STATS.event_id==='demo-fair-2026');
+expect('counts are numbers',METRICS.every(m=>typeof STATS[m[0]]==='number'&&STATS[m[0]]>=0));
+expect('no PII in payload',JSON.stringify(STATS).indexOf('@')<0&&!/[0-9a-f]{8}-[0-9a-f]{4}-/.test(JSON.stringify(STATS).replace(/demo-fair-2026/g,'')));
+render();
+expect('empty state with zero guests',$('state-empty').style.display==='block');
+expect('csv is aggregates only',csv().indexOf('metric,value')===0&&csv().indexOf('guests_total')>0&&csv().indexOf('@')<0);
+STATS=null;render();
+expect('error state on failed load',$('state-error').style.display==='block');
+const anonR=await fetch(BK.url+'/rest/v1/rpc/event_stats',{method:'POST',headers:{apikey:BK.key,authorization:'Bearer '+BK.key,'content-type':'application/json'},body:'{}'});
+expect('anon cannot read stats',!anonR.ok);
+expect('login host B',await login('host-b@flash-company.demo',q.get('hpw2')||''));
+const s2=await loadStats();
+expect('host B scoped to own event only',!!s2&&s2.event_id!=='demo-fair-2026');
+const pre=document.createElement('pre');pre.id='testout';pre.textContent=out.join('\n');document.body.appendChild(pre);
+const f=out.filter(l=>l[0]==='F');document.title='HTEST6 '+(f.length?'FAIL '+f.length+'/'+out.length:'PASS '+out.length+'/'+out.length)},400);
+if(q.get('hdash'))setTimeout(async()=>{if(await login('host-a@flash-company.demo',q.get('hpw')||'')){$('login').style.display='none';$('dash').style.display='block';show('state-loading');STATS=await loadStats();render();document.title='DASH READY'}else document.title='DASH FAILED'},400);
+</script>
+</body>
+</html>
