@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><!-- v28 wave3b --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><!-- v29 wave3c --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flash Company booth screen (test build)</title>
 <link rel="stylesheet" href="inter.css">
 <style>
@@ -2789,6 +2789,39 @@ w3apply({});w2render();
 if(q.get('opencode')){setTimeout(()=>$('w3cdb').click(),200)}
 if(q.get('fakegame')){W3.played=false;score=128;level=2;W3.afterGame()}
 
+/* --- wave 3c: logo mosaic live (sample tiles), pose dare (motion check, camera on the booth only) --- */
+Object.assign(W3T.en,{mo:'Logo mosaic',mo_s:'Sample tiles. Every game adds tiles.',pd_b:'Try a pose dare (optional)',pd_h:'Pose dare',pd_0:'Hands up high',pd_1:'Lean to the left of the screen',pd_2:'Lean to the right of the screen',pd_go:'Start',pd_back:'Back',pd_still:'Step back and stand still...',pd_now:'Now: ',pd_ok:'Dare done.',pd_no:'Not detected. Try again, or just carry on.',pd_nocam:'No camera on this device. Nothing is recorded.',pd_note:'Camera stays on this device, nothing is recorded or stored. This is a simple movement check, not exact pose recognition.',pd_done:'Dares done'});
+Object.assign(W3T.de,{mo:'Logo-Mosaik',mo_s:'Beispiel-Kacheln. Jedes Spiel fügt Kacheln hinzu.',pd_b:'Pose-Challenge probieren (optional)',pd_h:'Pose-Challenge',pd_0:'Hände hoch',pd_1:'Lehnen Sie sich nach links (im Bild)',pd_2:'Lehnen Sie sich nach rechts (im Bild)',pd_go:'Start',pd_back:'Zurück',pd_still:'Einen Schritt zurück und ruhig stehen...',pd_now:'Jetzt: ',pd_ok:'Challenge geschafft.',pd_no:'Nicht erkannt. Nochmals versuchen oder einfach weiter.',pd_nocam:'Keine Kamera auf diesem Gerät. Nichts wird aufgezeichnet.',pd_note:'Die Kamera bleibt auf diesem Gerät, nichts wird aufgezeichnet oder gespeichert. Das ist eine einfache Bewegungserkennung, keine genaue Posenerkennung.',pd_done:'Challenges geschafft'});
+const w3css3=document.createElement('style');w3css3.textContent='#w3mo{position:absolute;left:3vw;top:84px;z-index:30;display:none;background:#15151dcc;border:1px solid #ffffff2a;border-radius:16px;padding:10px 12px;width:min(300px,40vw)}#w3mo canvas{width:100%;display:block;border-radius:8px;image-rendering:pixelated}#w3mo small{display:block;font:500 12px Inter;color:#b4b0c0;margin-top:4px}#w3mo b{font:600 14px Inter}@media (max-width:640px){#w3mo{left:50%;transform:translateX(-50%);top:auto;bottom:300px;width:min(80vw,300px)}body.lbhide #w3mo.on6{display:block}}#w3vid{width:min(80vw,320px);aspect-ratio:4/3;border-radius:12px;background:#000;transform:scaleX(-1);object-fit:cover}#w3pd{display:flex;flex-direction:column;gap:10px;align-items:center}#w3pdm{font:600 22px Inter;min-height:30px}';document.head.appendChild(w3css3);
+document.body.insertAdjacentHTML('beforeend','<div id="w3mo"><b id="w3mot"></b><canvas id="w3moc" width="48" height="28" role="img" aria-label="Logo mosaic, sample"></canvas><small id="w3mos"></small></div>');
+document.getElementById('s12').insertAdjacentHTML('afterend','<section class="scr" id="s13"><h1 id="w3pdh"></h1><div id="w3pd"><div id="w3pdd" style="font:600 28px Inter;color:var(--flash)"></div><video id="w3vid" muted playsinline></video><div id="w3pdm" aria-live="polite"></div><div class="row"><button class="btn main" id="w3pdg" type="button"></button><button class="btn" id="w3pdx" type="button"></button></div><small style="max-width:min(86vw,440px);color:#b4b0c0" id="w3pdn"></small></div></section>');
+S.push($('s13'));
+/* mosaic: target picture is the event logo text (or initials) drawn onto a small canvas; no photos */
+W3.moTarget=()=>{const c=document.createElement('canvas');c.width=48;c.height=28;const g=c.getContext('2d');g.fillStyle='#2a2540';g.fillRect(0,0,48,28);const nm=(BK&&BK.logo)||(W3.evName||'FLASH').toString();const txt=(nm.match(/[A-Za-z0-9]/g)||['F']).slice(0,3).join('').toUpperCase();g.fillStyle='#FFD23F';g.font='bold 22px Inter,Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,24,15);return g.getImageData(0,0,48,28)};
+W3.moOrder=()=>{const a=[...Array(48*28).keys()];let s=12345;for(let i=a.length-1;i>0;i--){s=(s*1103515245+12345)&0x7fffffff;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+W3.moDraw=()=>{const on=W3.moOn;const box=$('w3mo');const show=on&&(cur===6||(cur===0&&innerWidth>640));box.style.display=show?'block':'none';box.classList.toggle('on6',cur===6);if(!on)return;$('w3mot').textContent=w3t('mo');$('w3mos').textContent=w3t('mo_s');const t=W3.moTarget(),ord=W3.moOrder(),n=Math.min(ord.length,W3.moSeed+W3.ls.get('mo',0)),c=$('w3moc'),g=c.getContext('2d'),im=g.createImageData(48,28);for(let i=0;i<48*28;i++){const k=i*4;im.data[k]=24;im.data[k+1]=24;im.data[k+2]=34;im.data[k+3]=255}for(let i=0;i<n;i++){const p=ord[i]*4;im.data[p]=t.data[p];im.data[p+1]=t.data[p+1];im.data[p+2]=t.data[p+2]}g.putImageData(im,0,0);W3.moShown=n;return n};
+W3.moSeed=500;
+W3.hook('applyMore',(cfg,q3)=>{W3.moOn=!!(cfg.mosaic||q3.get('mosaic'));W3.pdOn=!!(cfg.posedare||q3.get('posedare'));W3.evName=cfg.logo||'';W3.moSeed=+q3.get('mosaic')>1?+q3.get('mosaic'):500;W3.moDraw()});
+W3.hook('onGame',()=>{if(W3.moOn){W3.ls.set('mo',W3.ls.get('mo',0)+8);W3.moDraw()}});
+W3.hook('onGo',()=>{W3.moDraw()});
+addEventListener('storage',e=>{if(e.key==='fc_w3_mo')W3.moDraw()});
+/* pose dare */
+W3.poseScore=(base,curr,kind,w,h)=>{let tot=0,top=0,l=0,r=0,sx=0;const band=Math.floor(h/4);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(Math.abs(curr[i]-base[i])>28){tot++;sx+=x;if(y<band)top++;if(x<w/2)l++;else r++}}const n=w*h;
+ if(kind===0)return top/(band*w);if(kind===1)return(tot/n>0.06&&l>r*1.8)?tot/n:0;if(kind===2)return(tot/n>0.06&&r>l*1.8)?tot/n:0;return 0};
+W3.PDT=[0.05,0.06,0.06];
+W3.pdStop=()=>{W3.pdRun=false;clearInterval(W3.pdTimer);const v=$('w3vid');if(v.srcObject){v.srcObject.getTracks().forEach(t=>t.stop());v.srcObject=null}};
+W3.pdUi=()=>{$('w3pdh').textContent=w3t('pd_h');$('w3pdd').textContent=w3t('pd_'+W3.pdKind);$('w3pdg').textContent=w3t('pd_go');$('w3pdx').textContent=w3t('pd_back');$('w3pdn').textContent=w3t('pd_note')};
+W3.pdOpen=()=>{W3.pdKind=Math.floor(Math.random()*3);$('w3pdm').textContent='';W3.pdUi();go(13)};
+$('w3pdx').onclick=()=>{W3.pdStop();go(10)};
+$('w3pdg').onclick=async()=>{if(W3.pdRun)return;const m=$('w3pdm');let st=null;try{st=await navigator.mediaDevices.getUserMedia({video:{width:320,height:240},audio:false})}catch(e){m.textContent=w3t('pd_nocam');return}
+ const v=$('w3vid');v.srcObject=st;await v.play().catch(()=>{});const cv=document.createElement('canvas');cv.width=64;cv.height=48;const g=cv.getContext('2d',{willReadFrequently:true});const grab=()=>{g.drawImage(v,0,0,64,48);const d=g.getImageData(0,0,64,48).data,o=new Uint8Array(64*48);for(let i=0;i<o.length;i++)o[i]=(d[i*4]*0.3+d[i*4+1]*0.59+d[i*4+2]*0.11)|0;return o};
+ W3.pdRun=true;m.textContent=w3t('pd_still');await new Promise(r=>setTimeout(r,2000));if(!W3.pdRun)return;const base=grab();m.textContent=w3t('pd_now')+w3t('pd_'+W3.pdKind);let best=0,t0=Date.now();W3.pdTimer=setInterval(()=>{const sc=W3.poseScore(base,grab(),W3.pdKind,64,48);best=Math.max(best,sc);if(sc>=W3.PDT[W3.pdKind]){W3.pdStop();m.textContent=w3t('pd_ok');W3.ls.set('dares',W3.ls.get('dares',0)+1);W3.report()}else if(Date.now()-t0>4000){W3.pdStop();m.textContent=w3t('pd_no')}},150)};
+W3.hook('extraRes',add=>{if(!W3.pdOn)return;const b=document.createElement('button');b.className='btn';b.type='button';b.textContent=w3t('pd_b');b.onclick=W3.pdOpen;$('w3res').appendChild(b)});
+{const _r=W3.report;W3.report=function(){_r();const r=$('w3rep');if(r.style.display==='block'&&W3.pdOn){const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span');a.textContent=w3t('pd_done');b.textContent=W3.ls.get('dares',0);d.append(a,b);r.appendChild(d)}}}
+{const _g2=go;go=function(n){if(cur===13&&n!==13)W3.pdStop();_g2(n)}}
+w3apply({});
+if(q.get('padstep')){W3.pdKind=+q.get('padstep')-1;W3.pdUi();go(13);$('w3pdm').textContent=w3t('pd_nocam')}
+
 {const st=+q.get('step');if(st===6||st>=11)go(st)}
 
 if(q.get('demo')==='1'){bkGuest=async()=>{};bkContact=()=>{};bkScore=()=>{};BK.online=false;
@@ -2860,6 +2893,24 @@ if(q.get('btest7'))setTimeout(async()=>{const out=[];const expect=(n,c)=>out.pus
  W3.ls.set('codes',[{code:'OLD2',lvl:1,at:Date.now()-8*864e5}]);W3.streak=1;$('w3cdi').value='OLD2';$('w3cdg').click();expect('code older than 7 days rejected',W3.streak===1);
  expect('no network calls',nets===0);
  document.title='BTEST7 '+(out.some(x=>x[0]=='F')?'FAIL':'PASS')+' '+out.filter(x=>x[0]=='P').length+'/'+out.length;document.body.insertAdjacentHTML('beforeend','<pre id=bt7 style="position:fixed;z-index:999;background:#000;color:#0f0;top:0;left:0">'+out.join('\n')+'</pre>')},800);
+
+if(q.get('btest8'))setTimeout(async()=>{const out=[];const expect=(n,c)=>out.push((c?'PASS':'FAIL')+' '+n);
+ let nets=0;const _f=window.fetch;window.fetch=function(){nets++;return _f.apply(this,arguments)};
+ Object.keys(localStorage).filter(k=>/^fc_(w2|w3)_/.test(k)).forEach(k=>localStorage.removeItem(k));
+ w3apply({mosaic:true,posedare:true});
+ const n0=W3.moDraw();expect('mosaic starts with sample tiles',n0===500);
+ W3.played=false;score=10;level=1;go(4);go(5);expect('each game adds tiles',W3.moDraw()===508);
+ const px=$('w3moc').getContext('2d').getImageData(0,0,48,28).data;let col=0;for(let i=0;i<px.length;i+=4)if(px[i]>200&&px[i+2]<120)col++;expect('mosaic shows event colours only (no photos)',col>0&&!document.querySelector('#w3mo img'));
+ const w=64,h=48,base=new Uint8Array(w*h).fill(100);
+ const still=new Uint8Array(base);expect('no movement scores 0 for all dares',[0,1,2].every(k=>W3.poseScore(base,still,k,w,h)===0));
+ const up=new Uint8Array(base);for(let y=0;y<8;y++)for(let x=20;x<44;x++)up[y*w+x]=220;expect('hands up detected in top band',W3.poseScore(base,up,0,w,h)>=W3.PDT[0]);
+ const lf=new Uint8Array(base);for(let y=10;y<40;y++)for(let x=0;x<24;x++)lf[y*w+x]=220;expect('lean left detected',W3.poseScore(base,lf,1,w,h)>=W3.PDT[1]&&W3.poseScore(base,lf,2,w,h)===0);
+ const rt=new Uint8Array(base);for(let y=10;y<40;y++)for(let x=40;x<64;x++)rt[y*w+x]=220;expect('lean right detected',W3.poseScore(base,rt,2,w,h)>=W3.PDT[2]&&W3.poseScore(base,rt,1,w,h)===0);
+ const noise=new Uint8Array(base).map(v=>v+((Math.random()*10)|0));expect('small sensor noise is ignored',[0,1,2].every(k=>W3.poseScore(base,noise,k,w,h)===0));
+ go(10);expect('dare button offered on result',!!$('w3res').querySelector('button'));
+ expect('code never records (no MediaRecorder, no canvas toDataURL)',!/MediaRecorder|toDataURL|toBlob/.test(W3.pdStop.toString()+W3.poseScore.toString()));
+ expect('no network calls',nets===0);
+ document.title='BTEST8 '+(out.some(x=>x[0]=='F')?'FAIL':'PASS')+' '+out.filter(x=>x[0]=='P').length+'/'+out.length;document.body.insertAdjacentHTML('beforeend','<pre id=bt8 style="position:fixed;z-index:999;background:#000;color:#0f0;top:0;left:0">'+out.join('\n')+'</pre>')},800);
 if(q.get('btest4'))setTimeout(async()=>{const out=[];const expect=(n,c)=>out.push((c?'PASS':'FAIL')+' '+n);
 reset();tr();go(8);await new Promise(r=>setTimeout(r,200));
 const vis=e=>e.offsetParent!==null&&e.offsetHeight>0;
