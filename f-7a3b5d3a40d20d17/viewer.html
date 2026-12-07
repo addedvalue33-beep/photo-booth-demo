@@ -46,6 +46,17 @@ button:disabled{opacity:.5}
 .smp{font:600 11px Inter;color:#8B8794;text-transform:uppercase;letter-spacing:.08em}
 .footlinks{display:flex;gap:18px;justify-content:center;margin-top:14px;font:600 13px Inter}
 .footlinks a{color:#0B0B10;text-decoration:underline;cursor:pointer}
+/* v7 wave1 */
+body{min-height:100vh;min-height:100dvh;justify-content:center}
+.footlinks{gap:12px}.footlinks a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 14px;font-weight:500;color:#5E5A66}
+.cardframe #dellink,.cardframe #dellink3,.cardframe #dellink14{color:#6d6976}
+.cardframe button#keepbtn,.cardframe button#yesbtn{min-height:48px;min-width:140px}
+.cardframe button#del{background:transparent;color:#B3261E;border:1px solid #B3261E55;font-weight:500}
+.cardframe button#d3play,.cardframe button#d14claim{min-height:52px;width:100%;font-size:17px}
+.mc{display:grid;gap:10px;margin-top:12px}.mc button{background:#fff!important;color:#0B0B10!important;border:2px solid #0B0B10!important;min-height:56px;width:100%;font:600 17px Inter;margin:0;text-align:left;padding:0 16px}.mc button.ok{background:#FFD23F!important}.mc button.no{opacity:.45}
+.fb{font:600 15px Inter;margin:10px 0 0}
+body.clean .smp{display:none}#sdp{display:none;position:fixed;right:8px;bottom:6px;font:600 10px Inter;letter-spacing:.08em;color:#8a869a;border:1px solid #ffffff22;border-radius:99px;padding:1px 8px}body.clean #sdp{display:block}
+@media (max-width:640px){body{padding:14px}.cardframe{max-width:100%;min-height:calc(100dvh - 28px);display:flex;flex-direction:column;justify-content:center}.cardframe h1{font-size:30px}.cardframe img#photo{max-height:36dvh;width:auto;max-width:100%;margin:0 auto}.challenge{font-size:18px}}
 </style>
 </head>
 <body>
@@ -77,7 +88,8 @@ button:disabled{opacity:.5}
 <h1 id="d3head">Level 2 is open.</h1>
 <p class="note" id="d3sub" style="color:#5E5A66">One quick challenge from Demo Fair 2026. 30 seconds.</p>
 <div class="challenge" id="d3chal">Which of these three is made in Switzerland?</div>
-<button id="d3play">Play level 2</button>
+<div class="mc" id="d3mc"><button data-k="1">Victorinox pocket knife</button><button data-k="0">Italian moka pot</button><button data-k="0">Russian nesting doll</button></div>
+<button id="d3play" style="display:none">Play level 2</button><p class="fb" id="d3fb" style="display:none"></p>
 <div id="d3after" style="display:none">
 <div class="scorerow"><span class="lvbadge" id="d3badge">Level 3 unlocked</span></div>
 <p class="scoreline" id="d3pts">+40 points added to your score.</p>
@@ -120,6 +132,7 @@ const TV={
 en:{alt:'Your photo',head:'You were part of Demo Fair 2026.',n1:'AI-generated, not a real person. Test data. Link expires on day 30.',n2:'Keep this link private. It opens your photo.',op:'Operator: Swiss Star (placeholder, test build). Privacy: addedvalue33@gmail.com (temporary).',del:'Delete my photo now',warn:'Really delete? This cannot be undone.',keep:'Keep my photo',yes:'Yes, delete',deling:'Deleting\u2026',deleted:'Your photo is deleted.',invalid:'This link is not valid any more.',couldnot:'Could not delete. Please try again.',conn:'Connection problem. Please try again.',teaser:'Day 3: Level 2 opens with your next card.',scoreline:'Your score is your points from the booth game. A higher level means more points.',stop:'Stop cards',dellink:'Delete my photo',stopmsg:'You will get no more cards. Your photo stays until day 30 unless you delete it.'},
 de:{alt:'Ihr Foto',head:'Sie waren bei Demo Fair 2026 dabei.',n1:'KI-generiert, keine echte Person. Testdaten. Link l\u00e4uft an Tag 30 ab.',n2:'Halten Sie diesen Link privat. Er \u00f6ffnet Ihr Foto.',op:'Betreiber: Swiss Star (Platzhalter, Testversion). Datenschutz: addedvalue33@gmail.com (vor\u00fcbergehend).',del:'Mein Foto jetzt l\u00f6schen',warn:'Wirklich l\u00f6schen? Das kann nicht r\u00fcckg\u00e4ngig gemacht werden.',keep:'Foto behalten',yes:'Ja, l\u00f6schen',deling:'L\u00f6schen\u2026',deleted:'Ihr Foto ist gel\u00f6scht.',invalid:'Dieser Link ist nicht mehr g\u00fcltig.',couldnot:'L\u00f6schen fehlgeschlagen. Bitte erneut versuchen.',conn:'Verbindungsproblem. Bitte erneut versuchen.',teaser:'Tag 3: Level 2 \u00f6ffnet mit Ihrer n\u00e4chsten Karte.',scoreline:'Ihr Resultat sind Ihre Punkte aus dem Booth-Spiel. Ein h\u00f6heres Level bringt mehr Punkte.',stop:'Karten stoppen',dellink:'Mein Foto l\u00f6schen',stopmsg:'Sie erhalten keine Karten mehr. Ihr Foto bleibt bis Tag 30, es sei denn, Sie l\u00f6schen es.'}};
 let VL='en';{const _pl=(q.get('lang')||'').toLowerCase();if(_pl==='de'||_pl==='en')VL=_pl;else if((navigator.language||'').toLowerCase().indexOf('de')===0)VL='de';}
+const CLEAN=q.get('clean')!=='0';if(CLEAN){document.body.classList.add('clean');for(const lg in TV)for(const k in TV[lg]){let v=TV[lg][k];if(typeof v!=='string')continue;v=v.replace(/ Test data\. /,' ').replace(/ Testdaten\. /,' ').replace('(placeholder, test build)','(placeholder)').replace('(Platzhalter, Testversion)','(Platzhalter)');TV[lg][k]=v}}
 const T=TV[VL];
 $('cardhead').textContent=T.head;$('scoreline').textContent=T.scoreline;$('teaser').textContent=T.teaser;
 photo.alt=T.alt;$('n1').textContent=T.n1;$('n2').textContent=T.n2;$('op').textContent=T.op;
@@ -146,6 +159,9 @@ if(STATE){
   $('plainhead').textContent=m[0];$('plainmsg').textContent=m[1];if(!m[1])$('plainmsg').style.display='none';
   const sd=document.createElement('p');sd.className='smp';sd.textContent=VL==='de'?'Beispieldaten':'Sample data';$('view-plain').appendChild(sd);document.title='STATE '+STATE}
 }
+const MCDE={'Victorinox pocket knife':'Victorinox Taschenmesser','Italian moka pot':'Italienische Moka-Kanne','Russian nesting doll':'Russische Matroschka'};
+if(VL==='de')document.querySelectorAll('#d3mc button').forEach(b=>b.textContent=MCDE[b.textContent]||b.textContent);
+document.querySelectorAll('#d3mc button').forEach(b=>b.onclick=()=>{const ok=b.dataset.k==='1';document.querySelectorAll('#d3mc button').forEach(x=>{x.disabled=true;if(x.dataset.k==='1')x.classList.add('ok');else if(x!==b)x.classList.add('no')});const f=$('d3fb');f.style.display='';f.textContent=ok?(VL==='de'?'Richtig.':'Correct.'):(VL==='de'?'Nicht ganz. Es ist das Victorinox Taschenmesser.':'Not quite. It is the Victorinox pocket knife.');$('d3chal').style.display='none';setTimeout(()=>{$('d3mc').style.display='none';$('d3after').style.display='';$('d3hint').style.display=''},900)});
 $('d3play').onclick=()=>{$('d3play').style.display='none';$('d3chal').style.display='none';$('d3after').style.display='';$('d3hint').style.display=''};
 $('d14claim').onclick=()=>{$('d14claim').style.display='none';$('d14note').style.display='none';$('d14valid').style.display='none';$('d14done').textContent=VL==='de'?'Erledigt. Zeigen Sie diesen Bildschirm am Stand von Demo Fair 2026 oder nutzen Sie den Code:':'Done. Show this screen at the Demo Fair 2026 stand or use the code:';$('d14after').style.display=''};
 const showStop=()=>{$('view-day3').style.display='none';$('view-day14').style.display='none';$('view-card').style.display='none';$('view-plain').style.display='';$('plainhead').textContent=T.stop;$('plainmsg').textContent=T.stopmsg};
@@ -196,5 +212,5 @@ expect('link 404 after delete',chk.status===404);
 const pre=document.createElement('pre');pre.id='testout';pre.style.cssText='color:#fff;font-size:12px;white-space:pre-wrap';pre.textContent=out.join('\n');document.body.appendChild(pre);
 const f=out.filter(l=>l[0]==='F');document.title='VTEST '+(f.length?'FAIL '+f.length+'/'+out.length:'PASS '+out.length+'/'+out.length)},400);
 </script>
-</body>
+<div id="sdp">SAMPLE DATA</div></body>
 </html>
