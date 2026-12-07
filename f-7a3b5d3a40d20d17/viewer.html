@@ -262,7 +262,7 @@ if(q.get('keepsake'))setTimeout(()=>{$('savecard').click()},600);
  const b=document.createElement('b');b.textContent=X.t;d.appendChild(b);const p=document.createElement('p');p.style.margin='6px 0';
  if(Date.now()>=c.o){const l=document.createElement('div');l.textContent=X.open;const m=document.createElement('div');m.style.cssText='font-size:20px;margin:6px 0';m.textContent=c.m;p.append(l,m)}else{p.textContent=c.fresh?X.saved:X.wait+new Date(c.o).toLocaleDateString(DE?'de-CH':'en-GB')}
  d.appendChild(p);if(c.demo){const s=document.createElement('small');s.textContent=X.smp;d.appendChild(s)}
- const bt=document.createElement('button');bt.type='button';bt.textContent=X.del;bt.style.cssText='min-height:44px;margin-top:6px';bt.onclick=()=>{try{localStorage.removeItem('fc_cap')}catch(e){}d.remove()};d.appendChild(bt);
+ const bt=document.createElement('button');bt.type='button';bt.textContent=X.del;bt.style.cssText='min-height:44px;margin-top:6px;background:#1d1a24;color:#fff;border:0;border-radius:10px;padding:0 14px;font:600 15px Inter,Arial,sans-serif';bt.onclick=()=>{try{localStorage.removeItem('fc_cap')}catch(e){}d.remove()};d.appendChild(bt);
  document.body.insertBefore(d,document.body.firstChild)})();
 </script>
 <div id="sdp">SAMPLE DATA</div></body>
