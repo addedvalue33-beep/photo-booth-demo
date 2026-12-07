@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Flash Company Snake</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<style>:root{--night:#0B0B10;--flash:#FFD23F}*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--night);color:#fff;font:500 17px/1.4 Inter,system-ui,Arial,sans-serif;overscroll-behavior:none}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 12px 70px}.brand{font:700 15px Georgia,serif;letter-spacing:.06em}h1{font:700 clamp(26px,6vw,44px)/1.05 Georgia,serif;margin:0}
+#hud{display:flex;gap:18px;font:700 18px Inter}#hud b{color:var(--flash)}#cv{width:min(92vw,calc(58vh*16/20),460px);aspect-ratio:16/20;background:#15151d;border-radius:14px;touch-action:none;display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.btn{font:700 17px Inter,Arial;min-height:48px;padding:10px 20px;border-radius:99px;border:2px solid #fff;background:#0B0B10;color:#fff;cursor:pointer}.btn.main{background:var(--flash);border-color:var(--flash);color:var(--onflash,#0B0B10)}
+#pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,52px);gap:6px}#pad button{border-radius:14px;border:1px solid #ffffff44;background:#15151d;color:#fff;font-size:22px;min-height:48px}#pad .u{grid-column:2}#pad .l{grid-row:2;grid-column:1}#pad .d{grid-row:2;grid-column:2}#pad .r{grid-row:2;grid-column:3}
+#msg{min-height:26px;text-align:center;color:#d8d5e2}small{color:#9a96a8;text-align:center;max-width:440px}
+footer{position:fixed;left:0;right:0;bottom:0;background:#0B0B10ee;border-top:1px solid #ffffff1a;padding:8px 14px;font-size:12px;color:#9a96a8;text-align:center}</style></head><body><main>
+<div class="brand">FLASH COMPANY</div><h1 id="h">Snake</h1>
+<div id="hud"><span>Score <b id="sc">0</b></span><span>Best <b id="bs">0</b></span></div>
+<canvas id="cv" width="640" height="800" aria-label="Snake game board. Swipe or use the arrow keys."></canvas>
+<div id="msg" aria-live="polite"></div>
+<div class="row"><button class="btn main" id="go" type="button">Play</button><button class="btn" id="pick" type="button">Use my photo as the head</button><input id="file" type="file" accept="image/*" style="display:none"><button class="btn" id="noav" type="button" style="display:none">Use the logo head</button></div>
+<div id="pad" aria-label="Direction buttons"><button class="u" data-d="u" aria-label="Up">&#9650;</button><button class="l" data-d="l" aria-label="Left">&#9664;</button><button class="d" data-d="d" aria-label="Down">&#9660;</button><button class="r" data-d="r" aria-label="Right">&#9654;</button></div>
+<small id="note">Swipe on the board, or use the arrow buttons or keys. Pick a photo and it becomes the snake's head. The photo stays on this phone: it is not uploaded and no third party is contacted. There is no face detection.</small></main>
+<footer>Sample game. Portraits are AI-generated, not real people. SAMPLE DATA</footer>
+<script>
+(()=>{const q=new URLSearchParams(location.search),$=id=>document.getElementById(id);
+const COLS=16,ROWS=20,cv=$('cv'),g=cv.getContext('2d'),CS=cv.width/COLS;
+const logo=(q.get('logo')||'FLASH').slice(0,40),ini=((logo.match(/[A-Za-z0-9]/g)||['F']).slice(0,2).join('')||'F').toUpperCase();
+const col=/^[0-9a-f]{6}$/i.test(q.get('color')||'')?'#'+q.get('color'):'#FFD23F';
+const lum=h=>{const n=parseInt(h.slice(1),16),f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(n>>16)+.7152*f((n>>8)&255)+.0722*f(n&255)};
+document.documentElement.style.setProperty('--flash',col);document.documentElement.style.setProperty('--onflash',lum(col)>.4?'#0B0B10':'#fff');
+const T={en:{h:'Snake',play:'Play',again:'Play again',pick:'Use my photo as the head',noav:'Use the logo head',go:'Game over. Score ',nb:'New best!',ready:'Tap Play, then swipe.',pause:'Paused. Tap Play to continue.'},de:{h:'Snake',play:'Spielen',again:'Nochmals spielen',pick:'Mein Foto als Kopf nutzen',noav:'Logo-Kopf nutzen',go:'Spiel vorbei. Punkte: ',nb:'Neuer Bestwert!',ready:'Auf Spielen tippen, dann wischen.',pause:'Pause. Auf Spielen tippen.'}};
+const L=(q.get('lang')||navigator.language||'en').slice(0,2)==='de'?'de':'en',t=k=>T[L][k];document.documentElement.lang=L;
+const ui=()=>{$('h').textContent=t('h');$('go').textContent=S.over||S.score?t('again'):t('play');$('pick').textContent=t('pick');$('noav').textContent=t('noav')};
+const DIRS={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
+let S={snake:[],dir:'r',next:'r',food:null,score:0,over:true,run:false,tick:null,speed:150},av=null;
+let best=0;try{best=+localStorage.getItem('fc_w3_snake')||0}catch(e){}$('bs').textContent=best;
+let rnd=Math.random;
+const placeFood=()=>{for(let i=0;i<500;i++){const f=[Math.floor(rnd()*COLS),Math.floor(rnd()*ROWS)];if(!S.snake.some(s=>s[0]===f[0]&&s[1]===f[1])){S.food=f;return}}S.food=null};
+function start(){S={snake:[[4,10],[3,10],[2,10]],dir:'r',next:'r',food:null,score:0,over:false,run:true,tick:S.tick,speed:150};placeFood();$('sc').textContent=0;$('msg').textContent='';ui();schedule();draw()}
+function schedule(){clearTimeout(S.tick);if(S.run&&!S.over)S.tick=setTimeout(()=>{step();schedule()},S.speed)}
+function turn(d){if(!DIRS[d])return;const c=DIRS[S.dir],n=DIRS[d];if(c[0]+n[0]===0&&c[1]+n[1]===0)return;S.next=d}
+function step(){if(S.over)return;S.dir=S.next;const d=DIRS[S.dir],h=S.snake[0],n=[h[0]+d[0],h[1]+d[1]];
+ const eat=S.food&&n[0]===S.food[0]&&n[1]===S.food[1];const body=eat?S.snake:S.snake.slice(0,-1);
+ if(n[0]<0||n[1]<0||n[0]>=COLS||n[1]>=ROWS||body.some(s=>s[0]===n[0]&&s[1]===n[1])){end();return}
+ S.snake.unshift(n);if(eat){S.score++;$('sc').textContent=S.score;S.speed=Math.max(70,150-S.score*4);placeFood()}else S.snake.pop();draw()}
+function end(){S.over=true;S.run=false;clearTimeout(S.tick);let nb=false;if(S.score>best){best=S.score;nb=true;try{localStorage.setItem('fc_w3_snake',best)}catch(e){}$('bs').textContent=best}
+ $('msg').textContent=t('go')+S.score+(nb?'. '+t('nb'):'');ui();draw()}
+function draw(){g.fillStyle='#15151d';g.fillRect(0,0,cv.width,cv.height);g.fillStyle='#ffffff08';for(let x=0;x<COLS;x++)for(let y=0;y<ROWS;y++)if((x+y)%2)g.fillRect(x*CS,y*CS,CS,CS);
+ if(S.food){const[x,y]=S.food;g.fillStyle=col;g.beginPath();g.roundRect(x*CS+5,y*CS+5,CS-10,CS-10,10);g.fill();g.fillStyle=lum(col)>.4?'#0B0B10':'#fff';g.font='bold '+CS*.42+'px Inter,Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(ini[0],x*CS+CS/2,y*CS+CS/2+2)}
+ S.snake.forEach((s,i)=>{if(i===0)return;const k=1-i/Math.max(S.snake.length+4,10)*.55;g.fillStyle=col;g.globalAlpha=k;g.beginPath();g.roundRect(s[0]*CS+4,s[1]*CS+4,CS-8,CS-8,12);g.fill();g.globalAlpha=1});
+ const h=S.snake[0];if(h){const cx=h[0]*CS+CS/2,cy=h[1]*CS+CS/2,r=CS*.52;g.save();g.beginPath();g.arc(cx,cy,r,0,7);g.clip();if(av){const m=Math.min(av.width,av.height);g.drawImage(av,(av.width-m)/2,(av.height-m)/2,m,m,cx-r,cy-r,r*2,r*2)}else{g.fillStyle=col;g.fillRect(cx-r,cy-r,r*2,r*2);g.fillStyle=lum(col)>.4?'#0B0B10':'#fff';g.font='bold '+CS*.5+'px Inter,Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(ini,cx,cy+2)}g.restore();g.lineWidth=4;g.strokeStyle='#fff';g.beginPath();g.arc(cx,cy,r,0,7);g.stroke()}}
+$('go').onclick=()=>{if(S.run&&!S.over){S.run=false;clearTimeout(S.tick);$('msg').textContent=t('pause');$('go').textContent=t('play');return}if(S.over||!S.snake.length)start();else{S.run=true;$('msg').textContent='';schedule()}};
+document.querySelectorAll('#pad button').forEach(b=>b.onclick=()=>{turn(b.dataset.d)});
+addEventListener('keydown',e=>{const m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a:'l',d:'r'}[e.key];if(m){turn(m);e.preventDefault()}if(e.key===' '&&S.over)start()});
+let p0=null;cv.addEventListener('pointerdown',e=>{p0=[e.clientX,e.clientY]});cv.addEventListener('pointermove',e=>{if(!p0)return;const dx=e.clientX-p0[0],dy=e.clientY-p0[1];if(Math.max(Math.abs(dx),Math.abs(dy))>24){turn(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'));p0=[e.clientX,e.clientY]}});['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>{p0=null}));
+$('pick').onclick=()=>$('file').click();
+$('file').onchange=()=>{const f=$('file').files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,256/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);av=c;URL.revokeObjectURL(u);$('noav').style.display='';$('file').value='';draw()};im.onerror=()=>{$('msg').textContent='Could not read that picture.'};im.src=u};
+$('noav').onclick=()=>{av=null;$('noav').style.display='none';draw()};
+addEventListener('pagehide',()=>{av=null});document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.run){S.run=false;clearTimeout(S.tick);$('msg').textContent=t('pause');$('go').textContent=t('play')}});
+ui();$('msg').textContent=t('ready');S.snake=[[4,10],[3,10],[2,10]];S.over=true;draw();
+window.__sn={S:()=>S,step,turn,start,setRnd:f=>{rnd=f},av:()=>!!av,food:f=>{S.food=f},place:(a,d)=>{S.snake=a;S.dir=d;S.next=d;S.over=false;S.run=false}};
+})();
+</script><script>
+if(new URLSearchParams(location.search).get('btest'))setTimeout(async()=>{const out=[],ex=(n,c)=>out.push((c?'PASS':'FAIL')+' '+n),sl=ms=>new Promise(r=>setTimeout(r,ms)),$=id=>document.getElementById(id),N=__sn;let nets=0;const _f=window.fetch;window.fetch=function(){nets++;return _f.apply(this,arguments)};const _o=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(){nets++;return _o.apply(this,arguments)};navigator.sendBeacon=()=>{nets++};
+ const res0=performance.getEntriesByType('resource').length;
+ ex('opens ready, not running, logo head',N.S().over&&!N.S().run&&!N.av());
+ N.place([[5,5],[4,5],[3,5]],'r');N.food([6,5]);N.step();ex('eating the food grows the snake and scores',N.S().snake.length===4&&N.S().score===1&&$('sc').textContent==='1');
+ N.food([0,0]);N.turn('l');N.step();ex('a 180 degree turn is ignored',N.S().dir==='r'&&N.S().snake[0][0]===7);
+ N.turn('d');N.step();ex('turning works',N.S().dir==='d'&&N.S().snake[0][1]===6);
+ N.place([[14,3],[13,3],[12,3]],'r');N.food([0,0]);N.step();N.step();ex('wall ends the game',N.S().over&&/Game over. Score/.test($('msg').textContent));
+ N.place([[5,5],[6,5],[6,6],[5,6],[4,6]],'u');N.S().snake=[[5,5],[5,6],[4,6],[4,5],[4,4]];N.place(N.S().snake,'l');N.food([0,0]);N.step();ex('hitting its own body ends the game',N.S().over);
+ const cv=$('cv');const ev=(t,x,y)=>cv.dispatchEvent(new PointerEvent(t,{clientX:x,clientY:y,pointerId:1,bubbles:true}));N.place([[8,8],[7,8],[6,8]],'r');ev('pointerdown',100,100);ev('pointermove',100,160);ev('pointerup',100,160);ex('swipe down steers down',N.S().next==='d');
+ dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight'}));ex('arrow key steers',N.S().next==='r');
+ document.querySelector('#pad .l').click();ex('direction buttons work (blocked reverse stays)',N.S().next==='r');document.querySelector('#pad .u').click();ex('up button steers up',N.S().next==='u');
+ const c=document.createElement('canvas');c.width=300;c.height=200;const x=c.getContext('2d');x.fillStyle='#d01010';x.fillRect(0,0,300,200);const bl=await new Promise(r=>c.toBlob(r,'image/png'));const dt=new DataTransfer();dt.items.add(new File([bl],'a.png',{type:'image/png'}));$('file').files=dt.files;$('file').dispatchEvent(new Event('change'));await sl(500);
+ N.place([[8,8],[7,8],[6,8]],'r');N.S().over=false;N.step();const d=$('cv').getContext('2d').getImageData(0,0,640,800);const hx=9*40-20,hy=8*40+20;const px=$('cv').getContext('2d').getImageData(9*40+20-4,8*40+20,1,1).data;ex('own photo becomes the head (red, in memory only)',N.av()&&px[0]>180&&px[1]<60);
+ $('noav').click();ex('logo head restores',!N.av());
+ N.S().over=true;$('go').click();ex('Play starts a fresh game',N.S().run&&!N.S().over&&N.S().score===0);$('go').click();ex('second tap pauses',!N.S().run);
+ let b=0;try{b=+localStorage.getItem('fc_w3_snake')}catch(e){}ex('best score stays local',b>=1&&$('bs').textContent==String(b));
+ ex('no network, no new resource, no camera, no face code',nets===0&&performance.getEntriesByType('resource').length===res0&&!/getUserMedia|FaceDetector|FaceLandmarker|capture=/i.test(document.documentElement.innerHTML.replace(/ex\('no network[\s\S]*$/,'')));
+ const L=document.documentElement.style.getPropertyValue('--onflash');ex('button text colour chosen for contrast',L==='#0B0B10'||L==='#fff');
+ document.title='SNAKETEST '+(out.some(x=>x[0]=='F')?'FAIL':'PASS')+' '+out.filter(x=>x[0]=='P').length+'/'+out.length;document.body.insertAdjacentHTML('beforeend','<pre id=bt1 style="position:fixed;z-index:999;background:#000;color:#0f0;top:0;left:0;font-size:12px">'+out.join('\n')+'</pre>')},300);
+</script></body></html>
