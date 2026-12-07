@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><!-- v43 cutout --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><!-- v44 team colours --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flash Company booth screen (test build)</title>
 <link rel="stylesheet" href="inter.css">
 <style>
@@ -2716,7 +2716,7 @@ function w2sponsor(){const s=W2.cfg.sponsor,sd=W2.cfg.stand;const el=$('spon');i
 function w2wedding(){const on=W2.cfg.mode==='wedding';document.body.classList.toggle('wedding',on);if(!on)return;const c=W2.cfg.couple||'';['en','de'].forEach(k=>{const d=W2T[k],T0=T[k];T0.idle=d.wed_idle.replace('{c}',c);T0.a1=d.wed_a1;T0.thx=d.wed_thx.replace('{c}',c);T0.thx2=d.wed_thx2;T0.h=d.wed_h.replace('{c}',c)});if(!W2.cfg.accent_set)document.documentElement.style.setProperty('--flash','#E8C07A')}
 function w2card(){['en','de'].forEach(k=>{if(W2.cfg.card_title)T[k].h=W2.cfg.card_title;if(W2.cfg.card_line){T[k].p=W2.cfg.card_line;T[k].psc=W2.cfg.card_line}})}
 function w2apply(name,cfg){const q2=new URLSearchParams(location.search),c={};
- if(cfg.teams){c.teams=Array.isArray(cfg.teams)?cfg.teams.map(x=>w2c(x,24)).filter(Boolean).slice(0,4):['Team Alpine','Team Lake','Team Peak']}
+ if(cfg.teams){c.teams=Array.isArray(cfg.teams)?cfg.teams.map(x=>w2c(x,24)).filter(Boolean).slice(0,4):['Team Alpine','Team Lake','Team Peak'];c.team_colors=(Array.isArray(cfg.team_colors)?cfg.team_colors:[]).slice(0,4).map(x=>/^#[0-9a-f]{6}$/i.test(String(x))?String(x).toUpperCase():'')}
  if(cfg.stand)c.stand=w2c(cfg.stand,24);if(cfg.sponsor)c.sponsor=w2c(cfg.sponsor,40);if(cfg.sponsor_line)c.sponsor_line=w2c(cfg.sponsor_line,60);
  if(cfg.mode==='wedding')c.mode='wedding';if(cfg.couple)c.couple=w2c(cfg.couple,40);
  if(cfg.card_title)c.card_title=w2c(cfg.card_title,60);if(cfg.card_line)c.card_line=w2c(cfg.card_line,140);
@@ -2727,7 +2727,7 @@ function w2apply(name,cfg){const q2=new URLSearchParams(location.search),c={};
  if(q2.get('wedding')){c.mode='wedding';c.couple=w2c(q2.get('wedding')==='1'?'Anna & Ben':q2.get('wedding'),40)}
  if(q2.get('cardtext')){c.card_title='Thank you for visiting our stand.';c.card_line='Your card is on your phone. Show it at the stand for a surprise.'}
  if(q2.get('draw'))c.draw={on:true,organiser:'Swiss Star (sample organiser)',prize:'Sample prize: a coffee voucher',deadline:'Sample date: 31 Dec 2026'};
- W2.cfg=c;W2.names=c.teams||[];W2.teamsOn=W2.names.length>0;w2wedding();w2card();w2team();w2drawUi();w2sponsor();w2render();tr()}
+ W2.cfg=c;W2.names=c.teams||[];try{if(c.teams&&c.teams.length)localStorage.setItem('fc_w2_cfgteams',JSON.stringify(c.teams.map((n,i)=>({name:n,col:(c.team_colors||[])[i]||''}))))}catch(e){}W2.teamsOn=W2.names.length>0;w2wedding();w2card();w2team();w2drawUi();w2sponsor();w2render();tr()}
 {const _g=go;go=function(n){if(n===0)W2.team=null;_g(n);if(n===5&&W2.teamsOn&&W2.team&&!W2.counted){W2.counted=true;const s=w2scores();s[W2.team]=(s[W2.team]||0)+(+score||0);W2.ls.set('teams',s)}$('drawbtn').style.display=(n===6&&w2draw()&&!u16)?'':'none';w2render();w2staff()}}
 {const b=document.querySelector('#s3 .btn.main');b.addEventListener('click',e=>{if(W2.teamsOn&&!W2.team){e.stopImmediatePropagation();e.preventDefault();go(11)}},true)}
 {const _a=bkApply;bkApply=function(name,cfg){_a(name,cfg);w2apply(name,cfg)}}
