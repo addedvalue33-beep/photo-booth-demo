@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><!-- v39 editor --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><!-- v40 editor --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flash Company booth screen (test build)</title>
 <link rel="stylesheet" href="inter.css">
 <style>
@@ -2933,7 +2933,8 @@ $('ctfile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.targe
 $('ctsave').onclick=W3.ctSave;
 $('ctz').oninput=()=>{W3.ct.z=+$('ctz').value/100;W3.ctRender()};$('ctth').oninput=()=>{W3.ct.th=+$('ctth').value;W3.ctRender()};
 {const c=$('ctc');let drag=null;c.onpointerdown=e=>{if(!W3.ct.src)return;drag={x:e.clientX,y:e.clientY};try{c.setPointerCapture(e.pointerId)}catch(_){}};c.onpointermove=e=>{if(!drag||!W3.ct.src)return;const R=W3.ctRect(),k=R.cw/c.getBoundingClientRect().width,dx=(e.clientX-drag.x)*k,dy=(e.clientY-drag.y)*k;drag={x:e.clientX,y:e.clientY};W3.ct.cx-=dx/W3.ct.src.width;W3.ct.cy-=dy/W3.ct.src.height;W3.ctRender()};c.onpointerup=c.onpointercancel=()=>{drag=null}}
-{const _g4=go;go=function(n){if(cur===18&&n!==18)W3.ctClear();_g4(n)}}
+{const st=document.createElement('style');st.textContent='#s18{padding-bottom:132px!important;justify-content:flex-start!important}body.ctm #foot{background:#0B0B10;bottom:0;padding:8px 116px 8px 14px;z-index:42;font-size:12px;line-height:1.3;text-align:left;border-top:1px solid #ffffff1a}body.ctm #sdp{z-index:43;bottom:8px}';document.head.appendChild(st)}
+{const _g4=go;go=function(n){if(cur===18&&n!==18)W3.ctClear();_g4(n);document.body.classList.toggle('ctm',n===18)}}
 {const _ar=arm;arm=function(){if(cur===18){clearTimeout(idleT);return}_ar()}}
 if(q.get('camtest')){W3.ctOpen()}
 {const st=+q.get('step');if(st===6||st>=11)go(st)}
