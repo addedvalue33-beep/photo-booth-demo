@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flash Company TV</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0B0B10;color:#fff;font:500 18px/1.3 Inter,system-ui,Arial,sans-serif;overflow:hidden}body.idle{cursor:none}
+#wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;padding:2vh 3vw}
+h1{font:700 clamp(26px,4.4vw,84px)/1.05 Georgia,serif;margin:0;text-align:center}#sub{font-size:clamp(16px,2vw,36px);color:#c9c6d3;text-align:center}
+#c{width:min(94vw,calc(70vh*48/28));height:auto;aspect-ratio:48/28;border-radius:1.2vw;background:#15151d}
+#bar{width:min(94vw,calc(70vh*48/28));height:1.4vh;min-height:8px;background:#ffffff1a;border-radius:99px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:#FFD23F;transition:width .4s}
+#cnt{font:700 clamp(20px,3vw,56px) Inter,Arial;color:#FFD23F}#hint{position:fixed;left:0;right:0;bottom:1.2vh;text-align:center;font-size:14px;color:#8f8ba0;transition:opacity 1s}
+#fx{position:fixed;inset:0;pointer-events:none;width:100%;height:100%}#rev{position:fixed;left:0;right:0;top:6vh;text-align:center;font:700 clamp(30px,6vw,120px)/1 Georgia,serif;color:#FFD23F;opacity:0;transform:scale(.7);transition:all .6s;text-shadow:0 4px 30px #000}#rev.on{opacity:1;transform:scale(1)}
+#smp{position:fixed;right:12px;top:10px;font:600 11px Inter;letter-spacing:.08em;color:#9a96a8;border:1px solid #ffffff2a;border-radius:99px;padding:3px 9px}</style></head><body>
+<div id="wrap"><h1 id="h"></h1><div id="sub"></div><canvas id="c" width="1440" height="840" role="img" aria-label="Logo mosaic"></canvas><div id="bar"><i id="p"></i></div><div id="cnt" aria-live="polite"></div></div>
+<canvas id="fx"></canvas><div id="smp">SAMPLE DATA</div><div id="hint">F: full screen. R: replay the reveal. Every game played at the booth adds tiles.</div>
+<script>
+(()=>{const q=new URLSearchParams(location.search),$=id=>document.getElementById(id);const COLS=48,ROWS=28,TOTAL=COLS*ROWS;
+const name=(q.get('logo')||'FLASH').slice(0,40),ev=q.get('event')||'Demo Fair 2026',seed=q.get('seed')!=null?+q.get('seed'):500;
+const initials=(name.match(/[A-Za-z0-9]/g)||['F']).slice(0,3).join('').toUpperCase();
+const tc=document.createElement('canvas');tc.width=COLS;tc.height=ROWS;{const g=tc.getContext('2d');g.fillStyle='#2a2540';g.fillRect(0,0,COLS,ROWS);g.fillStyle='#FFD23F';g.font='bold 22px Inter,Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(initials,24,15)}
+const tgt=tc.getContext('2d').getImageData(0,0,COLS,ROWS).data;
+const ord=(()=>{const a=[...Array(TOTAL).keys()];let s=12345;for(let i=a.length-1;i>0;i--){s=(s*1103515245+12345)&0x7fffffff;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a})();
+const T={en:{h:'Build the logo together',s:'Every game played at the booth adds tiles. Reach the last tile and the logo is revealed.',n:'tiles',rev:'Logo revealed!',done:'Thank you to everyone who played.'},de:{h:'Gemeinsam das Logo bauen',s:'Jedes Spiel am Stand fügt Kacheln hinzu. Mit der letzten Kachel wird das Logo enthüllt.',n:'Kacheln',rev:'Logo enthüllt!',done:'Danke an alle, die mitgespielt haben.',hint:'F: Vollbild. R: Enthüllung wiederholen. Jedes Spiel am Stand fügt Kacheln hinzu.'}};
+const L=(q.get('lang')||navigator.language||'en').slice(0,2)==='de'?'de':'en';const t=k=>T[L][k];
+document.documentElement.lang=L;if(L==='de')$('hint').textContent=T.de.hint;$('h').textContent=t('h');$('sub').textContent=t('s');
+const c=$('c'),g=c.getContext('2d'),fx=$('fx'),fg=fx.getContext('2d');const TW=c.width/COLS,TH=c.height/ROWS;
+const born=new Float32Array(TOTAL).fill(-1);let shown=0,done=false,parts=[],tNow=0,revealAt=0;
+const demo=!!q.get('demo'),stat=q.get('tiles')!=null?+q.get('tiles'):null;let demoN=stat!=null?stat:seed;
+let rp=null;const count=()=>{if(rp){const n=Math.floor(seed+(TOTAL-seed)*Math.min(1,(tNow-rp)/4));if(n>=TOTAL)rp=null;return Math.min(TOTAL,n)}if(stat!=null&&!demo)return Math.min(TOTAL,stat);if(demo)return Math.min(TOTAL,Math.floor(demoN));let v=0;try{v=JSON.parse(localStorage.getItem('fc_w3_mo'))||0}catch(e){}return Math.min(TOTAL,seed+(+v||0))};
+function sync(){const n=count();for(let i=shown;i<n;i++)born[ord[i]]=tNow;shown=Math.max(shown,n);if(n<shown){shown=n}
+ $('p').style.width=(shown/TOTAL*100)+'%';$('cnt').textContent=shown+' / '+TOTAL+' '+t('n');if(shown>=TOTAL&&!done)reveal()}
+function reveal(){done=true;revealAt=tNow;$('h').textContent=t('rev');$('h').style.color='#FFD23F';$('sub').textContent=t('done');window.__tvReveal=(window.__tvReveal||0)+1;burst(260);setTimeout(()=>burst(200),900);setTimeout(()=>burst(200),1900)}
+function burst(n){const W=innerWidth,H=innerHeight,cols=['#FFD23F','#6E4BFF','#ffffff','#ff5d8f','#3fd0ff'];for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,sp=6+Math.random()*14;parts.push({x:W/2+(Math.random()-.5)*W*.5,y:H*.35,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-8,r:4+Math.random()*7,c:cols[i%cols.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4,life:140+Math.random()*80})}}
+function frame(ts){tNow=ts/1000;if(demo&&demoN<TOTAL)demoN=Math.min(TOTAL,demoN+0.5);sync();
+ g.fillStyle='#15151d';g.fillRect(0,0,c.width,c.height);
+ for(let i=0;i<TOTAL;i++){const b=born[i];if(b<0)continue;const age=Math.min(1,(tNow-b)/.5),p=i*4,x=(i%COLS)*TW,y=Math.floor(i/COLS)*TH,s=age<1?.4+.6*(1-Math.pow(1-age,3)):1;g.globalAlpha=age;g.fillStyle='rgb('+tgt[p]+','+tgt[p+1]+','+tgt[p+2]+')';const w=(TW-2)*s,h=(TH-2)*s;g.fillRect(x+1+(TW-2-w)/2,y+1+(TH-2-h)/2,w,h)}
+ g.globalAlpha=1;
+ if(done){const k=Math.min(1,(tNow-revealAt)/1.2);g.fillStyle='rgba(255,210,63,'+(.18*Math.sin(Math.min(1,k)*Math.PI))+')';g.fillRect(0,0,c.width,c.height)}
+ fx.width=innerWidth;fx.height=innerHeight;for(const p of parts){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.life--;fg.save();fg.translate(p.x,p.y);fg.rotate(p.rot);fg.fillStyle=p.c;fg.globalAlpha=Math.max(0,Math.min(1,p.life/40));fg.fillRect(-p.r,-p.r/2,p.r*2,p.r);fg.restore()}
+ parts=parts.filter(p=>p.life>0&&p.y<innerHeight+40);window.__tvParts=parts.length;requestAnimationFrame(frame)}
+addEventListener('keydown',e=>{if(e.key==='f'||e.key==='F'){(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})}if(e.key==='r'||e.key==='R'){done=false;$('h').textContent=t('h');$('h').style.color='';$('sub').textContent=t('s');born.fill(-1);shown=0;rp=tNow;if(demo)demoN=seed;}});
+let idle;const wake=()=>{document.body.classList.remove('idle');$('hint').style.opacity=1;clearTimeout(idle);idle=setTimeout(()=>{document.body.classList.add('idle');$('hint').style.opacity=0},4000)};addEventListener('mousemove',wake);wake();
+addEventListener('storage',e=>{if(e.key==='fc_w3_mo')sync()});
+window.__tv={count:()=>shown,done:()=>done,total:TOTAL,initials};
+requestAnimationFrame(frame);
+})();
+</script><script>
+if(new URLSearchParams(location.search).get('btest'))setTimeout(async()=>{const out=[],ex=(n,c)=>out.push((c?'PASS':'FAIL')+' '+n),sl=ms=>new Promise(r=>setTimeout(r,ms));let nets=0;const _f=window.fetch;window.fetch=function(){nets++;return _f.apply(this,arguments)};const _o=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(){nets++;return _o.apply(this,arguments)};navigator.sendBeacon=()=>{nets++};
+ localStorage.removeItem('fc_w3_mo');await sl(400);ex('starts with the 500 sample tiles',__tv.count()===500&&!__tv.done());
+ localStorage.setItem('fc_w3_mo','100');await sl(400);ex('a game played at the booth adds tiles live (600)',__tv.count()===600&&/600 \/ 1344/.test(document.getElementById('cnt').textContent));
+ ex('progress bar follows the count',Math.abs(parseFloat(document.getElementById('p').style.width)-600/1344*100)<.5);
+ localStorage.setItem('fc_w3_mo','844');await sl(1500);ex('last tile reveals the logo once',__tv.count()===1344&&__tv.done()&&window.__tvReveal===1);
+ ex('confetti is flying and the headline changed',window.__tvParts>50&&document.getElementById('h').textContent==='Logo revealed!');
+ const px=document.getElementById('c').getContext('2d').getImageData(0,0,1440,840).data;let y=0;for(let i=0;i<px.length;i+=4*97)if(px[i]>230&&px[i+1]>190&&px[i+2]<110)y++;ex('the logo letters are drawn in yellow',y>150);
+ await sl(300);dispatchEvent(new KeyboardEvent('keydown',{key:'r'}));await sl(500);ex('R replays the reveal',document.getElementById('h').textContent==='Build the logo together');
+ await sl(4500);ex('after the replay the tiles come back and it reveals again',window.__tvReveal===2);
+ localStorage.removeItem('fc_w3_mo');
+ ex('no network request, all resources same-origin',nets===0&&performance.getEntriesByType('resource').every(e=>new URL(e.name).origin===location.origin));
+ ex('no camera, no photos, no face code on this page',!/getUserMedia|FaceDetector|FaceLandmarker|<img/i.test(document.documentElement.innerHTML.replace(/ex\('no camera[\s\S]*$/,'')));
+ document.title='TVTEST '+(out.some(x=>x[0]=='F')?'FAIL':'PASS')+' '+out.filter(x=>x[0]=='P').length+'/'+out.length;document.body.insertAdjacentHTML('beforeend','<pre id=bt1 style="position:fixed;z-index:999;background:#000;color:#0f0;top:0;left:0;font-size:12px">'+out.join('\n')+'</pre>')},300);
+</script></body></html>
