@@ -97,7 +97,7 @@ button.main:disabled{opacity:.5;cursor:default}
 <label for="f_ct">Card title</label><input id="f_ct" type="text" maxlength="60"><label for="f_cl">Card text</label><textarea id="f_cl" maxlength="140"></textarea>
 <label for="f_sp">Sponsor name</label><input id="f_sp" type="text" maxlength="40"><label for="f_sl">Sponsor line</label><input id="f_sl" type="text" maxlength="60"><div class="hint">Shown as "Presented by". Guests see "No guest data is shared with sponsors."</div>
 <label for="f_wc">Wedding mode: couple names (empty = off)</label><input id="f_wc" type="text" maxlength="40" placeholder="Anna &amp; Ben">
-<label for="f_tm">Team challenge: team names, comma separated, up to 4 (empty = off)</label><input id="f_tm" type="text" maxlength="100" placeholder="Team Alpine, Team Lake">
+<label for="f_tm">Team challenge: team names, comma separated, up to 4 (empty = off)</label><input id="f_tm" type="text" maxlength="100" placeholder="Team Alpine, Team Lake"><fieldset style="border:0;padding:0;margin:14px 0"><legend style="font-weight:600">Extra booth features (all stay on the booth device)</legend><label style="display:block;min-height:32px"><input type="checkbox" id="x_hourly"> Hourly booth challenge</label><label style="display:block;min-height:32px"><input type="checkbox" id="x_streak"> Booth streak</label><label style="display:block;min-height:32px"><input type="checkbox" id="x_mosaic"> Logo mosaic</label><label style="display:block;min-height:32px"><input type="checkbox" id="x_posedare"> Movement dare (optional camera)</label><label style="display:block;min-height:32px"><input type="checkbox" id="x_wishes"> Wish wall</label><label style="display:block;min-height:32px"><input type="checkbox" id="x_duel"> Photo duel</label><label style="display:block;min-height:32px"><input type="checkbox" id="x_capsule"> Time capsule card</label><label style="display:block;min-height:32px"><input type="checkbox" id="x_voice"> Voice sticker</label><label for="x_sn">Sponsor unlock: plays needed (empty = off)</label><input id="x_sn" type="number" min="1" max="20"><label for="x_sname">Sponsor unlock: sponsor name</label><input id="x_sname" type="text" maxlength="40"></fieldset>
 <label for="f_dr"><input id="f_dr" type="checkbox"> Prize draw on</label><label for="f_do">Draw organiser</label><input id="f_do" type="text" maxlength="60"><label for="f_dp">Prize</label><input id="f_dp" type="text" maxlength="80"><label for="f_dd">Draw closes</label><input id="f_dd" type="text" maxlength="40"><div class="hint">Guests see these rules before entering. Entries stay on the booth and are deleted when the draw is run.</div>
 
 <div class="fixed" data-et="fixed">Consent text is fixed by Flash Company.</div><button class="main" id="savebtn">Publish to the booth</button>
@@ -185,16 +185,18 @@ function fill(){
  logoFile=null;logoExt='';logoRemove=false;$('logo_msg').textContent='';renderLogoPrev();
  lastSaved=JSON.stringify(collect());refresh()}
 function collect(){
- const c=Object.assign({},EV.config,{logo:$('f_logo').value.trim(),accent,lang:$('f_lang').value,game_seconds:+$('f_game').value,headline:$('f_head').value.trim(),followup:$('f_fu').value.trim(),logo_url:logoRemove?'':(logoFile?logoPublicUrl(logoExt):(EV.config.logo_url||''))},w2collect());['card_title','card_line','sponsor','sponsor_line','mode','couple','teams','draw'].forEach(k=>{if(!(k in w2collect()))delete c[k]});
+ const c=Object.assign({},EV.config,{logo:$('f_logo').value.trim(),accent,lang:$('f_lang').value,game_seconds:+$('f_game').value,headline:$('f_head').value.trim(),followup:$('f_fu').value.trim(),logo_url:logoRemove?'':(logoFile?logoPublicUrl(logoExt):(EV.config.logo_url||''))},w2collect());['card_title','card_line','sponsor','sponsor_line','mode','couple','teams','draw','sunlock'].concat(XKS).forEach(k=>{if(!(k in w2collect()))delete c[k]});
  return {name:$('f_name').value.trim(),config:c}}
 
-const W2I=['f_ct','f_cl','f_sp','f_sl','f_wc','f_tm','f_do','f_dp','f_dd'];
+const W2I=['x_sn','x_sname','f_ct','f_cl','f_sp','f_sl','f_wc','f_tm','f_do','f_dp','f_dd'];
+const XKS=["hourly", "streak", "mosaic", "posedare", "wishes", "duel", "capsule", "voice"];
 function w2collect(){const o={},v=i=>$(i).value.replace(/[<>]/g,'').trim();
  if(v('f_ct'))o.card_title=v('f_ct');if(v('f_cl'))o.card_line=v('f_cl');if(v('f_sp'))o.sponsor=v('f_sp');if(v('f_sl'))o.sponsor_line=v('f_sl');
  if(v('f_wc')){o.mode='wedding';o.couple=v('f_wc')}
  const t=v('f_tm').split(',').map(x=>x.trim()).filter(Boolean).slice(0,4);if(t.length)o.teams=t;
+ XKS.forEach(k=>{if($('x_'+k).checked)o[k]=true});if(+$('x_sn').value>0)o.sunlock={n:Math.min(20,+$('x_sn').value),name:v('x_sname')};
  if($('f_dr').checked)o.draw={on:true,organiser:v('f_do'),prize:v('f_dp'),deadline:v('f_dd')};return o}
-function w2fill(c){$('f_ct').value=c.card_title||'';$('f_cl').value=c.card_line||'';$('f_sp').value=c.sponsor||'';$('f_sl').value=c.sponsor_line||'';$('f_wc').value=c.mode==='wedding'?(c.couple||''):'';$('f_tm').value=Array.isArray(c.teams)?c.teams.join(', '):'';const d=c.draw||{};$('f_dr').checked=!!d.on;$('f_do').value=d.organiser||'';$('f_dp').value=d.prize||'';$('f_dd').value=d.deadline||''}
+function w2fill(c){XKS.forEach(k=>{$('x_'+k).checked=!!c[k]});const su=c.sunlock||{};$('x_sn').value=su.n||'';$('x_sname').value=su.name||'';$('f_ct').value=c.card_title||'';$('f_cl').value=c.card_line||'';$('f_sp').value=c.sponsor||'';$('f_sl').value=c.sponsor_line||'';$('f_wc').value=c.mode==='wedding'?(c.couple||''):'';$('f_tm').value=Array.isArray(c.teams)?c.teams.join(', '):'';const d=c.draw||{};$('f_dr').checked=!!d.on;$('f_do').value=d.organiser||'';$('f_dp').value=d.prize||'';$('f_dd').value=d.deadline||''}
 function isDirty(){return JSON.stringify(collect())!==lastSaved}
 function refresh(){updatePreview();['f_name','f_logo','f_head','f_fu'].forEach(updCount);const d=isDirty();$('savebtn').disabled=!d;$('savebtn').textContent=d?et('publish'):et('nodirty')}
 async function save(){
@@ -205,7 +207,7 @@ async function save(){
  if(r.ok){EV.name=body.name;EV.config=body.config;renderLogoPrev();lastSaved=JSON.stringify(collect())}
  return r.ok}
 function updCount(id){const el=$(id),c=document.querySelector('.count[data-for="'+id+'"]');if(el&&c)c.textContent=el.value.length+'/'+el.maxLength}
-['f_name','f_logo','f_head','f_fu'].concat(W2I,['f_dr']).forEach(id=>{$(id).addEventListener('input',refresh);$(id).addEventListener('change',refresh)});
+['f_name','f_logo','f_head','f_fu'].concat(W2I,['f_dr'],XKS.map(k=>'x_'+k)).forEach(id=>{$(id).addEventListener('input',refresh);$(id).addEventListener('change',refresh)});
 ['f_lang','f_game'].forEach(id=>{$(id).addEventListener('change',refresh)});
 $('f_logoimg').addEventListener('change',e=>setLogoFile(e.target.files&&e.target.files[0]));
 $('logo_clear').addEventListener('click',()=>{logoFile=null;logoExt='';logoRemove=true;$('f_logoimg').value='';renderLogoPrev();refresh()});
