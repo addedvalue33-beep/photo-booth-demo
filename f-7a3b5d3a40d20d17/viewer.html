@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><!-- v8 capsule -->
+<head><!-- v9 capsule -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -253,7 +253,7 @@ if(q.get('keepsake'))setTimeout(()=>{$('savecard').click()},600);
 
 /* v8 time capsule: the note lives only in this phone's browser; it arrives in the link fragment and never reaches a server */
 (function(){const dec=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));const DE=VL==='de';
- const X={t:DE?'Zeitkapsel':'Time capsule',saved:DE?'Gespeichert. Ihre Notiz öffnet sich an Tag 14 und bleibt nur auf diesem Handy.':'Saved. Your note opens on day 14 and stays on this phone only.',wait:DE?'Ihre Zeitkapsel öffnet sich am ':'Your time capsule opens on ',open:DE?'Eine Notiz von Ihnen an Sie selbst:':'A note from you to you:',del:DE?'Notiz löschen':'Delete this note',smp:DE?'Beispieldaten':'Sample data'};
+ const X={t:DE?'Zeitkapsel':'Time capsule',saved:DE?'Auf diesem Handy gespeichert. Sie wird ab Tag 14 angezeigt. Das ist eine Erinnerung, kein Schloss, und die Notiz ist nicht verschlüsselt.':'Saved on this phone. It is shown from day 14. That is a reminder, not a lock, and the note is not encrypted.',wait:DE?'Ihre Zeitkapsel öffnet sich am ':'Your time capsule opens on ',open:DE?'Eine Notiz von Ihnen an Sie selbst:':'A note from you to you:',del:DE?'Notiz löschen':'Delete this note',smp:DE?'Beispieldaten':'Sample data'};
  let c=null;try{c=JSON.parse(localStorage.getItem('fc_cap')||'null')}catch(e){}
  if(h.get('cap')&&h.get('open')){try{c={m:dec(h.get('cap')).slice(0,140),o:+h.get('open')||0};localStorage.setItem('fc_cap',JSON.stringify(c));history.replaceState(null,'',location.pathname+location.search);c.fresh=true}catch(e){}}
  const cd=q.get('capdemo');if(cd){c={m:'Dear me, remember this day.',o:cd==='open'?Date.now()-1000:Date.now()+14*864e5,demo:true}}
