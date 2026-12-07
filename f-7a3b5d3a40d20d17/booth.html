@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><!-- v29 wave3c --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><!-- v30 wave3d --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flash Company booth screen (test build)</title>
 <link rel="stylesheet" href="inter.css">
 <style>
@@ -2822,6 +2822,46 @@ W3.hook('extraRes',add=>{if(!W3.pdOn)return;const b=document.createElement('butt
 w3apply({});
 if(q.get('padstep')){W3.pdKind=+q.get('padstep')-1;W3.pdUi();go(13);$('w3pdm').textContent=w3t('pd_nocam')}
 
+/* --- wave 3d: wedding wish wall (local only), photo duel (two players, nothing stored) --- */
+Object.assign(W3T.en,{wi_b:'Leave a wish',wi_h:'Leave a wish for {c}',wi_hn:'Leave a wish',wi_p:'Your wish (up to 140 characters)',wi_c:'My wish may be shown on this booth screen. No name needed. The host can remove it, and it is deleted after 30 days.',wi_go:'Send wish',wi_thx:'Thank you. Your wish is on the wall.',wi_smp:'Sample wish',wi_rc:'Recap',wi_rt:'Wishes for {c}',wi_cl:'Clear all wishes',wi_rm:'Remove',wi_x:'Close',wi_none:'No wishes yet.',du_b:'Photo duel for two',du_h:'Photo duel',du_p:'Player {n}',du_ready:'Two players. Tap your own side when the target shows up.',du_go:'Start duel',du_win:'Player {n} wins',du_tie:'It is a tie',du_ai:'AI-generated avatars, not real people. Nothing is stored.',du_cnt:'Duels played',du_back:'Back'});
+Object.assign(W3T.de,{wi_b:'Wunsch hinterlassen',wi_h:'Wunsch für {c}',wi_hn:'Wunsch hinterlassen',wi_p:'Ihr Wunsch (bis 140 Zeichen)',wi_c:'Mein Wunsch darf auf diesem Bildschirm angezeigt werden. Kein Name nötig. Der Veranstalter kann ihn entfernen, er wird nach 30 Tagen gelöscht.',wi_go:'Wunsch senden',wi_thx:'Danke. Ihr Wunsch ist auf der Wand.',wi_smp:'Beispielwunsch',wi_rc:'Rückblick',wi_rt:'Wünsche für {c}',wi_cl:'Alle Wünsche löschen',wi_rm:'Entfernen',wi_x:'Schliessen',wi_none:'Noch keine Wünsche.',du_b:'Foto-Duell zu zweit',du_h:'Foto-Duell',du_p:'Spieler {n}',du_ready:'Zwei Spielende. Tippen Sie auf Ihre Seite, sobald das Ziel erscheint.',du_go:'Duell starten',du_win:'Spieler {n} gewinnt',du_tie:'Unentschieden',du_ai:'KI-generierte Avatare, keine echten Personen. Nichts wird gespeichert.',du_cnt:'Gespielte Duelle',du_back:'Zurück'});
+const w3css4=document.createElement('style');w3css4.textContent='#w3wall{position:absolute;left:50%;transform:translateX(-50%);bottom:104px;max-width:min(90vw,560px);z-index:35;text-align:center;font:600 20px Inter;background:#15151dcc;border:1px solid #ffffff2a;border-radius:14px;padding:8px 16px;display:none}#w3wall small{display:block;font:500 12px Inter;color:#b4b0c0}#w3wi{width:min(86vw,520px);min-height:110px;font:500 20px Inter;border-radius:12px;border:2px solid #fff;background:#15151d;color:#fff;padding:12px}#w3rcv{position:fixed;inset:0;background:#000f;z-index:97;display:none;flex-direction:column;align-items:center;padding:24px;overflow:auto;gap:8px}#w3rcv li{font:500 20px Inter;max-width:640px;text-align:left;list-style:none;display:flex;gap:12px;justify-content:space-between}#w3rcv ul{padding:0;margin:0}#dl{display:flex;flex-direction:row;gap:12px;width:min(92vw,900px)}#dl .h{flex:1;border:2px solid #ffffff33;border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px}#dl img{width:48px;height:48px;border-radius:50%;object-fit:cover}#dl .a{position:relative;width:100%;height:260px;touch-action:manipulation}#dl .t{position:absolute;width:72px;height:72px;border-radius:50%;border:0;background:var(--flash);color:#000;font:700 24px Inter;display:none}#dlr{font:700 30px Inter;color:var(--flash);min-height:40px}@media (max-width:640px){#dl{flex-direction:column;gap:6px}#dl .a{height:84px}#dl .h{flex-direction:row;flex-wrap:wrap;justify-content:center;padding:4px}#dl .a{flex-basis:100%}#dl img{width:34px;height:34px}#dlr{font-size:18px}#s15{gap:8px;padding-top:56px}#s15 h1{font-size:28px}}#w3dub,#w3wib{min-height:48px}';document.head.appendChild(w3css4);
+document.getElementById('s13').insertAdjacentHTML('afterend','<section class="scr" id="s14"><h1 id="w3wh"></h1><textarea id="w3wi" maxlength="140"></textarea><label class="tick" id="w3wtr"><input type="checkbox" id="w3wt"><span id="w3wtt"></span></label><div class="row"><button class="btn main" id="w3wg" type="button" disabled></button><button class="btn" id="w3wx" type="button"></button></div><p class="sub" id="w3wd" style="display:none"></p></section><section class="scr" id="s15"><h1 id="w3dh"></h1><div id="dl"><div class="h"><img alt="" id="dli0"><b id="dln0"></b><b id="dls0">0</b><div class="a" id="dla0"><button class="t" id="dlt0" type="button" aria-label="target">●</button></div></div><div class="h"><img alt="" id="dli1"><b id="dln1"></b><b id="dls1">0</b><div class="a" id="dla1"><button class="t" id="dlt1" type="button" aria-label="target">●</button></div></div></div><div id="dlr" aria-live="polite"></div><div class="row"><button class="btn main" id="dlg" type="button"></button><button class="btn" id="dlb" type="button"></button></div><small id="dlai" style="color:#b4b0c0"></small></section>');
+S.push($('s14'),$('s15'));
+document.body.insertAdjacentHTML('beforeend','<div id="w3rcv" role="dialog" aria-modal="true"><h2 id="w3rct"></h2><ul id="w3rcl"></ul><div class="row"><button class="btn" id="w3rcc" type="button"></button><button class="btn" id="w3rcx" type="button"></button></div></div>');
+document.getElementById('s0').insertAdjacentHTML('beforeend','<div id="w3wall" aria-live="off"></div><button class="btn" id="w3dub" type="button" style="display:none"></button>');
+W3.couple=()=>W2.cfg.couple||'';
+W3.wishes=()=>{const a=W3.ls.get('wishes',[]),k=a.filter(x=>Date.now()-x.at<30*864e5);if(k.length!==a.length)W3.ls.set('wishes',k);return k};
+W3.SAMPLE=['Sample wish: Lots of love and many happy years.','Sample wish: May every day feel like today.','Sample wish: Cheers to you both.'];
+W3.wallI=0;W3.wall=()=>{const w=$('w3wall');if(!W3.wishOn||cur!==0){w.style.display='none';return}const real=W3.wishes(),list=real.length?real.map(x=>x.t):W3.SAMPLE;const t=list[W3.wallI%list.length];w.textContent=t;if(!real.length){const s=document.createElement('small');s.textContent=w3t('wi_smp');w.appendChild(s)}w.style.display='block'};
+setInterval(()=>{W3.wallI++;W3.wall()},6000);
+W3.wiUi=()=>{const c=W3.couple();$('w3wh').textContent=c?w3t('wi_h',{c}):w3t('wi_hn');$('w3wi').placeholder=w3t('wi_p');$('w3wtt').textContent=w3t('wi_c');$('w3wg').textContent=w3t('wi_go');$('w3wx').textContent=w3t('du_back')};
+W3.wiOk=()=>{$('w3wg').disabled=!($('w3wt').checked&&$('w3wi').value.trim().length>0)};
+$('w3wt').onchange=W3.wiOk;$('w3wi').oninput=W3.wiOk;
+W3.wiOpen=()=>{$('w3wi').value='';$('w3wt').checked=false;['w3wi','w3wtr','w3wg','w3wx'].forEach(i=>$(i).style.display='');$('w3wd').style.display='none';W3.wiUi();W3.wiOk();go(14)};
+$('w3wx').onclick=()=>go(10);
+$('w3wg').onclick=()=>{const t=w2c($('w3wi').value,140);if(!t||!$('w3wt').checked)return;const a=W3.wishes();a.push({t,at:Date.now()});W3.ls.set('wishes',a.slice(-200));['w3wi','w3wtr','w3wg','w3wx'].forEach(i=>$(i).style.display='none');const d=$('w3wd');d.style.display='';d.textContent=w3t('wi_thx');W3.report();setTimeout(()=>{if(cur===14)go(0)},3500)};
+W3.rcv=()=>{const c=W3.couple(),l=$('w3rcl');$('w3rct').textContent=c?w3t('wi_rt',{c}):w3t('wi_rc');$('w3rcc').textContent=w3t('wi_cl');$('w3rcx').textContent=w3t('wi_x');l.textContent='';const a=W3.wishes();if(!a.length){const li=document.createElement('li');li.textContent=w3t('wi_none');l.appendChild(li)}a.forEach((x,i)=>{const li=document.createElement('li'),sp=document.createElement('span'),b=document.createElement('button');sp.textContent=x.t;b.className='btn';b.type='button';b.textContent=w3t('wi_rm');b.onclick=()=>{const z=W3.wishes();z.splice(i,1);W3.ls.set('wishes',z);W3.rcv();W3.report()};li.append(sp,b);l.appendChild(li)});$('w3rcv').style.display='flex'};
+$('w3rcx').onclick=()=>{$('w3rcv').style.display='none'};$('w3rcc').onclick=()=>{W3.ls.set('wishes',[]);W3.rcv();W3.report()};
+W3.hook('extraRes',add=>{if(W3.wishOn){const b=document.createElement('button');b.className='btn';b.type='button';b.textContent=w3t('wi_b');b.onclick=W3.wiOpen;$('w3res').appendChild(b)}});
+{const _r=W3.report;W3.report=function(){_r();const r=$('w3rep');if(r.style.display==='block'&&W3.wishOn){const b=document.createElement('button');b.className='btn';b.type='button';b.textContent=w3t('wi_rc');b.onclick=W3.rcv;r.appendChild(b)}if(r.style.display==='block'&&W3.duelOn){const d=document.createElement('div'),a=document.createElement('span'),c=document.createElement('span');a.textContent=w3t('du_cnt');c.textContent=W3.ls.get('duels',0);d.append(a,c);r.appendChild(d)}}}
+/* duel */
+W3.dl={on:false,s:[0,0],t:null,left:0};
+W3.dl.ui=()=>{$('w3dub').textContent=w3t('du_b');$('w3dub').style.display=(W3.duelOn&&cur===0)?'':'none';$('w3dh').textContent=w3t('du_h');[0,1].forEach(i=>{$('dln'+i).textContent=w3t('du_p',{n:i+1});$('dli'+i).src=PICS[i]});$('dlg').textContent=w3t('du_go');$('dlb').textContent=w3t('du_back');$('dlai').textContent=w3t('du_ai');if(!W3.dl.on)$('dlr').textContent=w3t('du_ready')};
+W3.dl.place=i=>{const a=$('dla'+i),t=$('dlt'+i),w=a.clientWidth||150,h=a.clientHeight||150;t.style.left=Math.floor(Math.random()*Math.max(1,w-72))+'px';t.style.top=Math.floor(Math.random()*Math.max(1,h-72))+'px';t.style.display='block'};
+W3.dl.tap=i=>{if(!W3.dl.on)return;W3.dl.s[i]++;$('dls'+i).textContent=W3.dl.s[i];W3.dl.place(i)};
+W3.dl.end=()=>{clearInterval(W3.dl.t);W3.dl.on=false;[0,1].forEach(i=>$('dlt'+i).style.display='none');const [a,b]=W3.dl.s;$('dlr').textContent=a===b?w3t('du_tie'):w3t('du_win',{n:a>b?1:2});W3.ls.set('duels',W3.ls.get('duels',0)+1);$('dlg').style.display='';W3.report()};
+W3.dl.start=()=>{W3.dl.s=[0,0];[0,1].forEach(i=>{$('dls'+i).textContent=0;W3.dl.place(i)});W3.dl.on=true;W3.dl.left=15;$('dlg').style.display='none';$('dlr').textContent='15';W3.dl.t=setInterval(()=>{W3.dl.left--;$('dlr').textContent=W3.dl.left;if(W3.dl.left<=0)W3.dl.end();else if(W3.dl.left%3===0)[0,1].forEach(W3.dl.place)},1000)};
+[0,1].forEach(i=>$('dlt'+i).addEventListener('pointerdown',e=>{e.preventDefault();W3.dl.tap(i)}));
+$('dlg').onclick=W3.dl.start;$('dlb').onclick=()=>{clearInterval(W3.dl.t);W3.dl.on=false;go(0)};
+$('w3dub').onclick=()=>{W3.dl.on=false;$('dlg').style.display='';W3.dl.s=[0,0];[0,1].forEach(i=>{$('dls'+i).textContent=0;$('dlt'+i).style.display='none'});W3.dl.ui();$('dlr').textContent=w3t('du_ready');go(15)};
+W3.hook('applyMore',(cfg,q3)=>{W3.wishOn=!!((cfg.wishes||q3.get('wishes'))||(W2.cfg.mode==='wedding'&&cfg.wishes!==false));W3.duelOn=!!(cfg.duel||q3.get('duel'));W3.wall();W3.dl.ui();W3.wiUi()});
+W3.hook('onGo',n=>{W3.wall();W3.dl.ui()});
+w3apply({});
+if(q.get('step')==='14'){W3.wiOpen()}if(q.get('step')==='15'){$('w3dub').click()}
+if(q.get('recap')){setTimeout(()=>W3.rcv(),300)}
+if(q.get('seedwishes')){W3.ls.set('wishes',['Wishing you a lifetime of laughter.','So happy for you both!','Thank you for a perfect day.'].map(t=>({t,at:Date.now()})))}
+
 {const st=+q.get('step');if(st===6||st>=11)go(st)}
 
 if(q.get('demo')==='1'){bkGuest=async()=>{};bkContact=()=>{};bkScore=()=>{};BK.online=false;
@@ -2911,6 +2951,27 @@ if(q.get('btest8'))setTimeout(async()=>{const out=[];const expect=(n,c)=>out.pus
  expect('code never records (no MediaRecorder, no canvas toDataURL)',!/MediaRecorder|toDataURL|toBlob/.test(W3.pdStop.toString()+W3.poseScore.toString()));
  expect('no network calls',nets===0);
  document.title='BTEST8 '+(out.some(x=>x[0]=='F')?'FAIL':'PASS')+' '+out.filter(x=>x[0]=='P').length+'/'+out.length;document.body.insertAdjacentHTML('beforeend','<pre id=bt8 style="position:fixed;z-index:999;background:#000;color:#0f0;top:0;left:0">'+out.join('\n')+'</pre>')},800);
+
+if(q.get('btest9'))setTimeout(async()=>{const out=[];const expect=(n,c)=>out.push((c?'PASS':'FAIL')+' '+n);
+ let nets=0;const _f=window.fetch;window.fetch=function(){nets++;return _f.apply(this,arguments)};
+ Object.keys(localStorage).filter(k=>/^fc_(w2|w3)_/.test(k)).forEach(k=>localStorage.removeItem(k));
+ w2apply('',{mode:'wedding',couple:'Zoe & Max'});w3apply({duel:true});
+ expect('wedding mode turns wish wall on',W3.wishOn&&W3.duelOn);
+ expect('idle shows sample wish, labelled',$('w3wall').style.display==='block'&&/Sample wish/.test($('w3wall').textContent));
+ W3.wiOpen();expect('send disabled without tick',$('w3wg').disabled);
+ $('w3wi').value='<b>Hi</b> https://x.test love';$('w3wt').checked=false;W3.wiOk();expect('tick is unticked by default and required',$('w3wg').disabled);
+ $('w3wt').checked=true;W3.wiOk();expect('send enabled with tick + text',!$('w3wg').disabled);
+ $('w3wg').click();const w=W3.wishes();expect('wish stored locally, plain text, no link',w.length===1&&!/[<>]|x\.test/.test(w[0].t));
+ go(0);W3.wallI=0;W3.wall();expect('wall shows real wish, no sample label',/love/.test($('w3wall').textContent)&&!/Sample/.test($('w3wall').textContent));
+ W3.ls.set('wishes',[{t:'old',at:Date.now()-31*864e5}]);expect('wishes older than 30 days purged',W3.wishes().length===0);
+ W3.ls.set('wishes',[{t:'a',at:Date.now()},{t:'b',at:Date.now()}]);W3.rcv();expect('recap lists wishes with couple name',$('w3rcl').children.length===2&&/Zoe & Max/.test($('w3rct').textContent));
+ $('w3rcl').querySelector('button').click();expect('host can remove one wish',W3.wishes().length===1);
+ $('w3rcc').click();expect('host can clear all wishes',W3.wishes().length===0);$('w3rcx').click();
+ W3.dl.ui();go(15);W3.dl.start();W3.dl.tap(0);W3.dl.tap(0);W3.dl.tap(1);W3.dl.end();expect('duel: higher score wins',/Player 1 wins/.test($('dlr').textContent));
+ W3.dl.s=[1,1];W3.dl.end();expect('duel: tie',/tie/.test($('dlr').textContent));
+ expect('duel stores only a counter',W3.ls.get('duels',0)===2&&Object.keys(localStorage).filter(k=>k.startsWith('fc_w3_')).every(k=>!/duel.*(name|photo)/.test(k)));
+ expect('no network calls',nets===0);
+ document.title='BTEST9 '+(out.some(x=>x[0]=='F')?'FAIL':'PASS')+' '+out.filter(x=>x[0]=='P').length+'/'+out.length;document.body.insertAdjacentHTML('beforeend','<pre id=bt9 style="position:fixed;z-index:999;background:#000;color:#0f0;top:0;left:0">'+out.join('\n')+'</pre>')},800);
 if(q.get('btest4'))setTimeout(async()=>{const out=[];const expect=(n,c)=>out.push((c?'PASS':'FAIL')+' '+n);
 reset();tr();go(8);await new Promise(r=>setTimeout(r,200));
 const vis=e=>e.offsetParent!==null&&e.offsetHeight>0;
