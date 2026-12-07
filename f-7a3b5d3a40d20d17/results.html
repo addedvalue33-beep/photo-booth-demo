@@ -13,23 +13,30 @@
 <div class="kp" id="kp"></div>
 <h2>Funnel</h2><div class="fu" id="fu"></div>
 <h2>Activity by hour</h2><div id="hrs" role="img" aria-label="Games played per hour"></div>
-<h2>Opt-in leads</h2><p>Only guests who ticked the contact box. Guests who did not tick it are counted in the numbers above and never listed here.</p>
-<div class="note" id="wd"><b>Wording the guest ticked (sample)</b><br><span id="wt"></span></div>
-<div class="tw" style="margin-top:10px"><table id="lt"><thead><tr><th>Name</th><th>Email</th><th>Ticked on</th><th>Score</th></tr></thead><tbody></tbody></table></div>
-<div class="row"><button class="btn main" id="ex1" type="button">Download results (CSV)</button><button class="btn main" id="ex2" type="button">Download opt-in list (CSV)</button></div>
-<p class="note" id="priv">Files are made on this device and saved to it. Nothing is uploaded and no third party is contacted. The opt-in list holds only guests who ticked the contact box. Delete the file when the follow-up is done. Opens in Excel and Numbers (UTF-8).</p>
+<h2 id="h-leads">Opt-in leads</h2>
+<div class="row" id="lg" style="margin-top:0"><button class="btn" data-l="en" type="button">EN</button><button class="btn" data-l="de" type="button">DE</button><button class="btn" data-l="fr" type="button">FR</button><button class="btn" data-l="it" type="button">IT</button></div>
+<p id="lead-intro"></p>
+<div class="note" id="wd"><b id="wh"></b><br><span id="wt"></span><br><small id="wv" style="color:#b4b0c0"></small></div>
+<div class="note" id="gate" style="margin-top:10px;border-color:var(--flash)"><b>Host unlock (DEMO ONLY, not real security)</b><br><span id="gt"></span><div class="row"><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="Host code" style="font:700 18px Inter;min-height:48px;width:130px;border-radius:12px;border:2px solid #fff;background:#0B0B10;color:#fff;padding:0 12px"><button class="btn main" id="unl" type="button">Unlock</button></div><span id="gm" style="color:#ffb4b4"></span></div>
+<div class="row"><button class="btn main" id="show" type="button" disabled>Show leads</button></div>
+<div id="leads" hidden>
+<label style="display:flex;gap:10px;align-items:flex-start;margin:6px 0 10px;font-size:15px"><input type="checkbox" id="xg" style="width:24px;height:24px;flex:none"><span id="xgl"></span></label>
+<div class="tw"><table id="lt"><thead><tr><th>Email</th><th>Ticked on</th><th>Consent version</th><th class="xc">Name (only if guest agreed)</th><th class="xc">Score (only if guest agreed)</th></tr></thead><tbody></tbody></table></div>
+</div>
+<div class="row"><button class="btn main" id="ex1" type="button">Download results (CSV)</button><button class="btn main" id="ex2" type="button" disabled>Download opt-in list (CSV)</button></div>
+<p class="note" id="log">Export log: nothing exported yet.</p>
+<p class="note" id="priv"></p>
 </main><footer>Sample data. All names are fictional, emails end in .example. No real guests.</footer>
 <script>
 (()=>{const $=id=>document.getElementById(id),q=new URLSearchParams(location.search);
 const ev=(q.get('event')||'Demo Fair 2026').replace(/[<>]/g,'').slice(0,60),co=(q.get('logo')||'Alpina Demo AG').replace(/[<>]/g,'').slice(0,40);
 $('ev').textContent=ev+', fictional guests, made-up numbers.';
-const WORDING='I agree that '+co+' may contact me by email about this event. I can withdraw this at any time and my details will then be deleted.';$('wt').textContent=WORDING;
 let rs=42;const rnd=()=>{rs=(rs*1103515245+12345)&0x7fffffff;return rs/0x7fffffff};
 const HOURS=[9,10,11,12,13,14,15,16,17],W=[3,7,11,6,5,9,12,8,4];
 const first=['Lena','Marco','Sofia','Noah','Mia','Luca','Anna','Jonas','Elena','Felix','Nora','David','Lara','Tim','Julia','Paul','Eva','Nico','Sara','Ben','Lea','Jan','Emma','Leo'];
 const last=['Muster','Beispiel','Probe','Demo','Test','Sample','Fiktiv','Modell'];
 const guests=[];let id=0;
-HOURS.forEach((h,hi)=>{for(let i=0;i<W[hi]*3;i++){const g={h,name:first[(id*7+hi)%first.length]+' '+last[(id*5+hi)%last.length],finished:rnd()<.86,card:false,optin:false,score:Math.floor(40+rnd()*160),at:'2026-06-13 '+String(h).padStart(2,'0')+':'+String(Math.floor(rnd()*60)).padStart(2,'0')};g.card=g.finished&&rnd()<.72;g.optin=g.card&&rnd()<.33;g.email=g.name.toLowerCase().replace(/[^a-z]+/g,'.')+id+'@guest.example';id++;guests.push(g)}});
+HOURS.forEach((h,hi)=>{for(let i=0;i<W[hi]*3;i++){const g={h,name:first[(id*7+hi)%first.length]+' '+last[(id*5+hi)%last.length],finished:rnd()<.86,card:false,optin:false,score:Math.floor(40+rnd()*160),at:'2026-06-13 '+String(h).padStart(2,'0')+':'+String(Math.floor(rnd()*60)).padStart(2,'0')};g.card=g.finished&&rnd()<.72;g.optin=g.card&&rnd()<.33;g.extra=g.optin&&rnd()<.5;g.tick=g.at;g.email=g.name.toLowerCase().replace(/[^a-z]+/g,'.')+id+'@guest.example';id++;guests.push(g)}});
 const N=guests.length,fin=guests.filter(g=>g.finished).length,card=guests.filter(g=>g.card).length,opt=guests.filter(g=>g.optin);
 const avg=Math.round(guests.filter(g=>g.finished).reduce((a,g)=>a+g.score,0)/Math.max(1,fin));
 const steps=[['Started a game',N],['Finished the game',fin],['Got their photo card',card],['Ticked the contact box',opt.length]];
@@ -37,15 +44,52 @@ $('kp').innerHTML='';[[N,'games started'],[fin,'finished'],[card,'cards sent'],[
 steps.forEach(([l,v])=>{const r=document.createElement('div');r.className='fr';r.innerHTML='<span></span><div class="bar"><i></i></div><small></small>';r.querySelector('span').textContent=l;r.querySelector('i').style.width=(v/N*100)+'%';r.querySelector('small').textContent=v+' ('+Math.round(v/N*100)+'%)';$('fu').appendChild(r)});
 const byH=HOURS.map(h=>guests.filter(x=>x.h===h).length),mx=Math.max(...byH);
 HOURS.forEach((h,i)=>{const c=document.createElement('div');c.className='c';c.innerHTML='<em></em><i></i><span></span>';c.querySelector('em').textContent=byH[i];c.querySelector('i').style.height=(byH[i]/mx*100*.78)+'%';c.querySelector('span').textContent=String(h).padStart(2,'0');$('hrs').appendChild(c)});
-const tb=$('lt').querySelector('tbody');opt.forEach(g=>{const tr=document.createElement('tr');[g.name,g.email,g.at,g.score].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});tb.appendChild(tr)});
+
+const CV='consent-v2-2026-06',EID=slug0(ev),RET=30,MAILTO='privacy@alpina-demo.example';
+function slug0(x){return x.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'event'}
+const I={
+en:{intro:'Only guests who ticked their own contact box. Guests who did not tick it are counted in the numbers above and never listed here.',wh:'Wording the guest ticked (sample, version '+CV+')',
+ w:(c)=>'Optional. '+c+' may send me one follow-up email about this event. Only my email address is used for this. It is deleted '+RET+' days after the event. I can withdraw at any time by writing to '+MAILTO+'. This box is not needed for my photo or the prize. I am 16 or older.',
+ v:'Box is empty by default. Not needed for photo or prize. Guests under 16 cannot use it.',gt:'Enter the demo code 0000 to unlock. A real unlock would be set up with the host login, not in this page.',gb:'Wrong code.',show:'Show leads',hide:'Hide leads',xg:'Add name and score columns (only guests who agreed to this extra are filled in, sample)',unl:'Unlock',
+ notice:'NOTICE: You are the controller of this data. Delete this file by '+'{d}'+' ('+RET+' days after the event). Withdrawals cannot reach files you have already downloaded.',
+ priv:'Files are made on this device and saved to it. Nothing is uploaded and no third party is contacted. The opt-in list holds only email and consent details unless you add the optional columns. You are the controller: delete the file by the date shown in it ('+RET+' days). If a guest withdraws, the withdrawal cannot reach files you already downloaded. Opens in Excel and Numbers (UTF-8).',
+ log:(n,f,r,t)=>'Export log: '+t+', '+f+', '+r+' rows, saved on this device only.',nolog:'Export log: nothing exported yet.',e2:'Download opt-in list (CSV)',e1:'Download results (CSV)',hd:'Opt-in leads',xn:'Name (only if guest agreed)',xs:'Score (only if guest agreed)'},
+de:{intro:'Nur Gäste, die ihr eigenes Kontaktfeld angekreuzt haben. Wer es nicht angekreuzt hat, ist in den Zahlen oben mitgezählt und wird hier nie aufgelistet.',wh:'Text, den der Gast angekreuzt hat (Beispiel, Version '+CV+')',
+ w:(c)=>'Freiwillig. '+c+' darf mir eine einzige Nachfolge-E-Mail zu dieser Veranstaltung senden. Dafür wird nur meine E-Mail-Adresse verwendet. Sie wird '+RET+' Tage nach der Veranstaltung gelöscht. Ich kann jederzeit widerrufen: '+MAILTO+'. Dieses Feld ist für mein Foto und den Preis nicht nötig. Ich bin 16 oder älter.',
+ v:'Das Feld ist standardmässig leer. Nicht nötig für Foto oder Preis. Unter 16 Jahren nicht möglich.',gt:'Demo-Code 0000 eingeben. Eine echte Freigabe läuft über den Host-Login, nicht über diese Seite.',gb:'Falscher Code.',show:'Leads anzeigen',hide:'Leads ausblenden',xg:'Spalten Name und Punkte hinzufügen (nur bei Gästen, die dem zugestimmt haben, Beispiel)',unl:'Freigeben',
+ notice:'HINWEIS: Sie sind Verantwortlicher für diese Daten. Löschen Sie diese Datei bis {d} ('+RET+' Tage nach der Veranstaltung). Widerrufe erreichen bereits heruntergeladene Dateien nicht.',
+ priv:'Dateien entstehen auf diesem Gerät und bleiben dort. Nichts wird hochgeladen, kein Dritter wird kontaktiert. Die Liste enthält nur E-Mail und Einwilligungsdaten, ausser Sie fügen die optionalen Spalten hinzu. Sie sind verantwortlich: Datei bis zum Datum darin löschen ('+RET+' Tage). Ein Widerruf erreicht bereits heruntergeladene Dateien nicht. Öffnet in Excel und Numbers (UTF-8).',
+ log:(n,f,r,t)=>'Export-Protokoll: '+t+', '+f+', '+r+' Zeilen, nur auf diesem Gerät gespeichert.',nolog:'Export-Protokoll: noch nichts exportiert.',e2:'Opt-in-Liste herunterladen (CSV)',e1:'Ergebnisse herunterladen (CSV)',hd:'Opt-in-Leads',xn:'Name (nur wenn Gast zugestimmt)',xs:'Punkte (nur wenn Gast zugestimmt)'},
+fr:{intro:'Uniquement les invités qui ont coché leur propre case de contact. Les autres sont comptés dans les chiffres ci-dessus et jamais listés ici.',wh:'Texte coché par l\u2019invité (exemple, version '+CV+')',
+ w:(c)=>'Facultatif. '+c+' peut m\u2019envoyer un seul e-mail de suivi sur cet événement. Seule mon adresse e-mail est utilisée. Elle est supprimée '+RET+' jours après l\u2019événement. Je peux retirer mon accord à tout moment : '+MAILTO+'. Cette case n\u2019est pas nécessaire pour ma photo ni pour le prix. J\u2019ai 16 ans ou plus.',
+ v:'Case vide par défaut. Pas nécessaire pour la photo ou le prix. Impossible avant 16 ans.',gt:'Saisissez le code démo 0000. Un vrai déverrouillage passerait par la connexion hôte, pas par cette page.',gb:'Code incorrect.',show:'Afficher les leads',hide:'Masquer les leads',xg:'Ajouter les colonnes nom et score (seulement pour les invités qui ont accepté, exemple)',unl:'Déverrouiller',
+ notice:'AVIS : Vous êtes le responsable de ces données. Supprimez ce fichier avant le {d} ('+RET+' jours après l\u2019événement). Les retraits ne peuvent pas atteindre les fichiers déjà téléchargés.',
+ priv:'Les fichiers sont créés sur cet appareil et y restent. Rien n\u2019est envoyé, aucun tiers n\u2019est contacté. La liste ne contient que l\u2019e-mail et les données de consentement, sauf colonnes facultatives. Vous êtes responsable : supprimez le fichier à la date indiquée ('+RET+' jours). Un retrait n\u2019atteint pas les fichiers déjà téléchargés. S\u2019ouvre dans Excel et Numbers (UTF-8).',
+ log:(n,f,r,t)=>'Journal d\u2019export : '+t+', '+f+', '+r+' lignes, enregistré sur cet appareil uniquement.',nolog:'Journal d\u2019export : rien d\u2019exporté pour l\u2019instant.',e2:'Télécharger la liste opt-in (CSV)',e1:'Télécharger les résultats (CSV)',hd:'Leads opt-in',xn:'Nom (seulement si accepté)',xs:'Score (seulement si accepté)'},
+it:{intro:'Solo gli ospiti che hanno spuntato la propria casella di contatto. Gli altri sono contati nei numeri sopra e non compaiono mai qui.',wh:'Testo spuntato dall\u2019ospite (esempio, versione '+CV+')',
+ w:(c)=>'Facoltativo. '+c+' può inviarmi una sola e-mail di follow-up su questo evento. Viene usato solo il mio indirizzo e-mail. Viene cancellato '+RET+' giorni dopo l\u2019evento. Posso revocare in ogni momento: '+MAILTO+'. Questa casella non serve per la mia foto né per il premio. Ho 16 anni o più.',
+ v:'Casella vuota di default. Non serve per foto o premio. Non disponibile sotto i 16 anni.',gt:'Inserisci il codice demo 0000. Uno sblocco reale passerebbe dal login host, non da questa pagina.',gb:'Codice errato.',show:'Mostra i lead',hide:'Nascondi i lead',xg:'Aggiungi le colonne nome e punteggio (solo per gli ospiti che hanno accettato, esempio)',unl:'Sblocca',
+ notice:'AVVISO: Lei è il titolare di questi dati. Cancelli questo file entro il {d} ('+RET+' giorni dopo l\u2019evento). Le revoche non raggiungono i file già scaricati.',
+ priv:'I file sono creati su questo dispositivo e restano qui. Nulla viene caricato, nessun terzo viene contattato. L\u2019elenco contiene solo e-mail e dati di consenso, salvo colonne facoltative. Lei è il titolare: cancelli il file entro la data indicata ('+RET+' giorni). Una revoca non raggiunge i file già scaricati. Si apre in Excel e Numbers (UTF-8).',
+ log:(n,f,r,t)=>'Registro export: '+t+', '+f+', '+r+' righe, salvato solo su questo dispositivo.',nolog:'Registro export: ancora nulla esportato.',e2:'Scarica elenco opt-in (CSV)',e1:'Scarica risultati (CSV)',hd:'Lead opt-in',xn:'Nome (solo se accettato)',xs:'Punteggio (solo se accettato)'}};
+let LANG=(q.get('lang')||'en').slice(0,2);if(!I[LANG])LANG='en';let WORDING='',unlocked=false,shown=false,lastLog='';
+const evDate='2026-06-13',delBy=(()=>{const d=new Date(evDate+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+RET);return d.toISOString().slice(0,10)})();
+const tb=$('lt').querySelector('tbody');
+function renderLeads(){tb.innerHTML='';const ex=$('xg').checked;document.querySelectorAll('.xc').forEach(c=>c.style.display='');opt.forEach(g=>{const tr=document.createElement('tr');[g.email,g.tick,CV,g.extra?g.name:'\u2013',g.extra?g.score:'\u2013'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});tb.appendChild(tr)})}
+function setLang(l){if(!I[l])return;LANG=l;const t=I[l];document.documentElement.lang=l;WORDING=t.w(co);$('wt').textContent=WORDING;$('wh').textContent=t.wh;$('wv').textContent=t.v;$('lead-intro').textContent=t.intro;$('gt').textContent=t.gt;$('show').textContent=shown?t.hide:t.show;$('xgl').textContent=t.xg;$('unl').textContent=t.unl;$('priv').textContent=t.priv;$('ex1').textContent=t.e1;$('ex2').textContent=t.e2;$('h-leads').textContent=t.hd;document.querySelectorAll('.xc')[0].textContent=t.xn;document.querySelectorAll('.xc')[1].textContent=t.xs;$('log').textContent=lastLog||t.nolog;document.querySelectorAll('#lg button').forEach(b=>{b.className='btn'+(b.dataset.l===l?' main':'')})}
+document.querySelectorAll('#lg button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+$('unl').onclick=()=>{if($('pin').value==='0000'){unlocked=true;$('show').disabled=false;$('ex2').disabled=false;$('gm').textContent='';$('gt').textContent='Unlocked (demo).';$('pin').value=''}else{$('gm').textContent=I[LANG].gb}};
+$('show').onclick=()=>{if(!unlocked)return;shown=!shown;$('leads').hidden=!shown;if(shown)renderLeads();setLang(LANG)};
+$('xg').onchange=renderLeads;
 const cell=v=>{let s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
 const csv=rows=>'\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n')+'\r\n';
 const resultsCsv=()=>{const r=[['Section','Item','Value','Share of games started'],['Summary','Event',ev,''],['Summary','Data','SAMPLE DATA, not a real event','']];steps.forEach(([l,v])=>r.push(['Funnel',l,v,(v/N*100).toFixed(1)+'%']));r.push(['Summary','Average score',avg,'']);HOURS.forEach((h,i)=>r.push(['Games per hour',String(h).padStart(2,'0')+':00',byH[i],'']));return csv(r)};
-const leadsCsv=()=>{const r=[['Name','Email','Ticked contact box on','Score','Consent wording shown','Data']];opt.forEach(g=>r.push([g.name,g.email,g.at,g.score,WORDING,'SAMPLE DATA']));return csv(r)};
+const leadsCsv=()=>{const t=I[LANG],ex=$('xg').checked;const r=[[t.notice.replace('{d}',delBy)]];const h=['Email','Consent wording shown','Consent version id','Event id','Ticked contact box at'];if(ex)h.push('Name (only if guest agreed)','Score (only if guest agreed)');h.push('Data');r.push(h);opt.forEach(g=>{const row=[g.email,WORDING,CV,EID,g.tick];if(ex)row.push(g.extra?g.name:'',g.extra?g.score:'');row.push('SAMPLE DATA');r.push(row)});return csv(r)};
+const logExp=(f,rows)=>{const now=new Date().toISOString().slice(0,16).replace('T',' ');lastLog=I[LANG].log(0,f,rows,now);$('log').textContent=lastLog;try{localStorage.setItem('fc_res_log',lastLog)}catch(e){}};
 const save=(txt,name)=>{const b=new Blob([txt],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
 const slug=ev.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'event';
-$('ex1').onclick=()=>save(resultsCsv(),'flash-company-results-sample-'+slug+'.csv');$('ex2').onclick=()=>save(leadsCsv(),'flash-company-optin-leads-sample-'+slug+'.csv');
-window.__res={cell,N,fin,card,opt:opt.map(g=>g.email),all:guests.map(g=>({n:g.name,e:g.email,o:g.optin})),byH,resultsCsv,leadsCsv,HOURS};
+$('ex1').onclick=()=>{const f='flash-company-results-sample-'+slug+'.csv';save(resultsCsv(),f);logExp(f,HOURS.length+steps.length+4)};$('ex2').onclick=()=>{if(!unlocked)return;const f='flash-company-optin-leads-sample-'+slug+'.csv';save(leadsCsv(),f);logExp(f,opt.length)};try{lastLog=localStorage.getItem('fc_res_log')||''}catch(e){}setLang(LANG);
+window.__res={WORDING:()=>WORDING,leadsCsv:()=>leadsCsv(),setLang,I,unlocked:()=>unlocked,optG:opt,cell,N,fin,card,opt:opt.map(g=>g.email),all:guests.map(g=>({n:g.name,e:g.email,o:g.optin})),byH,resultsCsv,HOURS};
 })();
 </script>
 <script>
@@ -53,17 +97,37 @@ if(new URLSearchParams(location.search).get('btest'))setTimeout(async()=>{const 
  ex('sample data is labelled at the top and in the footer',/SAMPLE DATA/.test(document.querySelector('.pill').textContent)&&/Sample data/.test(document.querySelector('footer').textContent));
  ex('funnel never grows from step to step',R.N>=R.fin&&R.fin>=R.card&&R.card>=R.opt.length&&R.opt.length>0&&R.opt.length<R.card);
  ex('hourly activity adds up to all games',R.byH.reduce((a,b)=>a+b,0)===R.N&&document.querySelectorAll('#hrs .c').length===R.HOURS.length);
- const rows=[...document.querySelectorAll('#lt tbody tr')].map(tr=>tr.children[1].textContent);
- ex('leads table lists exactly the guests who ticked the contact box',rows.length===R.opt.length&&rows.every(e=>R.opt.includes(e)));
- ex('no guest without consent is in the table',!R.all.filter(g=>!g.o).some(g=>rows.includes(g.e)||document.getElementById('lt').textContent.includes(g.n+'@')));
- const lc=R.leadsCsv(),lr=lc.replace(/^\ufeff/,'').trim().split('\r\n');
- ex('opt-in CSV has the header plus one line per consenting guest and nobody else',lr.length===R.opt.length+1&&R.all.filter(g=>!g.o).every(g=>!lc.includes(g.e))&&R.opt.every(e=>lc.includes(e)));
+ const gate0=$('show').disabled&&$('ex2').disabled&&$('leads').hidden&&!$('lt').querySelector('tbody tr');
+ ex('before unlock: no lead is shown and the leads export is off',gate0);
+ $('pin').value='1234';$('unl').click();ex('wrong code keeps it locked',$('show').disabled&&!!$('gm').textContent);
+ $('pin').value='0000';$('unl').click();ex('demo code unlocks, leads still hidden until "Show leads"',!$('show').disabled&&$('leads').hidden&&!$('lt').querySelector('tbody tr'));
+ $('show').click();
+ const rows=[...document.querySelectorAll('#lt tbody tr')].map(tr=>tr.children[0].textContent);
+ ex('second step shows exactly the guests who ticked the contact box',rows.length===R.opt.length&&rows.every(e=>R.opt.includes(e))&&!$('leads').hidden);
+ ex('no guest without consent is in the table',!R.all.filter(g=>!g.o).some(g=>rows.includes(g.e)));
+ const ex1=[...document.querySelectorAll('#lt tbody tr')],named=ex1.filter(tr=>tr.children[3].textContent!=='\u2013').length;
+ ex('name and score are filled only for guests who agreed to the extra (some, not all)',named>0&&named<ex1.length);
+ const W=R.WORDING();
+ ex('opt-in wording: optional, sender, one email, retention, withdrawal address, not needed for photo/prize, 16+',/Optional/.test(W)&&/Alpina Demo AG/.test(W)&&/one follow-up email/.test(W)&&/30 days/.test(W)&&/privacy@alpina-demo\.example/.test(W)&&/not needed for my photo or the prize/.test(W)&&/16 or older/.test(W));
+ const langs={};['de','fr','it','en'].forEach(l=>{R.setLang(l);langs[l]=R.WORDING()});
+ ex('four distinct wording versions that all keep sender, 30 days and the withdrawal address',new Set(Object.values(langs)).size===4&&Object.values(langs).every(w=>/Alpina Demo AG/.test(w)&&/30/.test(w)&&/privacy@alpina-demo\.example/.test(w)&&/16/.test(w)));
+ ex('German is German',/Freiwillig/.test(langs.de)&&/widerrufen/.test(langs.de));
+ R.setLang('en');
+ ex('no pre-ticked box on this page',![...document.querySelectorAll('input[type=checkbox]')].some(c=>c.checked));
+ let lc=R.leadsCsv(),lr=lc.replace(/^\ufeff/,'').trim().split('\r\n');
+ ex('leads CSV: notice line, header, one line per consenting guest, nobody else',lr.length===R.opt.length+2&&R.all.filter(g=>!g.o).every(g=>!lc.includes(g.e))&&R.opt.every(e=>lc.includes(e)));
+ ex('leads CSV notice: controller, delete by date, withdrawals cannot reach downloaded files',/controller/.test(lr[0])&&/2026-07-13/.test(lr[0])&&/Withdrawals cannot reach files/.test(lr[0]));
+ ex('leads CSV default columns: email, wording, consent version id, event id, tick time, and no name or score',/^"Email","Consent wording shown","Consent version id","Event id","Ticked contact box at","Data"$/.test(lr[1])&&!/Name|Score/.test(lr[1])&&R.all.filter(g=>g.o).every(g=>!lc.includes(g.n)));
+ $('xg').checked=true;$('xg').onchange();lc=R.leadsCsv();lr=lc.replace(/^\ufeff/,'').trim().split('\r\n');
+ ex('optional columns are marked "only if guest agreed" and empty for guests who did not agree',/Name \(only if guest agreed\)","Score \(only if guest agreed\)"/.test(lr[1])&&lr.slice(2).some(l=>/,"","",/.test(l))&&lr.slice(2).some(l=>!/,"","",/.test(l)));
+ $('xg').checked=false;$('xg').onchange();
  ex('CSV starts with a UTF-8 mark and marks sample data',lc.charCodeAt(0)===0xFEFF&&/SAMPLE DATA/.test(lc)&&/SAMPLE DATA/.test(R.resultsCsv()));
  ex('results CSV has funnel, average score and every hour',/Funnel,"?Started a game/.test(R.resultsCsv().replace(/"/g,''))||/"Funnel","Started a game"/.test(R.resultsCsv()));
  ex('results CSV has one line per hour',R.HOURS.every(h=>R.resultsCsv().includes(String(h).padStart(2,'0')+':00')));
  let dl=[],blobs=0;const _ac=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){dl.push(this.download);};const _cu=URL.createObjectURL;URL.createObjectURL=function(b){blobs++;return _cu.call(URL,b)};
  $('ex1').click();$('ex2').click();HTMLAnchorElement.prototype.click=_ac;URL.createObjectURL=_cu;
  ex('both buttons make a local file with a sample-labelled name',dl.length===2&&/results-sample/.test(dl[0])&&/optin-leads-sample/.test(dl[1])&&blobs===2);
+ ex('export log line names the file and row count',/optin-leads-sample/.test($('log').textContent)&&/\d+ rows/.test($('log').textContent)&&/this device only/.test($('log').textContent));
  ex('spreadsheet formulas in names are neutralised (real export code)',R.cell('=HYPERLINK("x")')==='"\'=HYPERLINK(""x"")"'&&R.cell('+1')==="\"'+1\""&&R.cell('Anna')==='"Anna"');
  ex('no network request, no third party, no camera, no photos',nets===0&&performance.getEntriesByType('resource').every(e=>new URL(e.name).origin===location.origin)&&!document.querySelector('img,video'));
  const ov=document.documentElement.scrollWidth<=innerWidth+1;ex('no sideways page scroll',ov);
