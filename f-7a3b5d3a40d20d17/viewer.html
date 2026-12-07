@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><!-- v8 capsule -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -250,6 +250,20 @@ $('savecard').onclick=async()=>{const b=$('savecard');b.disabled=true;try{
  const a=document.createElement('a');a.download='flash-keepsake.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();window.__keepsake=a.href.length;if(q.get('keepsake')==='show'){document.body.innerHTML='<img style="max-width:100vw;max-height:100vh;border-radius:0" src="'+a.href+'">'}
  b.textContent=VL==='de'?'Gespeichert':'Saved';setTimeout(()=>{b.textContent=VL==='de'?'Als Bild speichern':'Save as picture';b.disabled=false},1500)}catch(e){b.disabled=false;window.__keepsakeErr=String(e)}};
 if(q.get('keepsake'))setTimeout(()=>{$('savecard').click()},600);
+
+/* v8 time capsule: the note lives only in this phone's browser; it arrives in the link fragment and never reaches a server */
+(function(){const dec=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));const DE=VL==='de';
+ const X={t:DE?'Zeitkapsel':'Time capsule',saved:DE?'Gespeichert. Ihre Notiz öffnet sich an Tag 14 und bleibt nur auf diesem Handy.':'Saved. Your note opens on day 14 and stays on this phone only.',wait:DE?'Ihre Zeitkapsel öffnet sich am ':'Your time capsule opens on ',open:DE?'Eine Notiz von Ihnen an Sie selbst:':'A note from you to you:',del:DE?'Notiz löschen':'Delete this note',smp:DE?'Beispieldaten':'Sample data'};
+ let c=null;try{c=JSON.parse(localStorage.getItem('fc_cap')||'null')}catch(e){}
+ if(h.get('cap')&&h.get('open')){try{c={m:dec(h.get('cap')).slice(0,140),o:+h.get('open')||0};localStorage.setItem('fc_cap',JSON.stringify(c));history.replaceState(null,'',location.pathname+location.search);c.fresh=true}catch(e){}}
+ const cd=q.get('capdemo');if(cd){c={m:'Dear me, remember this day.',o:cd==='open'?Date.now()-1000:Date.now()+14*864e5,demo:true}}
+ if(!c||!c.m)return;
+ const d=document.createElement('div');d.id='capsule';d.style.cssText='margin:12px auto;max-width:420px;border:1px solid #D8D3E6;border-radius:14px;padding:14px 16px;font:500 16px Inter,Arial,sans-serif;background:#FFF8E1;color:#1d1a24';
+ const b=document.createElement('b');b.textContent=X.t;d.appendChild(b);const p=document.createElement('p');p.style.margin='6px 0';
+ if(Date.now()>=c.o){const l=document.createElement('div');l.textContent=X.open;const m=document.createElement('div');m.style.cssText='font-size:20px;margin:6px 0';m.textContent=c.m;p.append(l,m)}else{p.textContent=c.fresh?X.saved:X.wait+new Date(c.o).toLocaleDateString(DE?'de-CH':'en-GB')}
+ d.appendChild(p);if(c.demo){const s=document.createElement('small');s.textContent=X.smp;d.appendChild(s)}
+ const bt=document.createElement('button');bt.type='button';bt.textContent=X.del;bt.style.cssText='min-height:44px;margin-top:6px';bt.onclick=()=>{try{localStorage.removeItem('fc_cap')}catch(e){}d.remove()};d.appendChild(bt);
+ document.body.insertBefore(d,document.body.firstChild)})();
 </script>
 <div id="sdp">SAMPLE DATA</div></body>
 </html>
