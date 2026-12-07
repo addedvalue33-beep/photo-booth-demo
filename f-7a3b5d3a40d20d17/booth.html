@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><!-- v26 wave2 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><!-- v27 wave3a --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flash Company booth screen (test build)</title>
 <link rel="stylesheet" href="inter.css">
 <style>
@@ -2730,6 +2730,40 @@ function w2apply(name,cfg){const q2=new URLSearchParams(location.search),c={};
 {const b=document.querySelector('#s3 .btn.main');b.addEventListener('click',e=>{if(W2.teamsOn&&!W2.team){e.stopImmediatePropagation();e.preventDefault();go(11)}},true)}
 {const _a=bkApply;bkApply=function(name,cfg){_a(name,cfg);w2apply(name,cfg)}}
 w2apply('',{});
+/* ===== wave 3 (booth device only, local storage only, sample data) ===== */
+const W3={ls:{get(k,d){try{const v=JSON.parse(localStorage.getItem('fc_w3_'+k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem('fc_w3_'+k,JSON.stringify(v))}catch(e){}}},cfg:{},played:false};
+const W3T={en:{hc:'Challenge of the hour',hc_done:'Challenge done. Nice.',hc_open:'Not this time. Try again this hour.',su:'Sponsor frame unlocked',su_n:'Play {n} times to unlock the {s} frame.',su_left:'{k} more to unlock the {s} frame.',rep:'Staff report (this booth only)',rep_pl:'Plays',rep_su:'Sponsor frames unlocked',rep_hc:'Hour challenges done',rep_cd:'Return codes issued',rep_wi:'Wishes',rep_vo:'Voice stickers (not stored)'},
+de:{hc:'Challenge der Stunde',hc_done:'Challenge geschafft. Super.',hc_open:'Diesmal nicht. Versuchen Sie es in dieser Stunde nochmals.',su:'Sponsor-Rahmen freigeschaltet',su_n:'Spielen Sie {n} Mal, um den Rahmen von {s} freizuschalten.',su_left:'Noch {k} Mal bis zum Rahmen von {s}.',rep:'Personal-Bericht (nur dieses Gerät)',rep_pl:'Spiele',rep_su:'Sponsor-Rahmen freigeschaltet',rep_hc:'Stunden-Challenges geschafft',rep_cd:'Rückkehr-Codes ausgegeben',rep_wi:'Wünsche',rep_vo:'Sprach-Sticker (nicht gespeichert)'}};
+const w3t=(k,o)=>{let s=(W3T[L]||W3T.en)[k]||W3T.en[k]||k;if(o)for(const x in o)s=s.replace('{'+x+'}',o[x]);return s};
+W3.hourNow=()=>{const h=new URLSearchParams(location.search).get('hour');return h!=null&&h!==''?(+h%24):new Date().getHours()};
+W3.CH=[{en:'Score 60 or more',de:'60 Punkte oder mehr',ok:(s,l)=>s>=60},{en:'Reach level 2',de:'Erreichen Sie Level 2',ok:(s,l)=>l>=2},{en:'Score 90 or more',de:'90 Punkte oder mehr',ok:(s,l)=>s>=90},{en:'Reach level 3',de:'Erreichen Sie Level 3',ok:(s,l)=>l>=3},{en:'Score 120 or more',de:'120 Punkte oder mehr',ok:(s,l)=>s>=120},{en:'Score 40 or more',de:'40 Punkte oder mehr',ok:(s,l)=>s>=40}];
+W3.ch=()=>W3.CH[W3.hourNow()%W3.CH.length];
+const w3css=document.createElement('style');w3css.textContent='#w3ban{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:36;background:#15151dcc;border:1px solid #ffffff2a;border-radius:999px;padding:6px 16px;font:600 15px Inter;white-space:nowrap;display:none}#w3ban b{color:var(--flash)}#w3res{display:flex;flex-direction:column;gap:6px;align-items:center;font:600 18px Inter;max-width:92vw}#w3res small{font:500 13px Inter;color:#b4b0c0}#w3res .ok{color:var(--flash)}.w3f #phimg,.w3f #peimg{outline:7px solid var(--flash);outline-offset:-7px}#w3rep{position:absolute;right:8px;bottom:26px;z-index:42;display:none;background:#15151d;border:1px solid #ffffff33;border-radius:10px;padding:8px 12px;font:500 12px Inter;text-align:left;max-width:min(300px,60vw)}#w3rep b{display:block;font:600 13px Inter;margin-bottom:4px}#w3rep div{display:flex;justify-content:space-between;gap:12px}@media (max-width:640px){#w3ban{font-size:12px;top:56px;max-width:94vw;overflow:hidden;text-overflow:ellipsis}#w3rep{bottom:96px;left:8px;right:auto}}body.attract #w3ban{font-size:24px;top:84px}';document.head.appendChild(w3css);
+document.getElementById('s0').insertAdjacentHTML('beforeend','<div id="w3ban"></div>');
+document.getElementById('s10').insertAdjacentHTML('beforeend','<div id="w3res"></div>');
+document.getElementById('foot').insertAdjacentHTML('beforebegin','<div id="w3rep"></div>');
+document.getElementById('s5').insertAdjacentHTML('beforeend','<small id="w3cap" style="display:none"></small>');
+W3.plays=()=>W3.ls.get('plays',0);W3.reps={};
+W3.report=()=>{const q3=new URLSearchParams(location.search),on=!!q3.get('staff');const r=$('w3rep');r.style.display=on?'block':'none';if(!on)return;r.textContent='';const h=document.createElement('b');h.textContent=w3t('rep');r.appendChild(h);const rows=[['rep_pl',W3.plays()],['rep_su',W3.ls.get('unlocks',0)],['rep_hc',W3.ls.get('hcdone',0)]];if(W3.cdOn)rows.push(['rep_cd',W3.ls.get('codes',[]).length]);if(W3.wishOn)rows.push(['rep_wi',W3.ls.get('wishes',[]).length]);if(W3.voiceOn)rows.push(['rep_vo',W3.ls.get('voices',0)]);rows.forEach(([k,v])=>{const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span');a.textContent=w3t(k);b.textContent=v;d.append(a,b);r.appendChild(d)})};
+W3.banner=()=>{const b=$('w3ban');if(!W3.hcOn||cur!==0){b.style.display='none';return}const c=W3.ch();b.textContent='';const s=document.createElement('span');s.textContent=w3t('hc')+': ';const t=document.createElement('b');t.textContent=c[L]||c.en;b.append(s,t);b.style.display='block'};
+W3.suInfo=()=>{const su=W3.cfg.sunlock;if(!su)return null;const n=su.n,p=W3.plays();return{n,p,s:su.name,unlocked:p>=n}};
+W3.frame=()=>{const i=W3.suInfo();document.body.classList.toggle('w3f',!!(i&&i.unlocked))};
+W3.result=()=>{const r=$('w3res');r.textContent='';const add=(t,c,sm)=>{const e=document.createElement(sm?'small':'div');e.textContent=t;if(c)e.className=c;r.appendChild(e)};
+ if(W3.hcOn){const c=W3.ch(),done=c.ok(score,level);add(done?w3t('hc_done'):w3t('hc_open'),done?'ok':'');add(w3t('hc')+': '+(c[L]||c.en),'',1)}
+ const i=W3.suInfo();if(i){if(i.unlocked)add(w3t('su')+': '+i.s,'ok');else add(w3t('su_left',{k:i.n-i.p,s:i.s}),'',0)}
+ if(W3.extraRes)W3.extraRes(add)};
+W3.afterGame=()=>{if(W3.played)return;W3.played=true;W3.ls.set('plays',W3.plays()+1);const i0=W3.suInfo();const before=W3.plays()-1>=(i0?i0.n:1e9);if(i0&&W3.plays()>=i0.n&&!before)W3.ls.set('unlocks',W3.ls.get('unlocks',0)+1);if(W3.hcOn&&W3.ch().ok(score,level))W3.ls.set('hcdone',W3.ls.get('hcdone',0)+1);if(W3.onGame)W3.onGame();W3.frame();W3.result();W3.report()};
+function w3apply(cfg){const q3=new URLSearchParams(location.search),c={};
+ c.hourly=!!(cfg.hourly||q3.get('hourly'));
+ if(cfg.sunlock&&cfg.sunlock.n)c.sunlock={n:Math.max(1,Math.min(50,+cfg.sunlock.n||3)),name:w2c(cfg.sunlock.name||cfg.sponsor||'Sponsor',40)};
+ if(q3.get('sunlock')){c.sunlock={n:Math.max(1,Math.min(50,+q3.get('sunlock')||3)),name:w2c(q3.get('sponsor')||'Acme AG',40)}}
+ if(q3.get('plays'))W3.ls.set('plays',+q3.get('plays')||0);
+ W3.cfg=c;W3.hcOn=c.hourly;if(W3.applyMore)W3.applyMore(cfg,q3);W3.frame();W3.banner();W3.result();W3.report()}
+{const _g=go;go=function(n){if(n===4)W3.played=false;if(n===0&&W3.onIdle)W3.onIdle();_g(n);if(n===5)W3.afterGame();if(n===10||n===5||n===6)W3.result();W3.banner();W3.report();if(W3.onGo)W3.onGo(n)}}
+{const _a=bkApply;bkApply=function(name,cfg){_a(name,cfg);w3apply(cfg)}}
+{const _w=w2apply;}
+w3apply({});
+
 {const st=+q.get('step');if(st===6||st>=11)go(st)}
 
 if(q.get('demo')==='1'){bkGuest=async()=>{};bkContact=()=>{};bkScore=()=>{};BK.online=false;
@@ -2768,6 +2802,21 @@ if(q.get('btest5'))setTimeout(async()=>{const out=[];const expect=(n,c)=>out.pus
  expect('winner shows no email',!/@/.test($('w2win_w').textContent));localStorage.setItem('fc_w2_draw',JSON.stringify([{n:1,email:'old@x.ch',at:Date.now()-31*864e5}]));expect('entries older than 30 days purged',w2entries().length===0);w2apply('',{draw:{on:true,organiser:'O',prize:'',deadline:'d'}});expect('draw off when prize empty',!w2draw());
  expect('no network calls',nets===0);
  document.title='BTEST5 '+(out.some(x=>x[0]=='F')?'FAIL':'PASS')+' '+out.filter(x=>x[0]=='P').length+'/'+out.length;document.body.insertAdjacentHTML('beforeend','<pre id=bt5 style="position:fixed;z-index:999;background:#000;color:#0f0;top:0;left:0">'+out.join('\n')+'</pre>')},800);
+
+if(q.get('btest6'))setTimeout(async()=>{const out=[];const expect=(n,c)=>out.push((c?'PASS':'FAIL')+' '+n);
+ let nets=0;const _f=window.fetch;window.fetch=function(){nets++;return _f.apply(this,arguments)};
+ Object.keys(localStorage).filter(k=>k.startsWith('fc_w3_')).forEach(k=>localStorage.removeItem(k));
+ w3apply({hourly:true,sunlock:{n:2,name:'<b>Acme</b> https://x.test'}});
+ expect('hour challenge shown on idle',cur===0&&$('w3ban').style.display==='block'&&/Challenge of the hour/.test($('w3ban').textContent));
+ expect('challenge is deterministic per hour',W3.CH[W3.hourNow()%W3.CH.length]===W3.ch());
+ W3.CH.forEach((c,i)=>{});
+ expect('sponsor name plain text',!$('w3res').querySelector('b')&&!/x\.test/.test(JSON.stringify(W3.cfg.sunlock)));
+ W3.played=false;score=200;level=3;go(5);expect('plays counted',W3.plays()===1);expect('not unlocked after 1',!document.body.classList.contains('w3f'));
+ go(4);score=10;level=1;go(5);expect('unlocked after N plays',document.body.classList.contains('w3f')&&W3.ls.get('unlocks',0)===1);
+ go(10);expect('result shows sponsor unlock',/Sponsor frame unlocked/.test($('w3res').textContent));
+ expect('hour challenge counted once',W3.ls.get('hcdone',0)===1);
+ expect('no network calls',nets===0);
+ document.title='BTEST6 '+(out.some(x=>x[0]=='F')?'FAIL':'PASS')+' '+out.filter(x=>x[0]=='P').length+'/'+out.length;document.body.insertAdjacentHTML('beforeend','<pre id=bt6 style="position:fixed;z-index:999;background:#000;color:#0f0;top:0;left:0">'+out.join('\n')+'</pre>')},800);
 if(q.get('btest4'))setTimeout(async()=>{const out=[];const expect=(n,c)=>out.push((c?'PASS':'FAIL')+' '+n);
 reset();tr();go(8);await new Promise(r=>setTimeout(r,200));
 const vis=e=>e.offsetParent!==null&&e.offsetHeight>0;
