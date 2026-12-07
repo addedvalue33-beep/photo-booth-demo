@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><!-- v25 wave2 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flash Company booth screen (test build)</title>
 <link rel="stylesheet" href="inter.css">
 <style>
@@ -2674,6 +2674,64 @@ const fails=out.filter(l=>l[0]==='F');document.title='BTEST '+(fails.length?'FAI
 
 
 /* ?demo=1 : auto-play of the full booth flow for screen recording. No backend writes. &loop=0 runs once. */
+
+/* ===== wave 2 (booth device only, sample data, nothing leaves this browser) ===== */
+const W2T={en:{team_h:'Pick your team',team_s:'Your score counts for your team.',lb_h:'Team leaderboard',lb_smp:'Sample scores',pts:'pts',spon:'Presented by',spon_n:'No guest data is shared with sponsors.',draw_btn:'Enter the prize draw',draw_h:'Prize draw rules',draw_org:'Organiser',draw_prize:'Prize',draw_el:'Who can enter: people aged 18 or over, one entry per person. No purchase needed.',draw_dl:'Draw closes',draw_how:'How the winner is told: the winner is shown on this booth screen and collects the prize from staff at the stand.',draw_del:'Your email is used only for this draw. It is deleted from this booth right after the draw.',draw_tick:'I have read the rules and I am 18 or over.',draw_em:'Your email address',draw_go:'Enter the draw',draw_no:'No thanks',draw_done:'You are in.',draw_n:'Your entry number',draw_smp:'Sample prize. Nothing is sent to anyone.',st_h:'Staff: prize draw',st_n:'entries',st_run:'Hold 3 seconds to run the draw',st_win:'Winner',st_gone:'All contact details are deleted.',st_cl:'Close',st_none:'No entries yet.',wed_idle:'Celebrate with {c}. Smile. Play. Keep it.',wed_a1:'A photo. A game. A memory.',wed_thx:'Thank you for celebrating with {c}.',wed_thx2:'Enjoy the party.',wed_h:'You were part of the wedding of {c}.'},
+de:{team_h:'Wählen Sie Ihr Team',team_s:'Ihr Resultat zählt für Ihr Team.',lb_h:'Team-Rangliste',lb_smp:'Beispielwerte',pts:'Pkt.',spon:'Präsentiert von',spon_n:'Es werden keine Gästedaten an Sponsoren weitergegeben.',draw_btn:'Am Gewinnspiel teilnehmen',draw_h:'Teilnahmebedingungen',draw_org:'Veranstalter',draw_prize:'Preis',draw_el:'Wer teilnehmen kann: Personen ab 18 Jahren, eine Teilnahme pro Person. Kein Kauf nötig.',draw_dl:'Ziehung am',draw_how:'So erfahren Sie den Gewinn: Die Gewinnerin oder der Gewinner erscheint auf diesem Bildschirm und holt den Preis beim Personal am Stand ab.',draw_del:'Ihre E-Mail wird nur für dieses Gewinnspiel verwendet. Sie wird direkt nach der Ziehung von diesem Gerät gelöscht.',draw_tick:'Ich habe die Bedingungen gelesen und bin 18 oder älter.',draw_em:'Ihre E-Mail-Adresse',draw_go:'Teilnehmen',draw_no:'Nein danke',draw_done:'Sie sind dabei.',draw_n:'Ihre Teilnahmenummer',draw_smp:'Beispielpreis. Es wird nichts an jemanden gesendet.',st_h:'Personal: Gewinnspiel',st_n:'Teilnahmen',st_run:'3 Sekunden halten, um zu ziehen',st_win:'Gewinn',st_gone:'Alle Kontaktdaten sind gelöscht.',st_cl:'Schliessen',st_none:'Noch keine Teilnahmen.',wed_idle:'Feiern Sie mit {c}. Lächeln. Spielen. Behalten.',wed_a1:'Ein Foto. Ein Spiel. Eine Erinnerung.',wed_thx:'Danke, dass Sie mit {c} feiern.',wed_thx2:'Geniessen Sie das Fest.',wed_h:'Sie waren bei der Hochzeit von {c} dabei.'}};
+const w2t=k=>(W2T[L]||W2T.en)[k]||W2T.en[k];
+const W2={cfg:{},team:null,teamsOn:false,names:[],ls:{get(k,d){try{return JSON.parse(localStorage.getItem('fc_w2_'+k))||d}catch(e){return d}},set(k,v){try{localStorage.setItem('fc_w2_'+k,JSON.stringify(v))}catch(e){}}}};
+const w2c=(s,n)=>String(s==null?'':s).replace(/https?:\/\/\S+/gi,'').replace(/[<>]/g,'').trim().slice(0,n);
+/* s11 team pick, s12 prize draw */
+document.getElementById('s10').insertAdjacentHTML('afterend','<section class="scr" id="s11"><h1 id="w2th"></h1><p class="sub" id="w2ts"></p><div class="row" id="w2teams"></div></section><section class="scr" id="s12"><div class="consent" id="w2rules"></div><label class="tick" id="w2tickrow"><input type="checkbox" id="w2tick"><span id="w2tickt"></span></label><input id="w2em" type="email" inputmode="email" autocomplete="off" placeholder="name@example.com" aria-label="email" style="min-height:64px;width:min(80vw,560px);font:600 24px Inter;border-radius:12px;border:2px solid #fff;background:#15151d;color:#fff;padding:0 20px"><div class="row"><button class="btn main" id="w2enter" type="button" disabled></button><button class="btn main" id="w2no" type="button"></button></div><p class="sub" id="w2done" style="display:none"></p></section>');
+S.push($('s11'),$('s12'));
+document.getElementById('foot').insertAdjacentHTML('beforebegin','<div id="spon" style="display:none"><b id="spon_t"></b><small id="spon_n"></small></div><div id="lb" style="display:none"><h3 id="lb_h"></h3><ol id="lb_l"></ol><small id="lb_s"></small></div><div id="stf" style="display:none"><b id="stf_h"></b> <span id="stf_n"></span> <button class="btn hold" id="stf_run" type="button"><i id="stf_bar"></i><span id="stf_rt"></span></button></div><div id="w2win" role="dialog" aria-modal="true" style="display:none"><div><h2 id="w2win_h"></h2><p id="w2win_w"></p><p id="w2win_g"></p><button class="btn main" id="w2win_c" type="button"></button></div></div>');
+document.getElementById('s6').insertAdjacentHTML('beforeend','<button class="btn" id="drawbtn" type="button" style="display:none"></button>');
+const w2css=document.createElement('style');w2css.textContent='#lb{position:absolute;right:3vw;top:84px;width:min(300px,40vw);background:#15151dcc;border:1px solid #ffffff2a;border-radius:16px;padding:12px 16px;z-index:30;display:none}#lb h3{font:600 17px Inter;margin:0 0 6px}#lb ol{margin:0;padding:0;list-style:none;counter-reset:r}#lb li{display:flex;justify-content:space-between;gap:10px;font:600 17px Inter;padding:4px 0;border-bottom:1px solid #ffffff14}#lb li b{color:var(--flash)}#lb small{font:500 12px Inter;color:#b4b0c0}#lb li.me{color:var(--flash)}'+
+'#spon{position:absolute;left:0;right:0;bottom:46px;text-align:center;font:600 16px Inter;color:#e8e5f0;z-index:39}#spon small{display:block;font:500 12px Inter;color:#b4b0c0}'+
+'#w2teams .btn{min-width:200px;min-height:88px;font-size:28px}#w2rules h3{font:600 15px Inter;color:var(--flash);margin:8px 0 2px}#w2rules p{font-size:18px;line-height:1.35;margin:3px 0}'+
+'#stf{position:absolute;left:8px;bottom:26px;z-index:42;font:600 13px Inter;background:#15151d;border:1px solid #ffffff33;border-radius:10px;padding:6px 10px}#stf .btn{min-height:44px;font-size:14px;padding:0 14px;display:inline-block}'+
+'#w2win{position:fixed;inset:0;background:#000e;z-index:95;display:none;align-items:center;justify-content:center;text-align:center}#w2win h2{font:600 40px Fraunces,serif}#w2win p{font-size:26px;margin:10px 0}'+
+'body.attract #lb{top:120px;width:380px}body.attract #lb li{font-size:24px}body.attract #spon{font-size:22px;bottom:50px}body.wedding h1{font-family:Fraunces,serif}'+
+'@media (max-width:640px){#lb{position:absolute;left:50%;transform:translateX(-50%);right:auto;top:auto;bottom:110px;width:min(92vw,360px);margin:0}body.lbhide #lb{display:none!important}#w2rules h2{font-size:22px;margin:0}#w2rules p{font-size:13px;line-height:1.3;margin:2px 0}#w2rules h3{font-size:12px;margin:5px 0 0}#s12{padding-bottom:70px;gap:8px}#w2em{min-height:48px!important;font-size:18px!important}#w2tickt{font-size:14px}#spon{bottom:56px;font-size:13px}#spon small{font-size:11px}#stf{bottom:60px}#w2teams .btn{min-width:46vw}}';document.head.appendChild(w2css);
+const W2SEED={'Team Alpine':412,'Team Lake':377,'Team Peak':341};
+function w2scores(){const s=W2.ls.get('teams',null);if(s)return s;const d={};W2.names.forEach(n=>d[n]=W2SEED[n]||(300+Math.floor(Math.random()*90)));return d}
+function w2render(){const on=W2.teamsOn;const lb=$('lb');document.body.classList.toggle('lbhide',cur!==6);lb.style.display=(on&&(cur===0||cur===6||cur===5))?'block':'none';if(!on)return;const sc=w2scores(),arr=W2.names.map(n=>[n,sc[n]||0]).sort((a,b)=>b[1]-a[1]);$('lb_h').textContent=w2t('lb_h');$('lb_s').textContent=w2t('lb_smp');const l=$('lb_l');l.textContent='';arr.forEach(([n,v],i)=>{const li=document.createElement('li');if(n===W2.team)li.className='me';const a=document.createElement('span');a.textContent=(i+1)+'. '+n;const b=document.createElement('b');b.textContent=v+' '+w2t('pts');li.append(a,b);l.appendChild(li)})}
+function w2team(){const b=$('w2teams');b.textContent='';$('w2th').textContent=w2t('team_h');$('w2ts').textContent=w2t('team_s');W2.names.forEach(n=>{const x=document.createElement('button');x.type='button';x.className='btn main';x.textContent=n;x.onclick=()=>{W2.team=n;W2.counted=false;go(4)};b.appendChild(x)})}
+function w2draw(){const d=W2.cfg.draw;return d&&d.on}
+function w2entries(){return W2.ls.get('draw',[])}
+function w2drawUi(){const d=W2.cfg.draw||{};const r=$('w2rules');r.textContent='';const h=document.createElement('h2');h.textContent=w2t('draw_h');r.appendChild(h);[[w2t('draw_org'),d.organiser],[w2t('draw_prize'),d.prize],[w2t('draw_dl'),d.deadline]].forEach(([k,v])=>{const e=document.createElement('h3');e.textContent=k;const p=document.createElement('p');p.textContent=v||'';r.append(e,p)});[w2t('draw_el'),w2t('draw_how'),w2t('draw_del'),w2t('draw_smp')].forEach(t=>{const p=document.createElement('p');p.textContent=t;r.appendChild(p)});$('w2tickt').textContent=w2t('draw_tick');$('w2enter').textContent=w2t('draw_go');$('w2no').textContent=w2t('draw_no');$('drawbtn').textContent=w2t('draw_btn');$('w2em').placeholder=w2t('draw_em');$('stf_h').textContent=w2t('st_h');$('stf_rt').textContent=w2t('st_run');w2staff()}
+const w2ok=()=>{$('w2enter').disabled=!($('w2tick').checked&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('w2em').value.trim())&&!u16)};
+$('w2tick').onchange=w2ok;$('w2em').oninput=w2ok;
+$('drawbtn').onclick=()=>{if(u16)return;$('w2tick').checked=false;$('w2em').value='';$('w2enter').style.display='';$('w2no').style.display='';$('w2tickrow').style.display='';$('w2em').style.display='';$('w2rules').style.display='';$('w2done').style.display='none';w2ok();go(12)};
+$('w2no').onclick=()=>go(6);
+$('w2enter').onclick=()=>{if(u16||$('w2enter').disabled)return;const e=w2entries(),n=e.length+1;e.push({n,email:$('w2em').value.trim(),at:Date.now()});W2.ls.set('draw',e);['w2rules','w2tickrow','w2em','w2enter','w2no'].forEach(i=>$(i).style.display='none');const d=$('w2done');d.style.display='';d.textContent=w2t('draw_done')+' '+w2t('draw_n')+': #'+n;w2staff();setTimeout(()=>{if(cur===12)go(0)},4000)};
+function w2staff(){const on=!!new URLSearchParams(location.search).get('staff')&&w2draw();$('stf').style.display=on?'block':'none';if(on)$('stf_n').textContent=w2entries().length+' '+w2t('st_n')}
+function w2mask(m){const [a,b]=m.split('@');return a.slice(0,1)+'***@'+b.slice(0,1)+'***'+b.slice(b.lastIndexOf('.'))}
+function w2run(){const e=w2entries();const win=$('w2win');$('w2win_h').textContent=w2t('st_h');if(!e.length){$('w2win_w').textContent=w2t('st_none');$('w2win_g').textContent=''}else{const i=crypto.getRandomValues(new Uint32Array(1))[0]%e.length,w=e[i];$('w2win_w').textContent=w2t('st_win')+': #'+w.n+' ('+w2mask(w.email)+')';W2.ls.set('draw',[]);$('w2win_g').textContent=w2t('st_gone')}$('w2win_c').textContent=w2t('st_cl');win.style.display='flex';w2staff()}
+$('w2win_c').onclick=()=>{$('w2win').style.display='none'};
+{let t=null,t0=0;const b=$('stf_run'),bar=$('stf_bar');const stop=()=>{clearInterval(t);t=null;bar.style.width='0'};const st=()=>{if(t)return;t0=Date.now();t=setInterval(()=>{const p=Math.min(1,(Date.now()-t0)/3000);bar.style.width=(p*100)+'%';if(p>=1){stop();w2run()}},50)};b.addEventListener('pointerdown',st);['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,stop))}
+function w2sponsor(){const s=W2.cfg.sponsor;const el=$('spon');if(!s){el.style.display='none';return}el.style.display='block';$('spon_t').textContent=w2t('spon')+' '+s+(W2.cfg.sponsor_line?' · '+W2.cfg.sponsor_line:'');$('spon_n').textContent=w2t('spon_n')}
+function w2wedding(){const on=W2.cfg.mode==='wedding';document.body.classList.toggle('wedding',on);if(!on)return;const c=W2.cfg.couple||'';['en','de'].forEach(k=>{const d=W2T[k],T0=T[k];T0.idle=d.wed_idle.replace('{c}',c);T0.a1=d.wed_a1;T0.thx=d.wed_thx.replace('{c}',c);T0.thx2=d.wed_thx2;T0.h=d.wed_h.replace('{c}',c)});if(!W2.cfg.accent_set)document.documentElement.style.setProperty('--flash','#E8C07A')}
+function w2card(){['en','de'].forEach(k=>{if(W2.cfg.card_title)T[k].h=W2.cfg.card_title;if(W2.cfg.card_line){T[k].p=W2.cfg.card_line;T[k].psc=W2.cfg.card_line}})}
+function w2apply(name,cfg){const q2=new URLSearchParams(location.search),c={};
+ if(cfg.teams){c.teams=Array.isArray(cfg.teams)?cfg.teams.map(x=>w2c(x,24)).filter(Boolean).slice(0,4):['Team Alpine','Team Lake','Team Peak']}
+ if(cfg.sponsor)c.sponsor=w2c(cfg.sponsor,40);if(cfg.sponsor_line)c.sponsor_line=w2c(cfg.sponsor_line,60);
+ if(cfg.mode==='wedding')c.mode='wedding';if(cfg.couple)c.couple=w2c(cfg.couple,40);
+ if(cfg.card_title)c.card_title=w2c(cfg.card_title,60);if(cfg.card_line)c.card_line=w2c(cfg.card_line,140);
+ if(cfg.draw&&cfg.draw.on)c.draw={on:true,organiser:w2c(cfg.draw.organiser,60),prize:w2c(cfg.draw.prize,80),deadline:w2c(cfg.draw.deadline,40)};
+ c.accent_set=!!(cfg.accent&&cfg.accent!=='#FFD23F');
+ if(q2.get('teams'))c.teams=['Team Alpine','Team Lake','Team Peak'];
+ if(q2.get('sponsor'))c.sponsor=w2c(q2.get('sponsor'),40),c.sponsor_line=w2c(q2.get('sline')||'',60);
+ if(q2.get('wedding')){c.mode='wedding';c.couple=w2c(q2.get('wedding')==='1'?'Anna & Ben':q2.get('wedding'),40)}
+ if(q2.get('cardtext')){c.card_title='Thank you for visiting our stand.';c.card_line='Your card is on your phone. Show it at the stand for a surprise.'}
+ if(q2.get('draw'))c.draw={on:true,organiser:'Swiss Star (sample organiser)',prize:'Sample prize: a coffee voucher',deadline:'Sample date: 31 Dec 2026'};
+ W2.cfg=c;W2.names=c.teams||[];W2.teamsOn=W2.names.length>0;w2wedding();w2card();w2team();w2drawUi();w2sponsor();w2render();tr()}
+{const _g=go;go=function(n){if(n===0)W2.team=null;_g(n);if(n===5&&W2.teamsOn&&W2.team&&!W2.counted){W2.counted=true;const s=w2scores();s[W2.team]=(s[W2.team]||0)+(+score||0);W2.ls.set('teams',s)}$('drawbtn').style.display=(n===6&&w2draw()&&!u16)?'':'none';w2render();w2staff()}}
+{const b=document.querySelector('#s3 .btn.main');b.addEventListener('click',e=>{if(W2.teamsOn&&!W2.team){e.stopImmediatePropagation();e.preventDefault();go(11)}},true)}
+{const _a=bkApply;bkApply=function(name,cfg){_a(name,cfg);w2apply(name,cfg)}}
+w2apply('',{});
+{const st=+q.get('step');if(st===6||st>=11)go(st)}
+
 if(q.get('demo')==='1'){bkGuest=async()=>{};bkContact=()=>{};bkScore=()=>{};BK.online=false;
  const sl=ms=>new Promise(r=>setTimeout(r,ms));
  const tapFx=el=>{const r=el.getBoundingClientRect(),d=document.createElement('div');d.style.cssText='position:fixed;z-index:200;pointer-events:none;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:4px solid #fff;left:'+(r.left+r.width/2)+'px;top:'+(r.top+r.height/2)+'px';document.body.appendChild(d);d.animate([{transform:'scale(.4)',opacity:1},{transform:'scale(1.8)',opacity:0}],{duration:600,easing:'ease-out'}).onfinish=()=>d.remove()};
@@ -2689,6 +2747,27 @@ if(q.get('demo')==='1'){bkGuest=async()=>{};bkContact=()=>{};bkScore=()=>{};BK.o
   await sl(1500);if(cur!==5)go(5);await sl(2500);
   await tap($('phone'));await sl(7000);closePE(true);go(6);await sl(4500)}while(q.get('loop')!=='0')}
  setTimeout(demoRun,1200)}
+
+if(q.get('btest5'))setTimeout(async()=>{const out=[];const expect=(n,c)=>out.push((c?'PASS':'FAIL')+' '+n);
+ let nets=0;const _f=window.fetch;window.fetch=function(){nets++;return _f.apply(this,arguments)};
+ localStorage.removeItem('fc_w2_draw');localStorage.removeItem('fc_w2_teams');
+ w2apply('',{teams:['A<b>x</b>','B'],sponsor:'<img src=x onerror=alert(1)>Acme https://evil.test',sponsor_line:'Hi',mode:'wedding',couple:'Zoe & Max',card_title:'Card T',card_line:'Card L',draw:{on:true,organiser:'Org',prize:'Pz',deadline:'1 Jan'}});
+ expect('sponsor is plain text',!$('spon_t').querySelector('img')&&!/evil\.test/.test($('spon_t').textContent)&&/Presented by/.test($('spon_t').textContent));
+ expect('team names plain text',!$('w2teams').querySelector('b')&&W2.names.length===2);
+ expect('wedding preset applied',/Zoe & Max/.test(T.en.thx)&&document.body.classList.contains('wedding'));
+ expect('card text override',T.en.h==='Card T'&&T.en.p==='Card L');
+ expect('rules shown with organiser, prize, 18+',/Org/.test($('w2rules').textContent)&&/Pz/.test($('w2rules').textContent)&&/18/.test($('w2rules').textContent));
+ u16=true;go(6);expect('u16: no draw button',$('drawbtn').style.display==='none');
+ $('w2tick').checked=true;$('w2em').value='a@b.ch';w2ok();expect('u16: entry disabled',$('w2enter').disabled);
+ u16=false;go(6);expect('adult: draw button',$('drawbtn').style.display!=='none');
+ $('drawbtn').click();expect('rules screen',cur===12&&$('w2enter').disabled);
+ $('w2em').value='a@b.ch';w2ok();expect('needs tick',$('w2enter').disabled);
+ $('w2tick').checked=true;w2ok();$('w2enter').click();expect('entry stored locally',w2entries().length===1);
+ W2.team='B';W2.counted=false;score=50;go(5);const sc=w2scores();expect('team score added',sc.B>=50);
+ w2run();expect('draw wipes contact data',w2entries().length===0&&localStorage.getItem('fc_w2_draw')==='[]'&&/deleted/.test($('w2win_g').textContent));
+ expect('winner masked',!/a@b\.ch/.test($('w2win_w').textContent));
+ expect('no network calls',nets===0);
+ document.title='BTEST5 '+(out.some(x=>x[0]=='F')?'FAIL':'PASS')+' '+out.filter(x=>x[0]=='P').length+'/'+out.length;document.body.insertAdjacentHTML('beforeend','<pre id=bt5 style="position:fixed;z-index:999;background:#000;color:#0f0;top:0;left:0">'+out.join('\n')+'</pre>')},800);
 if(q.get('btest4'))setTimeout(async()=>{const out=[];const expect=(n,c)=>out.push((c?'PASS':'FAIL')+' '+n);
 reset();tr();go(8);await new Promise(r=>setTimeout(r,200));
 const vis=e=>e.offsetParent!==null&&e.offsetHeight>0;
