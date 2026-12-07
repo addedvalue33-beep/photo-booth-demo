@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><!-- v27 wave3a --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><!-- v28 wave3b --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flash Company booth screen (test build)</title>
 <link rel="stylesheet" href="inter.css">
 <style>
@@ -2764,6 +2764,31 @@ function w3apply(cfg){const q3=new URLSearchParams(location.search),c={};
 {const _w=w2apply;}
 w3apply({});
 
+/* --- wave 3b: team mission wall (extends teams), booth streak --- */
+W3.hook=(k,f)=>{const o=W3[k];W3[k]=function(){if(o)o.apply(W3,arguments);return f.apply(W3,arguments)}};
+Object.assign(W3T.en,{ms:'Team mission',ms_t:'Reach {g} points together',ms_done:'Mission complete. Well done, all teams.',ms_smp:'Sample scores',cd_t:'Your return code',cd_h:'Come back to this booth, enter it and unlock streak level {n}.',cd_btn:'Back again? Enter your return code',cd_in:'Return code',cd_go:'Unlock',cd_x:'Cancel',cd_ok:'Streak level {n} unlocked. You get 3 extra seconds.',cd_bad:'Code not found or older than 7 days.',cd_lv:'Streak level'});
+Object.assign(W3T.de,{ms:'Team-Mission',ms_t:'Erreicht gemeinsam {g} Punkte',ms_done:'Mission geschafft. Bravo an alle Teams.',ms_smp:'Beispielwerte',cd_t:'Ihr Rückkehr-Code',cd_h:'Kommen Sie zu diesem Stand zurück, geben Sie ihn ein und schalten Sie Streak-Level {n} frei.',cd_btn:'Wieder da? Rückkehr-Code eingeben',cd_in:'Rückkehr-Code',cd_go:'Freischalten',cd_x:'Abbrechen',cd_ok:'Streak-Level {n} freigeschaltet. Sie erhalten 3 Extrasekunden.',cd_bad:'Code nicht gefunden oder älter als 7 Tage.',cd_lv:'Streak-Level'});
+Object.assign(W3,{streak:1,mission:null});
+{const _wa=w2apply;w2apply=function(n,c){const q3=new URLSearchParams(location.search);c=Object.assign({},c);let m=null;if(c.mission&&c.mission.goal)m={goal:Math.max(100,Math.min(99999,+c.mission.goal||1500))};if(q3.get('mission'))m={goal:1500};if(m){if(!c.teams)c.teams=true}W3.mission=m;_wa(n,c)}}
+{const _r=w2render;w2render=function(){_r();const lb=$('lb'),old=$('w3ms');if(old)old.remove();if(!W2.teamsOn||!W3.mission)return;const sc=w2scores(),tot=W2.names.reduce((a,n)=>a+(sc[n]||0),0),g=W3.mission.goal,p=Math.min(100,Math.round(tot/g*100));const d=document.createElement('div');d.id='w3ms';const h=document.createElement('b');h.textContent=w3t('ms')+': '+w3t('ms_t',{g});const bar=document.createElement('div');bar.className='w3bar';const f=document.createElement('i');f.style.width=p+'%';bar.appendChild(f);const t=document.createElement('small');t.textContent=(tot>=g?w3t('ms_done'):tot+' / '+g+' ('+p+'%)');d.append(h,bar,t);lb.appendChild(d)}}
+const w3css2=document.createElement('style');w3css2.textContent='#w3ms{margin-top:8px}#w3ms b{font:600 14px Inter;display:block;margin-bottom:4px}.w3bar{height:12px;border-radius:6px;background:#ffffff22;overflow:hidden}.w3bar i{display:block;height:100%;background:var(--flash)}#w3cdb{background:none;border:0;color:#d8d4e4;font:600 16px Inter;text-decoration:underline;min-height:44px;cursor:pointer}#w3cd{position:fixed;inset:0;background:#000d;z-index:96;display:none;align-items:center;justify-content:center}#w3cd>div{background:#15151d;border:1px solid #ffffff33;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;align-items:center;max-width:92vw}#w3cdi{min-height:60px;width:min(80vw,300px);font:600 28px Inter;letter-spacing:6px;text-align:center;text-transform:uppercase;border-radius:12px;border:2px solid #fff;background:#0e0e14;color:#fff}#w3cdm{font:500 15px Inter;min-height:20px}.w3code{font:700 34px Inter;letter-spacing:6px;color:var(--flash)}';document.head.appendChild(w3css2);
+document.getElementById('s0').insertAdjacentHTML('beforeend','<button id="w3cdb" type="button" style="display:none"></button>');
+document.body.insertAdjacentHTML('beforeend','<div id="w3cd" role="dialog" aria-modal="true"><div><b id="w3cdh"></b><input id="w3cdi" maxlength="4" autocomplete="off" aria-label="return code"><div id="w3cdm" aria-live="polite"></div><div class="row"><button class="btn main" id="w3cdg" type="button"></button><button class="btn" id="w3cdx" type="button"></button></div></div></div>');
+W3.AL='ABCDEFGHJKMNPQRSTUVWXYZ23456789';W3.code=()=>{const a=crypto.getRandomValues(new Uint8Array(4));return[...a].map(x=>W3.AL[x%W3.AL.length]).join('')};
+W3.cdUi=()=>{$('w3cdb').textContent=w3t('cd_btn');$('w3cdb').style.display=(W3.cdOn&&cur===0)?'':'none';$('w3cdh').textContent=w3t('cd_in');$('w3cdg').textContent=w3t('cd_go');$('w3cdx').textContent=w3t('cd_x')};
+$('w3cdb').onclick=()=>{$('w3cdi').value='';$('w3cdm').textContent='';$('w3cd').style.display='flex';$('w3cdi').focus()};
+$('w3cdx').onclick=()=>{$('w3cd').style.display='none'};
+$('w3cdg').onclick=()=>{const v=$('w3cdi').value.trim().toUpperCase(),cs=W3.ls.get('codes',[]),i=cs.findIndex(x=>x.code===v&&Date.now()-x.at<7*864e5);if(v.length!==4||i<0){$('w3cdm').textContent=w3t('cd_bad');return}const rec=cs.splice(i,1)[0];W3.ls.set('codes',cs);W3.streak=rec.lvl+1;$('w3cdm').textContent=w3t('cd_ok',{n:W3.streak});W3.ls.set('used',W3.ls.get('used',0)+1);setTimeout(()=>{$('w3cd').style.display='none';W3.cdUi();W3.banner()},1400)};
+W3.hook('applyMore',(cfg,q3)=>{W3.cdOn=!!(cfg.streak||q3.get('streak'));W3.cdUi();if(q3.get('code')){W3.ls.set('codes',[{code:'K7QM',lvl:1,at:Date.now()}])}});
+W3.hook('extraRes',add=>{if(!W3.cdOn)return;if(W3.lastCode){add(w3t('cd_lv')+' '+W3.lastLvl,'ok');const e=document.createElement('div');e.className='w3code';e.textContent=W3.lastCode;$('w3res').appendChild(e);add(w3t('cd_t')+'. '+w3t('cd_h',{n:W3.lastLvl+1}),'',1)}});
+W3.hook('onGame',()=>{if(!W3.cdOn)return;const lvl=W3.streak;W3.lastLvl=lvl;W3.lastCode=W3.code();const cs=W3.ls.get('codes',[]).filter(x=>Date.now()-x.at<7*864e5);cs.push({code:W3.lastCode,lvl,at:Date.now()});W3.ls.set('codes',cs.slice(-200));W3.streak=1});
+W3.hook('onGo',n=>{W3.cdUi();if(n===4){W3.base=W3.base||(BK.gameSeconds||20);BK.gameSeconds=W3.base+(W3.cdOn?3*(W3.streak-1):0)}});
+W3.hook('banner',()=>{});
+{const _b=W3.banner;W3.banner=function(){_b();const b=$('w3ban');if(W3.cdOn&&W3.streak>1&&cur===0){b.textContent=w3t('cd_lv')+' '+W3.streak+' ✓';b.style.display='block'}}}
+w3apply({});w2render();
+if(q.get('opencode')){setTimeout(()=>$('w3cdb').click(),200)}
+if(q.get('fakegame')){W3.played=false;score=128;level=2;W3.afterGame()}
+
 {const st=+q.get('step');if(st===6||st>=11)go(st)}
 
 if(q.get('demo')==='1'){bkGuest=async()=>{};bkContact=()=>{};bkScore=()=>{};BK.online=false;
@@ -2817,6 +2842,24 @@ if(q.get('btest6'))setTimeout(async()=>{const out=[];const expect=(n,c)=>out.pus
  expect('hour challenge counted once',W3.ls.get('hcdone',0)===1);
  expect('no network calls',nets===0);
  document.title='BTEST6 '+(out.some(x=>x[0]=='F')?'FAIL':'PASS')+' '+out.filter(x=>x[0]=='P').length+'/'+out.length;document.body.insertAdjacentHTML('beforeend','<pre id=bt6 style="position:fixed;z-index:999;background:#000;color:#0f0;top:0;left:0">'+out.join('\n')+'</pre>')},800);
+
+if(q.get('btest7'))setTimeout(async()=>{const out=[];const expect=(n,c)=>out.push((c?'PASS':'FAIL')+' '+n);
+ let nets=0;const _f=window.fetch;window.fetch=function(){nets++;return _f.apply(this,arguments)};
+ Object.keys(localStorage).filter(k=>/^fc_(w2|w3)_/.test(k)).forEach(k=>localStorage.removeItem(k));
+ w2apply('',{mission:{goal:1500}});
+ expect('mission implies teams',W2.teamsOn&&!!$('w3ms'));
+ expect('mission progress shown',/1130 \/ 1500/.test($('w3ms').textContent));
+ W2.ls.set('teams',{'Team Alpine':900,'Team Lake':400,'Team Peak':300});w2render();expect('mission complete message',/Mission complete/.test($('w3ms').textContent));
+ w3apply({streak:true});W3.streak=1;
+ W3.played=false;score=50;level=1;go(5);const c1=W3.lastCode;expect('return code issued (4 chars, no look-alikes)',/^[A-HJ-KM-NP-Z2-9]{4}$/.test(c1)&&W3.ls.get('codes',[]).length===1);
+ go(10);expect('code shown on result',$('w3res').textContent.indexOf(c1)>=0);
+ go(0);$('w3cdb').click();$('w3cdi').value='ZZZZ';$('w3cdg').click();expect('wrong code rejected',/not found/.test($('w3cdm').textContent)&&W3.streak===1);
+ $('w3cdi').value=c1.toLowerCase();$('w3cdg').click();expect('right code unlocks level 2',W3.streak===2);
+ expect('code is one-time',W3.ls.get('codes',[]).length===0);
+ go(4);expect('streak level 2 gives +3 s',BK.gameSeconds===(W3.base+3));
+ W3.ls.set('codes',[{code:'OLD2',lvl:1,at:Date.now()-8*864e5}]);W3.streak=1;$('w3cdi').value='OLD2';$('w3cdg').click();expect('code older than 7 days rejected',W3.streak===1);
+ expect('no network calls',nets===0);
+ document.title='BTEST7 '+(out.some(x=>x[0]=='F')?'FAIL':'PASS')+' '+out.filter(x=>x[0]=='P').length+'/'+out.length;document.body.insertAdjacentHTML('beforeend','<pre id=bt7 style="position:fixed;z-index:999;background:#000;color:#0f0;top:0;left:0">'+out.join('\n')+'</pre>')},800);
 if(q.get('btest4'))setTimeout(async()=>{const out=[];const expect=(n,c)=>out.push((c?'PASS':'FAIL')+' '+n);
 reset();tr();go(8);await new Promise(r=>setTimeout(r,200));
 const vis=e=>e.offsetParent!==null&&e.offsetHeight>0;
