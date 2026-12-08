@@ -11,6 +11,10 @@
 @media(max-width:560px){.fr{grid-template-columns:1fr 70px;}.fr .bar{grid-column:1/3;order:3}.fr span{grid-column:1}}</style></head><body><main>
 <div class="brand">FLASH COMPANY</div><div class="pill">SAMPLE DATA, NOT A REAL EVENT</div><h1 id="t">Event results</h1><p id="ev">Demo Fair 2026, fictional guests, made-up numbers.</p>
 <div class="kp" id="kp"></div>
+<h2>ROI at a glance</h2><div class="kp" id="roi"></div><p class="note" id="roin" style="margin-top:10px"></p>
+<h2>What was played</h2><div class="fu" id="lv"></div><p class="note" id="lvn"></p>
+<h2>Who came back</h2><div class="kp" id="rt"></div><p class="note" id="rtn" style="margin-top:10px"></p>
+<div class="row"><a class="btn main" id="sumlink" href="summary.html" style="text-decoration:none;display:inline-flex;align-items:center">One-page summary (A4, print or save as PDF)</a></div>
 <h2>Funnel</h2><div class="fu" id="fu"></div>
 <h2>Activity by hour</h2><div id="hrs" role="img" aria-label="Games played per hour"></div>
 <h2 id="h-leads">Opt-in leads</h2>
@@ -49,6 +53,20 @@ const byH=HOURS.map(h=>guests.filter(x=>x.h===h).length),mx=Math.max(...byH);
 HOURS.forEach((h,i)=>{const c=document.createElement('div');c.className='c';c.innerHTML='<em></em><i></i><span></span>';c.querySelector('em').textContent=byH[i];c.querySelector('i').style.height=(byH[i]/mx*100*.78)+'%';c.querySelector('span').textContent=String(h).padStart(2,'0');$('hrs').appendChild(c)});
 
 const CV='consent-v2-2026-06',EID=slug0(ev),RET=30,MAILTO='privacy@alpina-demo.example';
+const PKG=1690,LV=[['Bronze 0-99',0,99],['Silver 100-199',100,199],['Gold 200-299',200,299],['Star 300+',300,9999]];
+const TEAMS=['Team Red','Team Blue','Team Green','Team Amber'];
+guests.forEach((g,i)=>{g.id='L'+String(i+1).padStart(4,'0');g.team=TEAMS[i%4];g.d1=g.card&&(i*37%100)<41;g.d3=g.card&&(i*53%100)<27;g.d14=g.card&&(i*71%100)<12;g.sh=g.card&&(i*29%100)<18;g.lvl=LV.filter(l=>g.score>=l[1]&&g.score<=l[2])[0]});
+const cnt=f=>guests.filter(f).length,n1=cnt(g=>g.d1),n3=cnt(g=>g.d3),n14=cnt(g=>g.d14),nsh=cnt(g=>g.sh);
+const pct=(v,t)=>t?Math.round(v/t*1000)/10+'%':'0%';
+$('roi').innerHTML='';[[opt.length,'opt-in leads'],[pct(opt.length,N),'of participants opted in'],['CHF '+(PKG/Math.max(1,opt.length)).toFixed(2),'cost per lead (Fair package estimate CHF 1,690)'],[card,'branded cards on guests\u2019 phones']].forEach(([v,l])=>{const d=document.createElement('div');d.innerHTML='<b></b><span></span>';d.firstChild.textContent=v;d.lastChild.textContent=l;$('roi').appendChild(d)});
+$('roin').textContent='Only guests who ticked the contact box count as leads. Consent version '+CV+', in use from 2026-06-13. Cost per lead = package estimate divided by opted-in leads. Estimate, final quote on request. Sample data.';
+LV.forEach(l=>{const v=cnt(g=>g.finished&&g.lvl===l),r=document.createElement('div');r.className='fr';r.innerHTML='<span></span><div class="bar"><i></i></div><small></small>';r.querySelector('span').textContent=l[0];r.querySelector('i').style.width=(v/Math.max(1,fin)*100)+'%';r.querySelector('small').textContent=v+' ('+pct(v,fin)+')';$('lv').appendChild(r)});
+$('lvn').textContent='Catch Crew, 15-second fair round, '+fin+' finished games. Levels: Bronze 0-99, Silver 100-199, Gold 200-299, Star 300+. No age or gender is collected or shown.';
+$('rt').innerHTML='';[[pct(n1,card),'opened the card on day 1'],[pct(n3,card),'opened it again on day 3'],[pct(n14,card),'opened it on day 14'],[nsh,'shared their card']].forEach(([v,l])=>{const d=document.createElement('div');d.innerHTML='<b></b><span></span>';d.firstChild.textContent=v;d.lastChild.textContent=l;$('rt').appendChild(d)});
+$('rtn').textContent='Share of guests who received a card ('+card+'). Opens are counted per card, not per person, and never name a guest. The hour chart above shows when guests played.';
+const COLS=['lead_id','timestamp','event_id','scenario','team','consent_version','consent_given','game_played','score','day1_open','day3_open','day14_open','shared','download','email','deleted_flag'];
+const COLNOTE='SAMPLE DATA. One row per participant. consent_given is yes only if the guest ticked the contact box; email is filled only then. Opens, share and download are counted per card. No age, gender or name. Delete by 2026-07-13. Withdrawals cannot reach files already downloaded.';
+
 function slug0(x){return x.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'event'}
 const I={
 en:{intro:'Only guests who ticked their own contact box. Guests who did not tick it are counted in the numbers above and never listed here.',wh:'Wording the guest ticked (sample, version '+CV+')',
@@ -86,12 +104,12 @@ $('show').onclick=()=>{if(!unlocked)return;shown=!shown;$('leads').hidden=!shown
 $('xg').onchange=renderLeads;
 const cell=v=>{let s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
 const csv=rows=>'\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n')+'\r\n';
-const resultsCsv=()=>{const r=[['Section','Item','Value','Share of games started'],['Summary','Event',ev,''],['Summary','Data','SAMPLE DATA, not a real event','']];steps.forEach(([l,v])=>r.push(['Funnel',l,v,(v/N*100).toFixed(1)+'%']));r.push(['Summary','Average score',avg,'']);HOURS.forEach((h,i)=>r.push(['Games per hour',String(h).padStart(2,'0')+':00',byH[i],'']));return csv(r)};
+const yn=v=>v?'yes':'no';const resultsCsv=()=>{const r=[[COLNOTE],COLS];guests.forEach(g=>r.push([g.id,g.at,EID,'fair',g.team,CV,yn(g.optin),g.finished?'finished':'started',g.finished?g.score:'',g.card?yn(g.d1):'',g.card?yn(g.d3):'',g.card?yn(g.d14):'',g.card?yn(g.sh):'',yn(g.card),g.optin?g.email:'','no']));return csv(r)};
 const leadsCsv=()=>{const t=I[LANG],ex=$('xg').checked;const r=[[t.notice.replace('{d}',delBy)]];const h=['Email','Consent wording shown','Consent version id','Event id','Ticked contact box at'];if(ex)h.push('Name (only if guest agreed)','Score (only if guest agreed)');h.push('Data');r.push(h);opt.forEach(g=>{const row=[g.email,WORDING,CV,EID,g.tick];if(ex)row.push(g.extra?g.name:'',g.extra?g.score:'');row.push('SAMPLE DATA');r.push(row)});return csv(r)};
 const logExp=(f,rows)=>{const now=new Date().toISOString().slice(0,16).replace('T',' ');lastLog=I[LANG].log(0,f,rows,now);$('log').textContent=lastLog;try{localStorage.setItem('fc_res_log',lastLog)}catch(e){}};
 const save=(txt,name)=>{const b=new Blob([txt],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
 const slug=ev.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'event';
-$('ex1').onclick=()=>{const f='flash-company-results-sample-'+slug+'.csv';save(resultsCsv(),f);logExp(f,HOURS.length+steps.length+4)};$('ex2').onclick=()=>{if(!unlocked)return;const f='flash-company-optin-leads-sample-'+slug+'.csv';save(leadsCsv(),f);logExp(f,opt.length)};try{lastLog=localStorage.getItem('fc_res_log')||''}catch(e){}setLang(LANG);
+$('ex1').onclick=()=>{const f='flash-company-results-sample-'+slug+'.csv';save(resultsCsv(),f);logExp(f,guests.length)};$('ex2').onclick=()=>{if(!unlocked)return;const f='flash-company-optin-leads-sample-'+slug+'.csv';save(leadsCsv(),f);logExp(f,opt.length)};try{lastLog=localStorage.getItem('fc_res_log')||''}catch(e){}setLang(LANG);
 window.__res={WORDING:()=>WORDING,leadsCsv:()=>leadsCsv(),setLang,I,unlocked:()=>unlocked,optG:opt,cell,N,fin,card,opt:opt.map(g=>g.email),all:guests.map(g=>({n:g.name,e:g.email,o:g.optin})),byH,resultsCsv,HOURS};
 })();
 </script>
@@ -122,8 +140,8 @@ if(new URLSearchParams(location.search).get('btest'))setTimeout(async()=>{const 
  ex('optional columns are marked "only if guest agreed" and empty for guests who did not agree',/Name \(only if guest agreed\)","Score \(only if guest agreed\)"/.test(lr[1])&&lr.slice(2).some(l=>/,"","",/.test(l))&&lr.slice(2).some(l=>!/,"","",/.test(l)));
  $('xg').checked=false;$('xg').onchange();
  ex('CSV starts with a UTF-8 mark and marks sample data',lc.charCodeAt(0)===0xFEFF&&/SAMPLE DATA/.test(lc)&&/SAMPLE DATA/.test(R.resultsCsv()));
- ex('results CSV has funnel, average score and every hour',/Funnel,"?Started a game/.test(R.resultsCsv().replace(/"/g,''))||/"Funnel","Started a game"/.test(R.resultsCsv()));
- ex('results CSV has one line per hour',R.HOURS.every(h=>R.resultsCsv().includes(String(h).padStart(2,'0')+':00')));
+  ex('results CSV has the documented columns and a header note',R.resultsCsv().includes('lead_id')&&R.resultsCsv().includes('deleted_flag')&&/One row per participant/.test(R.resultsCsv()));
+  ex('results CSV: email only for consenting guests',R.all.filter(g=>!g.o).every(g=>!R.resultsCsv().includes(g.e)));
  let dl=[],blobs=0;const _ac=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){dl.push(this.download);};const _cu=URL.createObjectURL;URL.createObjectURL=function(b){blobs++;return _cu.call(URL,b)};
  $('ex1').click();$('ex2').click();HTMLAnchorElement.prototype.click=_ac;URL.createObjectURL=_cu;
  ex('both buttons make a local file with a sample-labelled name',dl.length===2&&/results-sample/.test(dl[0])&&/optin-leads-sample/.test(dl[1])&&blobs===2);
