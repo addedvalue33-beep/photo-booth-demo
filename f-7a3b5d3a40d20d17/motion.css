@@ -38,7 +38,7 @@ html.m-hidden .glowbg,html.m-hidden .m-pulse{animation-play-state:paused}
 .fp{animation:m-fp 500ms var(--m-out) forwards}
 @keyframes m-fp{from{transform:translateY(0);opacity:1}to{transform:translateY(-24px);opacity:0}}
 .m-ghost{position:absolute;pointer-events:none}
-#m-streak{position:fixed;right:14px;bottom:76px;z-index:30;display:none;padding:6px 16px;border-radius:99px;background:var(--m-gold);color:#0B0B10;font:800 clamp(18px,2.4vw,30px) Inter,Arial,sans-serif;letter-spacing:.02em;pointer-events:none}
+#m-streak{position:absolute;left:10px;top:10px;z-index:30;display:none;padding:6px 16px;border-radius:99px;background:var(--m-gold);color:#0B0B10;font:800 clamp(18px,2.4vw,30px) Inter,Arial,sans-serif;letter-spacing:.02em;pointer-events:none}
 .m-glow{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,210,63,.9),rgba(255,210,63,0) 65%)}
 .m-spark{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--m-gold);pointer-events:none}
 
@@ -78,6 +78,7 @@ html.m-hidden .glowbg,html.m-hidden .m-pulse{animation-play-state:paused}
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){
   /* stop every pre-existing loop too: static end state */
+  .sb .o1,.sb .o2,.sb .o3,.orb{animation:none!important}
   *,*::before,*::after{animation-iteration-count:1!important;animation-duration:1ms!important;animation-delay:0s!important;scroll-behavior:auto!important}
   .glowbg,.m-pulse,.tr.m-top{animation:none!important}
   .fp{animation:m-fade 100ms linear forwards!important}
