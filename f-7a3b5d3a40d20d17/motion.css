@@ -1,0 +1,85 @@
+/* Flash Company motion layer. Tokens first: tune here, motion.js reads them.
+   Rules: transform and opacity only (plus SVG stroke-dashoffset on the countdown ring).
+   Reduced motion: 100 ms fades only, no loops, no confetti, no shake. */
+:root{
+  --m-out:cubic-bezier(.2,.8,.2,1);
+  --m-spring:cubic-bezier(.34,1.56,.64,1);
+  --m-in:cubic-bezier(.4,0,1,1);
+  --m-micro:120ms;
+  --m-ui:240ms;
+  --m-hero:500ms;
+  --m-stagger:60ms;
+  --m-gold:#FFD23F;
+  --m-confetti-max:24;
+}
+
+/* ---------- shared ---------- */
+.m-rv{opacity:0}
+.m-layer{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:120}
+.m-layer i{position:absolute;left:0;top:0;display:block;will-change:transform,opacity}
+.m-sweep{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,210,63,.55) 50%,transparent 70%);opacity:0}
+
+/* ---------- 1 booth start ---------- */
+#s0 h1.rise{animation:none}
+.glowbg{animation:m-drift 12s ease-in-out infinite alternate;will-change:transform,opacity}
+@keyframes m-drift{from{transform:translate3d(-5%,3%,0) scale(.9);opacity:.45}to{transform:translate3d(5%,-3%,0) scale(1.12);opacity:.8}}
+html.m-hidden .glowbg,html.m-hidden .m-pulse{animation-play-state:paused}
+.m-pulse{animation:m-pulse 1.6s var(--m-out) infinite;will-change:transform}
+@keyframes m-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+
+/* ---------- 2 countdown ---------- */
+#count{position:relative;z-index:1;display:inline-block}
+.m-ring{position:absolute;pointer-events:none;z-index:0;transform:rotate(-90deg)}
+.m-ring circle{fill:none;stroke:var(--m-gold);stroke-width:3;stroke-linecap:round}
+.m-ring circle.bg{stroke:#ffffff1a}
+
+/* ---------- 3 Catch Crew ---------- */
+#hud #sc{display:inline-block}
+.fp{animation:m-fp 500ms var(--m-out) forwards}
+@keyframes m-fp{from{transform:translateY(0);opacity:1}to{transform:translateY(-24px);opacity:0}}
+.m-ghost{position:absolute;pointer-events:none}
+#m-streak{position:absolute;right:5vw;top:96px;z-index:30;display:none;padding:6px 16px;border-radius:99px;background:var(--m-gold);color:#0B0B10;font:800 clamp(18px,2.4vw,30px) Inter,Arial,sans-serif;letter-spacing:.02em;pointer-events:none}
+.m-glow{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,210,63,.9),rgba(255,210,63,0) 65%)}
+.m-spark{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--m-gold);pointer-events:none}
+
+/* ---------- 4 result ---------- */
+.m-lvbar{height:8px;border-radius:9px;background:#14122B22;overflow:hidden;margin:8px 0 2px}
+.m-lvbar i{display:block;height:100%;width:100%;background:var(--m-gold);transform-origin:left center;transform:scaleX(0);border-radius:9px}
+.m-ribbon{position:absolute;left:0;top:14px;z-index:6;padding:6px 16px 6px 12px;border-radius:0 99px 99px 0;background:var(--m-gold);color:#0B0B10;font:800 13px Inter,Arial,sans-serif;pointer-events:none}
+.pe .badge{display:inline-block}
+
+/* ---------- 5 TV ---------- */
+.tr.m-top{animation:m-float 3s ease-in-out infinite alternate}
+.tr.m-top.m-t2{animation-delay:-1s}
+.tr.m-top.m-t3{animation-delay:-2s}
+@keyframes m-float{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+
+/* ---------- 6 day 3 / 14 ---------- */
+.cardframe{position:relative;isolation:isolate}
+.m-kb{position:absolute;left:-6%;right:-6%;top:-4%;height:55%;z-index:-1;pointer-events:none;background:radial-gradient(60% 70% at 50% 0,rgba(255,210,63,.28),rgba(255,210,63,0) 70%);transform-origin:50% 0}
+.reward,.codebox{position:relative;overflow:hidden}
+.m-shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);opacity:0}
+
+/* ---------- 7 sales ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center}
+.heroart{position:relative;width:100%;max-width:340px;min-height:380px;margin:0 auto;display:flex;justify-content:center;align-items:center}
+.mphone{position:relative;width:200px;aspect-ratio:9/18;border-radius:30px;background:#0B0A18;border:6px solid #2A2750;padding:12px 8px;box-shadow:0 18px 50px #0009;transform-origin:50% 100%}
+.mscr{height:100%;border-radius:20px;background:linear-gradient(160deg,#3B2F8F,#14122B 72%);display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 10px 12px;color:#F5F1E8;text-align:center;font-size:12px}
+.mper{width:84px;height:116px;flex:none}
+.mscr b{font:700 14px/1.2 Georgia,serif}
+.mlv{background:#FFB547;color:#14122B;border-radius:99px;padding:3px 10px;font-weight:700;font-size:11px}
+.mbar{display:block;width:80%;height:6px;background:#ffffff22;border-radius:9px;overflow:hidden}
+.mbar u{display:block;height:100%;width:100%;background:#FFB547;transform-origin:left;transform:scaleX(.62)}
+.mil{position:absolute;top:16px;right:14px;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#CFC9DC;background:#0008;border-radius:99px;padding:2px 7px}
+.mchip{position:absolute;background:#191631;border:1px solid #2C2848;border-radius:99px;padding:6px 12px;font-size:12px;color:#F5F1E8;white-space:nowrap}
+.mchip.c1{top:10%;left:0}.mchip.c2{top:44%;right:-2%}.mchip.c3{bottom:8%;left:2%}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.heroart{min-height:340px}}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  .glowbg,.m-pulse,.tr.m-top{animation:none!important}
+  .fp{animation:m-fade 100ms linear forwards!important}
+  @keyframes m-fade{from{opacity:1}to{opacity:0}}
+  #m-streak{display:none!important}
+}
+html.m-off .glowbg{animation:revert}
