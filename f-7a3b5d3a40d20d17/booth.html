@@ -2607,9 +2607,9 @@ const cases=[
 {n:'adult agree all ticks',u16:false,pok:false,dec:false,t:{t_host:1,t_fu:1,t_mos:1},st:true,em:true},
 {n:'adult agree no ticks',u16:false,pok:false,dec:false,t:{},st:true,em:false},
 {n:'adult decline with ticks',u16:false,pok:false,dec:true,t:{t_mos:1},st:false,em:false},
-{n:'under-16 agree, no staff unlock',u16:true,pok:false,dec:false,t:{},st:false,em:false},
-{n:'under-16 staff unlock + agree (no ticks, no email ever)',u16:true,pok:true,dec:false,t:{},st:true,em:false},
-{n:'under-16 staff unlock + decline',u16:true,pok:true,dec:true,t:{},st:false,em:false}];
+{n:'under-16 agree, no guardian hold',u16:true,pok:false,dec:false,t:{},st:false,em:false},
+{n:'under-16 guardian hold + agree (no ticks, no email ever)',u16:true,pok:true,dec:false,t:{},st:true,em:false},
+{n:'under-16 guardian hold + decline',u16:true,pok:true,dec:true,t:{},st:false,em:false}];
 cases.forEach(c=>{reset();if(c.u16)setAge(true);if(c.pok){parentOk=true;$('s8').classList.add('pok')}cur=8;
 ['t_host','t_fu','t_mos'].forEach(i=>$(i).checked=(!c.u16||c.pok)&&!!c.t[i]);
 BK.cardsOn=!!c.t.t_fu&&!c.u16;
@@ -2619,14 +2619,14 @@ score=128;level=2;setResult();
 expect(c.n+' | stored='+c.st,stored===c.st);
 expect(c.n+' | next=s'+(c.em?9:2),next===(c.em?9:2));
 const f2=$('fin2').textContent;
-expect(c.n+' | result text matches path',c.st?f2===T[L].fin2:f2===T[L].psc);
+expect(c.n+' | result text matches path',c.st?f2===T[L].stored+'. '+T[L].td:f2===T[L].screen);
 expect(c.n+' | card lines stored-only',($('pe-tl').style.display==='flex')===c.st&&($('pe-lnk').style.display==='flex')===c.st);
 expect(c.n+' | card cta matches (come-back lines opt-in only)',($('pe-go').textContent===T[L].again2)===!(c.st&&BK.cardsOn&&!!c.t.t_fu));
 const fo=$('finopts').textContent;
 expect(c.n+' | wall line follows tick',fo.includes(T[L].optw)===(c.st&&!!c.t.t_mos));
 expect(c.n+' | cards line follows tick',fo.includes(T[L].optc)===(c.st&&!!c.t.t_fu));
 expect(c.n+' | host line follows tick',fo.includes(T[L].opth)===(c.st&&!!c.t.t_host));
-expect(c.n+' | badge level consistent',$('pe-lv').textContent==='Level 2'&&$('finlv').textContent==='2');
+expect(c.n+' | badge level consistent',$('pe-lv').textContent==='Level '+levelName(128)&&$('finlv').textContent===levelName(128));
 expect(c.n+' | level2 cta consistent',!(c.st&&BK.cardsOn&&!!c.t.t_fu)||$('pe-go').textContent===T[L].go2)});
 let sok=false;try{snd=true;beep(660,.1);sok=!!ac}catch(e){}
 expect('sound toggle on: AudioContext created, beep() no error',sok);
