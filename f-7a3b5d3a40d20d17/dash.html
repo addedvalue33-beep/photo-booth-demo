@@ -70,7 +70,7 @@ async function loadStats(){
 function show(st){['state-loading','state-error','state-empty','stats'].forEach(i=>$(i).style.display='none');if(st)$(st).style.display=st==='stats'?'grid':'block'}
 function render(){
  if(!STATS){show('state-error');return}
- $('evid').textContent=STATS.event_id;
+ $('evid').textContent=STATS.event_id==='demo-fair-2026'?'Demo Fair 2027':STATS.event_id;
  if(!STATS.guests_total){show('state-empty');return}
  $('stats').innerHTML=METRICS.map(m=>'<div class="stat"><b>'+STATS[m[0]]+'</b><span>'+m[1]+'</span></div>').join('');
  show('stats')}
