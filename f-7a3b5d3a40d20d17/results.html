@@ -37,6 +37,9 @@ const first=['Lena','Marco','Sofia','Noah','Mia','Luca','Anna','Jonas','Elena','
 const last=['Muster','Beispiel','Probe','Demo','Test','Sample','Fiktiv','Modell'];
 const guests=[];let id=0;
 HOURS.forEach((h,hi)=>{for(let i=0;i<W[hi]*3;i++){const g={h,name:first[(id*7+hi)%first.length]+' '+last[(id*5+hi)%last.length],finished:rnd()<.86,card:false,optin:false,score:Math.floor(40+rnd()*160),at:'2026-06-13 '+String(h).padStart(2,'0')+':'+String(Math.floor(rnd()*60)).padStart(2,'0')};g.card=g.finished&&rnd()<.72;g.optin=g.card&&rnd()<.33;g.extra=g.optin&&rnd()<.5;g.tick=g.at;g.email=g.name.toLowerCase().replace(/[^a-z]+/g,'.')+id+'@guest.example';id++;guests.push(g)}});
+{const order=guests.map((g,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));const t=order[i];order[i]=order[j];order[j]=t}
+order.forEach((gi,k)=>{const g=guests[gi];g.finished=k<166;g.card=k<123;g.optin=k<47;g.extra=g.optin&&rnd()<.5});
+const finArr=guests.filter(g=>g.finished);let sc=finArr.reduce((a,g)=>a+g.score,0),diff=122*finArr.length-sc;for(const g of finArr){const add=Math.round(diff/finArr.length);g.score=Math.min(300,Math.max(0,g.score+add));diff-=add}}
 const N=guests.length,fin=guests.filter(g=>g.finished).length,card=guests.filter(g=>g.card).length,opt=guests.filter(g=>g.optin);
 const avg=Math.round(guests.filter(g=>g.finished).reduce((a,g)=>a+g.score,0)/Math.max(1,fin));
 const steps=[['Started a game',N],['Finished the game',fin],['Got their photo card',card],['Ticked the contact box',opt.length]];
