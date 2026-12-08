@@ -9,7 +9,7 @@
 .btn{font:700 16px Inter,Arial;min-height:48px;padding:10px 18px;border-radius:99px;border:2px solid #fff;background:#0B0B10;color:#fff;cursor:pointer}.btn.main{background:var(--flash);border-color:var(--flash);color:#0B0B10}.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
 .note{background:#15151d;border:1px solid #ffffff1f;border-radius:14px;padding:12px 14px;font-size:14px;color:#c9c6d3}footer{position:static;background:#0B0B10ee;border-top:1px solid #ffffff1a;padding:8px 14px;font-size:12px;color:#9a96a8;text-align:center}
 @media(max-width:560px){.fr{grid-template-columns:1fr 70px;}.fr .bar{grid-column:1/3;order:3}.fr span{grid-column:1}}</style></head><body><main>
-<div class="brand">FLASH COMPANY</div><div class="pill">SAMPLE DATA, NOT A REAL EVENT</div><h1 id="t">Event results</h1><p id="ev">Demo Fair 2026, fictional guests, made-up numbers.</p>
+<div class="brand">FLASH COMPANY</div><div class="pill">SAMPLE DATA, NOT A REAL EVENT</div><h1 id="t">Event results</h1><p id="ev">Demo Fair 2027, fictional guests, made-up numbers.</p>
 <div class="kp" id="kp"></div>
 <h2>ROI at a glance</h2><div class="kp" id="roi"></div><p class="note" id="roin" style="margin-top:10px"></p>
 <h2>What was played</h2><div class="fu" id="lv"></div><p class="note" id="lvn"></p>
@@ -33,14 +33,14 @@
 </main><footer>Sample data. All names are fictional, emails end in .example. No real guests.</footer>
 <script>
 (()=>{const $=id=>document.getElementById(id),q=new URLSearchParams(location.search);
-const ev=(q.get('event')||'Demo Fair 2026').replace(/[<>]/g,'').slice(0,60),co=(q.get('logo')||'Alpina Demo AG').replace(/[<>]/g,'').slice(0,40);
+const ev=(q.get('event')||'Demo Fair 2027').replace(/[<>]/g,'').slice(0,60),co=(q.get('logo')||'Alpina Demo AG').replace(/[<>]/g,'').slice(0,40);
 $('ev').textContent=ev+', fictional guests, made-up numbers.';
 let rs=42;const rnd=()=>{rs=(rs*1103515245+12345)&0x7fffffff;return rs/0x7fffffff};
 const HOURS=[9,10,11,12,13,14,15,16,17],W=[3,7,11,6,5,9,12,8,4];
 const first=['Lena','Marco','Sofia','Noah','Mia','Luca','Anna','Jonas','Elena','Felix','Nora','David','Lara','Tim','Julia','Paul','Eva','Nico','Sara','Ben','Lea','Jan','Emma','Leo'];
 const last=['Muster','Beispiel','Probe','Demo','Test','Sample','Fiktiv','Modell'];
 const guests=[];let id=0;
-HOURS.forEach((h,hi)=>{for(let i=0;i<W[hi]*3;i++){const g={h,name:first[(id*7+hi)%first.length]+' '+last[(id*5+hi)%last.length],finished:rnd()<.86,card:false,optin:false,score:Math.floor(40+rnd()*160),at:'2026-06-13 '+String(h).padStart(2,'0')+':'+String(Math.floor(rnd()*60)).padStart(2,'0')};g.card=g.finished&&rnd()<.72;g.optin=g.card&&rnd()<.33;g.extra=g.optin&&rnd()<.5;g.tick=g.at;g.email=g.name.toLowerCase().replace(/[^a-z]+/g,'.')+id+'@guest.example';id++;guests.push(g)}});
+HOURS.forEach((h,hi)=>{for(let i=0;i<W[hi]*3;i++){const g={h,name:first[(id*7+hi)%first.length]+' '+last[(id*5+hi)%last.length],finished:rnd()<.86,card:false,optin:false,score:Math.floor(40+rnd()*160),at:'2027-06-12 '+String(h).padStart(2,'0')+':'+String(Math.floor(rnd()*60)).padStart(2,'0')};g.card=g.finished&&rnd()<.72;g.optin=g.card&&rnd()<.33;g.extra=g.optin&&rnd()<.5;g.tick=g.at;g.email=g.name.toLowerCase().replace(/[^a-z]+/g,'.')+id+'@guest.example';id++;guests.push(g)}});
 {const order=guests.map((g,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));const t=order[i];order[i]=order[j];order[j]=t}
 order.forEach((gi,k)=>{const g=guests[gi];g.finished=k<166;g.card=k<123;g.optin=k<47;g.extra=g.optin&&rnd()<.5});
 const finArr=guests.filter(g=>g.finished);let sc=finArr.reduce((a,g)=>a+g.score,0),diff=122*finArr.length-sc;const base=Math.floor(diff/finArr.length);let rem=diff-base*finArr.length;for(const g of finArr){const add=base+(rem>0?1:0);if(rem>0)rem--;g.score=Math.min(300,Math.max(0,g.score+add))}let cur=finArr.reduce((a,g)=>a+g.score,0);if(finArr.length)finArr[finArr.length-1].score=Math.min(300,Math.max(0,finArr[finArr.length-1].score+(122*finArr.length-cur)))}
@@ -54,20 +54,20 @@ steps.forEach(([l,v])=>{const r=document.createElement('div');r.className='fr';r
 const byH=HOURS.map(h=>guests.filter(x=>x.h===h).length),mx=Math.max(...byH);
 HOURS.forEach((h,i)=>{const c=document.createElement('div');c.className='c';c.innerHTML='<em></em><i></i><span></span>';c.querySelector('em').textContent=byH[i];c.querySelector('i').style.height=(byH[i]/mx*100*.78)+'%';c.querySelector('span').textContent=String(h).padStart(2,'0');$('hrs').appendChild(c)});
 
-const CV='consent-v2-2026-06',EID=slug0(ev),RET=30,MAILTO='privacy@alpina-demo.example';
+const CV='consent-v2-2027-06',EID=slug0(ev),RET=30,MAILTO='privacy@alpina-demo.example';
 const PKG=1690,LV=[['Bronze 0-99',0,99],['Silver 100-199',100,199],['Gold 200-299',200,299],['Star 300+',300,9999]];
 const TEAMS=['Team Red','Team Blue','Team Green','Team Amber'];
 guests.forEach((g,i)=>{g.id='L'+String(i+1).padStart(4,'0');g.team=TEAMS[i%4];g.d1=g.card&&(i*37%100)<41;g.d3=g.card&&(i*53%100)<27;g.d14=g.card&&(i*71%100)<12;g.sh=g.card&&(i*29%100)<18;g.lvl=LV.filter(l=>g.score>=l[1]&&g.score<=l[2])[0]});
 const cnt=f=>guests.filter(f).length,n1=cnt(g=>g.d1),n3=cnt(g=>g.d3),n14=cnt(g=>g.d14),nsh=cnt(g=>g.sh);
 const pct=(v,t)=>t?Math.round(v/t*1000)/10+'%':'0%';
 $('roi').innerHTML='';[[opt.length,'opt-in leads'],[pct(opt.length,N),'of participants opted in'],['CHF '+(PKG/Math.max(1,opt.length)).toFixed(2),'cost per lead (Fair package estimate CHF 1\'690)'],[card,'branded cards on guests\u2019 phones']].forEach(([v,l])=>{const d=document.createElement('div');d.innerHTML='<b></b><span></span>';d.firstChild.textContent=v;d.lastChild.textContent=l;$('roi').appendChild(d)});
-$('roin').textContent='Only guests who ticked the contact box count as leads. Consent version '+CV+', in use from 2026-06-13. Cost per lead = package estimate divided by opted-in leads. Estimate, final quote on request. Sample data.';
+$('roin').textContent='Only guests who ticked the contact box count as leads. Consent version '+CV+', in use from 2027-06-12. Cost per lead = package estimate divided by opted-in leads. Estimate, final quote on request. Sample data.';
 LV.forEach(l=>{const v=cnt(g=>g.finished&&g.lvl===l),r=document.createElement('div');r.className='fr';r.innerHTML='<span></span><div class="bar"><i></i></div><small></small>';r.querySelector('span').textContent=l[0];r.querySelector('i').style.width=(v/Math.max(1,fin)*100)+'%';r.querySelector('small').textContent=v+' ('+pct(v,fin)+')';$('lv').appendChild(r)});
 $('lvn').textContent='Catch Crew, 15-second fair round, '+fin+' finished games. Levels: Bronze 0-99, Silver 100-199, Gold 200-299, Star 300+. No age or gender is collected or shown. Sample scores are made up; Star is rare in a 15-second round.';
 $('rt').innerHTML='';[[pct(n1,card),'opened the card on day 1'],[pct(n3,card),'opened it again on day 3'],[pct(n14,card),'opened it on day 14'],[nsh,'shared their card']].forEach(([v,l])=>{const d=document.createElement('div');d.innerHTML='<b></b><span></span>';d.firstChild.textContent=v;d.lastChild.textContent=l;$('rt').appendChild(d)});
 $('rtn').textContent='Share of guests who received a card ('+card+'). Opens are counted per card, not per person, and never name a guest. The hour chart below shows when guests played.';
 const COLS=['lead_id','timestamp','event_id','scenario','team','consent_version','consent_given','game_played','score','day1_open','day3_open','day14_open','shared','download','email','deleted_flag'];
-const COLNOTE='SAMPLE DATA. One row per participant. consent_given is yes only if the guest ticked the contact box; email is filled only then. Opens, share and download are counted per card. No age, gender or name. Delete by 2026-07-13. Withdrawals cannot reach files already downloaded.';
+const COLNOTE='SAMPLE DATA. One row per participant. consent_given is yes only if the guest ticked the contact box; email is filled only then. Opens, share and download are counted per card. No age, gender or name. Delete by 2027-07-12. Withdrawals cannot reach files already downloaded.';
 
 function slug0(x){return x.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'event'}
 const I={
@@ -96,7 +96,7 @@ it:{intro:'Solo gli ospiti che hanno spuntato la propria casella di contatto. Gl
  priv:'I file sono creati su questo dispositivo e restano qui. Nulla viene caricato, nessun terzo viene contattato. L\u2019elenco contiene solo e-mail e dati di consenso, salvo colonne facoltative. Lei è il titolare: cancelli il file entro la data indicata ('+RET+' giorni). Una revoca non raggiunge i file già scaricati. Si apre in Excel e Numbers (UTF-8).',
  log:(n,f,r,t)=>'Registro export: '+t+', '+f+', '+r+' righe, salvato solo su questo dispositivo.',nolog:'Registro export: ancora nulla esportato.',e2:'Scarica elenco opt-in (CSV)',e1:'Scarica risultati (CSV)',hd:'Lead opt-in',xn:'Nome (solo se accettato)',xs:'Punteggio (solo se accettato)'}};
 let LANG=(q.get('lang')||'en').slice(0,2);if(!I[LANG])LANG='en';let WORDING='',unlocked=false,shown=false,lastLog='';
-const evDate='2026-06-13',delBy=(()=>{const d=new Date(evDate+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+RET);return d.toISOString().slice(0,10)})();
+const evDate='2027-06-12',delBy=(()=>{const d=new Date(evDate+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+RET);return d.toISOString().slice(0,10)})();
 const tb=$('lt').querySelector('tbody');
 function renderLeads(){tb.innerHTML='';const ex=$('xg').checked;document.querySelectorAll('.xc').forEach(c=>c.style.display='');opt.forEach(g=>{const tr=document.createElement('tr');[g.email,g.tick,CV,g.extra?g.name:'\u2013',g.extra?g.score:'\u2013'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});tb.appendChild(tr)})}
 function setLang(l){if(!I[l])return;LANG=l;const t=I[l];document.documentElement.lang=l;WORDING=t.w(co);$('wt').textContent=WORDING;$('wh').textContent=t.wh;$('wv').textContent=t.v;$('lead-intro').textContent=t.intro;$('gt').textContent=t.gt;$('show').textContent=shown?t.hide:t.show;$('xgl').textContent=t.xg;$('priv').textContent=t.priv;$('ex1').textContent=t.e1;$('ex2').textContent=t.e2;$('h-leads').textContent=t.hd;document.querySelectorAll('.xc')[0].textContent=t.xn;document.querySelectorAll('.xc')[1].textContent=t.xs;$('log').textContent=lastLog||t.nolog;document.querySelectorAll('#lg button').forEach(b=>{b.className='btn'+(b.dataset.l===l?' main':'')})}
@@ -136,7 +136,7 @@ if(new URLSearchParams(location.search).get('btest'))setTimeout(async()=>{const 
  ex('no pre-ticked box on this page',![...document.querySelectorAll('input[type=checkbox]')].some(c=>c.checked));
  let lc=R.leadsCsv(),lr=lc.replace(/^\ufeff/,'').trim().split('\r\n');
  ex('leads CSV: notice line, header, one line per consenting guest, nobody else',lr.length===R.opt.length+2&&R.all.filter(g=>!g.o).every(g=>!lc.includes(g.e))&&R.opt.every(e=>lc.includes(e)));
- ex('leads CSV notice: controller, delete by date, withdrawals cannot reach downloaded files',/controller/.test(lr[0])&&/2026-07-13/.test(lr[0])&&/Withdrawals cannot reach files/.test(lr[0]));
+ ex('leads CSV notice: controller, delete by date, withdrawals cannot reach downloaded files',/controller/.test(lr[0])&&/2027-07-12/.test(lr[0])&&/Withdrawals cannot reach files/.test(lr[0]));
  ex('leads CSV default columns: email, wording, consent version id, event id, tick time, and no name or score',/^"Email","Consent wording shown","Consent version id","Event id","Ticked contact box at","Data"$/.test(lr[1])&&!/Name|Score/.test(lr[1])&&R.all.filter(g=>g.o).every(g=>!lc.includes(g.n)));
  $('xg').checked=true;$('xg').onchange();lc=R.leadsCsv();lr=lc.replace(/^\ufeff/,'').trim().split('\r\n');
  ex('optional columns are marked "only if guest agreed" and empty for guests who did not agree',/Name \(only if guest agreed\)","Score \(only if guest agreed\)"/.test(lr[1])&&lr.slice(2).some(l=>/,"","",/.test(l))&&lr.slice(2).some(l=>!/,"","",/.test(l)));
