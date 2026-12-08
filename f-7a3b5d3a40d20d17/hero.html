@@ -94,10 +94,10 @@ h1{background:linear-gradient(100deg,#F4F1EA 40%,#FFD240 50%,#F4F1EA 60%) 0 0/25
 <script>
 // Score count 0 -> 128 between 50% and 62% of the 15s cycle (Momo shot 3), synced to wall clock.
 const SB=document.querySelector('.score b');
-function tickScore(){const ph=((performance.now()/1000)%15)/15;let n=0;if(ph>=0.62)n=128;else if(ph>0.5)n=Math.round(128*(ph-0.5)/0.12);SB.textContent=n}
+function tickScore(){const ph=((performance.now()/1000)%15)/15;let n=0;if(ph>=0.62)n=128;else if(ph>0.44)n=Math.round(128*(ph-0.44)/0.18);SB.textContent=n}
 const SI=setInterval(tickScore,80);tickScore();
 // Harness: ?t=SECONDS jumps every animation to that point in the 15s loop and pauses (screenshot verification).
-const J=+new URLSearchParams(location.search).get('t')||0;if(J)setTimeout(()=>{document.getAnimations().forEach(a=>{try{a.currentTime=J*1000;a.pause()}catch(e){}});clearInterval(SI);const ph=J/15;let n=0;if(ph>=0.62)n=128;else if(ph>0.5)n=Math.round(128*(ph-0.5)/0.12);SB.textContent=n},400);
+const J=+new URLSearchParams(location.search).get('t')||0;if(J)setTimeout(()=>{document.getAnimations().forEach(a=>{try{a.currentTime=J*1000;a.pause()}catch(e){}});clearInterval(SI);const ph=J/15;let n=0;if(ph>=0.62)n=128;else if(ph>0.44)n=Math.round(128*(ph-0.44)/0.18);SB.textContent=n},400);
 // QR modules: stagger the draw within shot 4's tail; random but deterministic pattern.
 document.querySelectorAll('.qr i').forEach((m,i)=>{m.style.animationDelay=(i*0.035)+'s';if((i*7+3)%5===0)m.style.visibility='hidden'});
 </script>
