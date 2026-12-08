@@ -12,7 +12,7 @@ h1{font:700 clamp(26px,4.4vw,84px)/1.05 Georgia,serif;margin:0;text-align:center
 <canvas id="fx"></canvas><div id="smp">SAMPLE DATA</div><div id="hint">F: full screen. R: replay the reveal. Every game played at the booth adds tiles.</div>
 <script>
 (()=>{const q=new URLSearchParams(location.search),$=id=>document.getElementById(id);const COLS=48,ROWS=28,TOTAL=COLS*ROWS;
-const name=(q.get('logo')||'FLASH').slice(0,40),ev=q.get('event')||'Demo Fair 2026',seed=q.get('seed')!=null?+q.get('seed'):500;
+const name=(q.get('logo')||'FLASH').slice(0,40),ev=q.get('event')||'Demo Fair 2027',seed=q.get('seed')!=null?+q.get('seed'):500;
 const initials=(name.match(/[A-Za-z0-9]/g)||['F']).slice(0,3).join('').toUpperCase();
 const tc=document.createElement('canvas');tc.width=COLS;tc.height=ROWS;{const g=tc.getContext('2d');g.fillStyle='#2a2540';g.fillRect(0,0,COLS,ROWS);g.fillStyle='#FFD23F';g.font='bold 22px Inter,Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(initials,24,15)}
 const tgt=tc.getContext('2d').getImageData(0,0,COLS,ROWS).data;
