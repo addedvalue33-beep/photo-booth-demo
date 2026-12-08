@@ -17,7 +17,7 @@
 <div class="row" id="lg" style="margin-top:0"><button class="btn" data-l="en" type="button">EN</button><button class="btn" data-l="de" type="button">DE</button><button class="btn" data-l="fr" type="button">FR</button><button class="btn" data-l="it" type="button">IT</button></div>
 <p id="lead-intro"></p>
 <div class="note" id="wd"><b id="wh"></b><br><span id="wt"></span><br><small id="wv" style="color:#b4b0c0"></small></div>
-<div class="note" id="gate" style="margin-top:10px;border-color:var(--flash)"><b>Host unlock (DEMO ONLY, not real security)</b><br><span id="gt"></span><div class="row"><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="Host code" style="font:700 18px Inter;min-height:48px;width:130px;border-radius:12px;border:2px solid #fff;background:#0B0B10;color:#fff;padding:0 12px"><button class="btn main" id="unl" type="button">Unlock</button></div><span id="gm" style="color:#ffb4b4"></span></div>
+<div class="note" id="gate" style="margin-top:10px;border-color:var(--flash)"><span id="gt"></span></div>
 <div class="row"><button class="btn main" id="show" type="button" disabled>Show leads</button></div>
 <div id="leads" hidden>
 <label style="display:flex;gap:10px;align-items:flex-start;margin:6px 0 10px;font-size:15px"><input type="checkbox" id="xg" style="width:24px;height:24px;flex:none"><span id="xgl"></span></label>
@@ -79,10 +79,9 @@ let LANG=(q.get('lang')||'en').slice(0,2);if(!I[LANG])LANG='en';let WORDING='',u
 const evDate='2026-06-13',delBy=(()=>{const d=new Date(evDate+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+RET);return d.toISOString().slice(0,10)})();
 const tb=$('lt').querySelector('tbody');
 function renderLeads(){tb.innerHTML='';const ex=$('xg').checked;document.querySelectorAll('.xc').forEach(c=>c.style.display='');opt.forEach(g=>{const tr=document.createElement('tr');[g.email,g.tick,CV,g.extra?g.name:'\u2013',g.extra?g.score:'\u2013'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});tb.appendChild(tr)})}
-function setLang(l){if(!I[l])return;LANG=l;const t=I[l];document.documentElement.lang=l;WORDING=t.w(co);$('wt').textContent=WORDING;$('wh').textContent=t.wh;$('wv').textContent=t.v;$('lead-intro').textContent=t.intro;$('gt').textContent=t.gt;$('show').textContent=shown?t.hide:t.show;$('xgl').textContent=t.xg;$('unl').textContent=t.unl;$('priv').textContent=t.priv;$('ex1').textContent=t.e1;$('ex2').textContent=t.e2;$('h-leads').textContent=t.hd;document.querySelectorAll('.xc')[0].textContent=t.xn;document.querySelectorAll('.xc')[1].textContent=t.xs;$('log').textContent=lastLog||t.nolog;document.querySelectorAll('#lg button').forEach(b=>{b.className='btn'+(b.dataset.l===l?' main':'')})}
+function setLang(l){if(!I[l])return;LANG=l;const t=I[l];document.documentElement.lang=l;WORDING=t.w(co);$('wt').textContent=WORDING;$('wh').textContent=t.wh;$('wv').textContent=t.v;$('lead-intro').textContent=t.intro;$('gt').textContent=t.gt;$('show').textContent=shown?t.hide:t.show;$('xgl').textContent=t.xg;$('priv').textContent=t.priv;$('ex1').textContent=t.e1;$('ex2').textContent=t.e2;$('h-leads').textContent=t.hd;document.querySelectorAll('.xc')[0].textContent=t.xn;document.querySelectorAll('.xc')[1].textContent=t.xs;$('log').textContent=lastLog||t.nolog;document.querySelectorAll('#lg button').forEach(b=>{b.className='btn'+(b.dataset.l===l?' main':'')})}
 document.querySelectorAll('#lg button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
-$('unl').onclick=()=>{if($('pin').value==='0000'){unlocked=true;$('show').disabled=false;$('ex2').disabled=false;$('gm').textContent='';$('gt').textContent='Unlocked (demo).';$('pin').value=''}else{$('gm').textContent=I[LANG].gb}};
-unlocked=true;$('show').disabled=false;$('ex2').disabled=false;$('gate').style.display='none';
+unlocked=true;$('show').disabled=false;$('ex2').disabled=false;
 $('show').onclick=()=>{if(!unlocked)return;shown=!shown;$('leads').hidden=!shown;if(shown)renderLeads();setLang(LANG)};
 $('xg').onchange=renderLeads;
 const cell=v=>{let s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
