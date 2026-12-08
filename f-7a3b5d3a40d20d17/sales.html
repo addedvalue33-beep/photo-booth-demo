@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Flash Company · Event booths (private sales build)</title>
+<style>
+:root{--navy:#14122B;--cream:#F5F1E8;--amber:#FFB547;--slate:#6B6880;--card:#1D1A38;--line:#2C2848}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--cream);font:400 16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:96px}
+h1,h2,h3,.gh{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.12}
+a{color:var(--amber)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:#14122Bf2;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.topin{display:flex;align-items:center;gap:14px;padding:10px 20px;max-width:1040px;margin:0 auto}
+.topin svg{flex:0 0 auto}
+.brandname{font-family:Georgia,serif;font-weight:700;font-size:17px;letter-spacing:.01em}
+.brandsub{font-size:10px;letter-spacing:.22em;color:var(--slate)}
+nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+nav a{color:var(--cream);text-decoration:none;font-size:13px;padding:7px 10px;border-radius:8px;white-space:nowrap}
+nav a.on,nav a:hover{background:var(--card);color:var(--amber)}
+section.page{display:none;padding:34px 0 10px}
+section.page.on{display:block}
+.hero{padding:54px 0 30px;text-align:left}
+.kicker{font-size:12px;letter-spacing:.24em;color:var(--amber);text-transform:uppercase;margin-bottom:14px}
+h1.big{font-size:clamp(34px,7vw,60px);max-width:14ch}
+.lede{color:#CFC9DC;font-size:clamp(16px,2.4vw,19px);max-width:52ch;margin:16px 0 26px}
+.cta{display:inline-block;background:var(--amber);color:var(--navy);font-weight:700;text-decoration:none;padding:14px 26px;border-radius:12px;font-size:16px}
+.ghost{display:inline-block;border:1px solid var(--slate);color:var(--cream);text-decoration:none;padding:13px 22px;border-radius:12px;font-size:15px;margin-left:10px}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:40px 0}
+.pillar{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.pillar h3{font-size:19px;margin-bottom:8px;color:var(--amber)}
+.pillar p{font-size:14px;color:#CFC9DC}
+.strip{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 34px}
+.strip span{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px;color:#CFC9DC;background:#191631}
+h2.sec{font-size:clamp(24px,4vw,36px);margin:34px 0 14px}
+p.sub{color:#CFC9DC;max-width:60ch;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.pkg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.pkg.hot{border-color:var(--amber)}
+.pkg h3{font-size:21px}
+.price{font-family:Georgia,serif;font-size:30px;color:var(--amber);margin:8px 0 2px}
+.est{font-size:12px;color:var(--slate);margin-bottom:12px}
+.pkg ul{list-style:none;padding:0;margin:0 0 8px}
+.pkg li{font-size:14px;color:#CFC9DC;padding:5px 0 5px 22px;position:relative}
+.pkg li::before{content:"";position:absolute;left:2px;top:11px;width:9px;height:9px;border-radius:3px;background:var(--amber)}
+.pkg li.no{color:var(--slate)}.pkg li.no::before{background:var(--line)}
+.extras{font-size:14px;color:#CFC9DC;margin-top:6px}
+.shot{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#191631}
+.shot svg{display:block;width:100%;height:auto}
+.chip{position:absolute;top:10px;right:10px;background:#14122Bd9;border:1px solid var(--line);color:var(--slate);font-size:11px;letter-spacing:.08em;padding:4px 10px;border-radius:99px}
+.cap{font-size:13px;color:var(--slate);margin:8px 2px 22px}
+table.spec{width:100%;border-collapse:collapse;font-size:14px}
+table.spec td,table.spec th{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top}
+table.spec th{color:var(--amber);font-family:Georgia,serif}
+.faq details{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px;padding:0 18px}
+.faq summary{cursor:pointer;padding:15px 0;font-weight:600;font-size:15px}
+.faq details p{padding:0 0 15px;color:#CFC9DC;font-size:14px}
+form.quote{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;max-width:560px}
+form.quote label{display:block;font-size:13px;color:#CFC9DC;margin:14px 0 5px}
+form.quote input,form.quote select,form.quote textarea{width:100%;background:#121024;border:1px solid var(--line);border-radius:10px;color:var(--cream);padding:11px 12px;font-size:15px;font-family:inherit}
+form.quote .send{margin-top:18px;width:100%;border:0;cursor:pointer}
+.formnote{font-size:13px;color:var(--slate);margin-top:12px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 20px 8px;font-size:13px;color:var(--slate)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 22px}
+#stickyquote{position:fixed;right:16px;bottom:16px;z-index:30;background:var(--amber);color:var(--navy);font-weight:700;text-decoration:none;padding:13px 20px;border-radius:99px;box-shadow:0 6px 24px #0008;font-size:15px}
+.scen{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.scen a{border:1px solid var(--line);border-radius:10px;padding:10px 16px;text-decoration:none;color:var(--cream);font-size:14px;background:#191631}
+.scen a:hover{border-color:var(--amber);color:var(--amber)}
+.langde{background:#191631;border:1px dashed var(--slate);border-radius:12px;padding:14px 18px;font-size:14px;color:#CFC9DC;margin:14px 0}
+@media(max-width:520px){nav a{padding:6px 7px;font-size:12px}.ghost{margin-left:0;margin-top:10px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<!-- logo mark: rounded-square camera frame, amber lens ring, spark -->
+<symbol id="logomark" viewBox="0 0 64 64">
+<rect x="4" y="4" width="56" height="56" rx="16" fill="none" stroke="#F5F1E8" stroke-width="4"/>
+<circle cx="32" cy="34" r="13" fill="none" stroke="#FFB547" stroke-width="5"/>
+<path d="M47 13l2.2 5.2 5.2 2.2-5.2 2.2L47 27.8l-2.2-5.2-5.2-2.2 5.2-2.2z" fill="#FFB547"/>
+</symbol>
+<!-- flat illustrated person -->
+<symbol id="person" viewBox="0 0 80 110">
+<rect x="31" y="40" width="18" height="28" rx="7" fill="var(--sk,#C68863)"/><circle cx="40" cy="30" r="17" fill="var(--sk,#C68863)"/>
+<path d="M23 30c0-12 8-19 17-19s17 7 17 19c0 2-.4 3-1 3-3-8-8-11-16-11s-13 3-16 11c-.6 0-1-1-1-3z" fill="var(--hr,#2B2118)"/>
+<path d="M12 110c0-32 12-46 28-46s28 14 28 46z" fill="var(--sh,#3FD0FF)"/>
+</symbol>
+</defs>
+</svg>
+
+<header class="top"><div class="topin">
+<svg width="34" height="34"><use href="#logomark"/></svg>
+<div><div class="brandname">Flash Company</div><div class="brandsub">EVENT BOOTHS</div></div>
+<nav id="nav">
+<a href="#home" data-r="home">Home</a>
+<a href="#outcomes" data-r="outcomes">Outcomes</a>
+<a href="#packages" data-r="packages">Packages</a>
+<a href="#included" data-r="included">What's included</a>
+<a href="#hardware" data-r="hardware">Hardware</a>
+<a href="#area" data-r="area">Service area</a>
+<a href="#tour" data-r="tour">Demo tour</a>
+<a href="#faq" data-r="faq">FAQ</a>
+</nav>
+</div></header>
+
+<main class="wrap">
+
+<section class="page" id="p-home">
+<div class="hero">
+<div class="kicker">Photo game booths for events</div>
+<h1 class="big">Your event, on every photo.</h1>
+<p class="lede">A Flash Company booth turns a photo into a 30-second game your guests actually play. Every card carries your brand home on their phone, with their consent, and shows you what it brought back.</p>
+<a class="cta" href="#tour">See the demo</a><a class="ghost" href="#quote">Request a quote</a>
+</div>
+<div class="pillars">
+<div class="pillar"><h3>Attention</h3><p>A queue forms on its own. Guests walk up for the photo and stay for the game. Your stand or party becomes the place people gather.</p></div>
+<div class="pillar"><h3>Content that leaves the event</h3><p>Each guest takes a branded photo card home on their phone and can share it. Your event keeps travelling after the doors close.</p></div>
+<div class="pillar"><h3>Leads with consent</h3><p>Guests choose what happens to their photo before anything is stored. You see only opted-in leads, with the consent they gave.</p></div>
+<div class="pillar"><h3>Entertainment IP</h3><p>The Catch Crew game, team missions, the logo mosaic and the prize draw are our own formats, built for booths and tuned over many test runs.</p></div>
+</div>
+<h2 class="sec">Built for</h2>
+<div class="strip"><span>Company events</span><span>Team days</span><span>Trade fair stands</span><span>Weddings</span><span>Birthdays</span><span>Customer events</span></div>
+<div class="shot">
+<svg viewBox="0 0 760 300" role="img" aria-label="Illustrated fair crowd at a booth">
+<rect width="760" height="300" fill="#191631"/>
+<rect x="300" y="40" width="160" height="220" rx="18" fill="#14122B" stroke="#2C2848" stroke-width="2"/>
+<rect x="318" y="60" width="124" height="150" rx="10" fill="#0B0B10"/>
+<circle cx="380" cy="135" r="34" fill="none" stroke="#FFB547" stroke-width="6"/>
+<text x="380" y="245" text-anchor="middle" fill="#6B6880" font-size="13" font-family="system-ui">FLASH COMPANY</text>
+<use href="#person" x="30" y="90" width="90" height="124" style="--sk:#8D5524;--hr:#111;--sh:#6E4BFF"/>
+<use href="#person" x="110" y="100" width="82" height="113" style="--sk:#F1C27D;--hr:#5A3825;--sh:#FF5D8F"/>
+<use href="#person" x="180" y="95" width="86" height="118" style="--sk:#C68863;--hr:#2B2118;--sh:#3FD0FF"/>
+<use href="#person" x="480" y="95" width="86" height="118" style="--sk:#4A2C17;--hr:#0D0A08;--sh:#FFD23F"/>
+<use href="#person" x="555" y="100" width="82" height="113" style="--sk:#E0AC69;--hr:#3B2A1A;--sh:#3FD0FF"/>
+<use href="#person" x="625" y="90" width="90" height="124" style="--sk:#8D5524;--hr:#241A12;--sh:#FF5D8F"/>
+<use href="#person" x="240" y="115" width="70" height="96" style="--sk:#F1C27D;--hr:#7A4A21;--sh:#6E4BFF"/>
+<use href="#person" x="450" y="115" width="70" height="96" style="--sk:#C68863;--hr:#111;--sh:#FF5D8F"/>
+</svg>
+<div class="chip">Illustration</div>
+</div>
+<p class="cap">A fair stand scenario. Sample people are illustrated, not real guests.</p>
+<h2 class="sec">Packages at a glance</h2>
+<p class="sub">Starter from about CHF 490, Event from about CHF 990, Fair from about CHF 1,690. Estimates, final quote on request. <a href="#packages">See packages</a></p>
+<h2 class="sec">Common questions</h2>
+<p class="sub">Setup takes about 45 minutes. Guests play in English or German. Nothing is stored without a guest's yes. <a href="#faq">Read the FAQ</a></p>
+<div class="card" style="text-align:center;padding:34px">
+<h2 class="gh" style="font-size:clamp(22px,3.4vw,30px);margin-bottom:10px">Planning an event?</h2>
+<p class="sub" style="margin:0 auto 18px">Tell us the date and the crowd. We come back with a setup and a price.</p>
+<a class="cta" href="#quote">Request a quote</a>
+</div>
+</section>
+
+<section class="page" id="p-outcomes">
+<h2 class="sec">What you get out of it</h2>
+<p class="sub">Every booking ends with a results page for your event: what was played, who came back, and the leads who said yes.</p>
+<div class="grid2">
+<div class="card"><h3 class="gh" style="color:var(--amber)">During the event</h3><p class="sub" style="margin:0">A working attraction: photos, a 30-second game, a live TV view for the room, and a queue that advertises itself.</p></div>
+<div class="card"><h3 class="gh" style="color:var(--amber)">After the event</h3><p class="sub" style="margin:0">Branded cards on your guests' phones, follow-up cards on day 3 and day 14 for those who asked, and a one-page summary you can forward to your marketing lead.</p></div>
+<div class="card"><h3 class="gh" style="color:var(--amber)">Leads you can use</h3><p class="sub" style="margin:0">Only guests who opted in appear as leads, each with the consent text and date they agreed to. No inferred age, no inferred gender, no surprises.</p></div>
+<div class="card"><h3 class="gh" style="color:var(--amber)">Proof it worked</h3><p class="sub" style="margin:0">Participants, return visits, shares and cost per lead, shown as simple numbers a non-technical colleague can read.</p></div>
+</div>
+</section>
+
+<section class="page" id="p-packages">
+<h2 class="sec">Packages</h2>
+<p class="sub">Three setups, one booth. Every package includes delivery, setup, a host briefing and the results page after your event.</p>
+<div class="grid3">
+<div class="pkg"><h3>Starter</h3><div class="price">ca. CHF 490</div><div class="est">Estimate, final quote on request · Richtpreise, unverbindlich</div>
+<ul><li>One event scenario</li><li>Logo frame on every photo</li><li>QR download to the guest's phone</li><li>Results page after the event</li><li>CSV export of opted-in leads</li></ul></div>
+<div class="pkg hot"><h3>Event</h3><div class="price">ca. CHF 990</div><div class="est">Estimate, final quote on request · Richtpreise, unverbindlich</div>
+<ul><li>Everything in Starter</li><li>Branded Catch Crew game</li><li>Team missions and leaderboard</li><li>Logo mosaic wall</li><li>Day 3 and day 14 follow-up cards</li><li>One-page summary for your marketing lead</li></ul></div>
+<div class="pkg"><h3>Fair</h3><div class="price">ca. CHF 1'690</div><div class="est">Estimate, final quote on request · Richtpreise, unverbindlich</div>
+<ul><li>Everything in Event</li><li>Hourly prize draw</li><li>Sponsor unlock moment</li><li>Wish wall</li><li>TV landscape view for the hall</li><li>Two languages at the booth</li></ul></div>
+</div>
+<p class="extras">Extras: additional language ca. CHF 90 · additional event day +50%. Estimates, final quote on request.</p>
+</section>
+
+<section class="page" id="p-included">
+<h2 class="sec">What is included</h2>
+<p class="sub">The booth, the game, the cards, the results. And a clear promise about guest data: each mode says exactly what it does.</p>
+<div class="grid2">
+<div class="card"><h3 class="gh" style="color:var(--amber)">Screen or print only</h3><p class="sub" style="margin:0">The guest's photo is shown on screen or printed, and nothing is stored. That is the default until a guest actively agrees to more.</p></div>
+<div class="card"><h3 class="gh" style="color:var(--amber)">Stored with consent</h3><p class="sub" style="margin:0">If a guest agrees, their photo card is stored up to 30 days so they can download it, then deleted. They can delete it sooner from the link on their card. Under 16, a parent or guardian must agree before anything is stored.</p></div>
+<div class="card"><h3 class="gh" style="color:var(--amber)">Sharing is the guest's choice</h3><p class="sub" style="margin:0">Anyone with the guest's link sees their card. The host or the event wall sees a photo only if the guest ticks that option.</p></div>
+<div class="card"><h3 class="gh" style="color:var(--amber)">What we never do</h3><p class="sub" style="margin:0">We do not guess age or gender and we do not recognise faces. An email or phone number is stored only if the guest enters one to receive cards.</p></div>
+</div>
+<p class="sub" style="margin-top:16px">Data is stored in the EU. Guests can stop follow-up cards at any time from the link in every card.</p>
+</section>
+
+<section class="page" id="p-hardware">
+<h2 class="sec">Hardware and setup</h2>
+<p class="sub">One self-contained booth. We deliver, set up, and brief your team or host.</p>
+<table class="spec">
+<tr><th>Footprint</th><td>About 2 × 2 m including queue space</td></tr>
+<tr><th>Power</th><td>One standard 230 V socket</td></tr>
+<tr><th>Network</th><td>Works offline; venue Wi-Fi or 4G for live TV view and instant delivery</td></tr>
+<tr><th>Setup time</th><td>About 45 minutes before doors</td></tr>
+<tr><th>Booth screen</th><td>Touch display, camera and light built in</td></tr>
+<tr><th>Guest side</th><td>Guests use their own phone, no app to install</td></tr>
+<tr><th>Room view</th><td>Optional TV or projector feed for mosaic, leaderboard and draw</td></tr>
+<tr><th>Languages</th><td>English and German at the booth; French and Italian as an add-on</td></tr>
+</table>
+</section>
+
+<section class="page" id="p-area">
+<h2 class="sec">Service area</h2>
+<p class="sub">We serve Switzerland, with German-speaking Switzerland first. Zurich, Bern, Basel, Lucerne, St. Gallen and the areas between are standard bookings; the rest of the country on request.</p>
+<div class="langde"><b class="gh">Einsatzgebiet:</b> Wir arbeiten in der ganzen Schweiz, zuerst in der Deutschschweiz. Zürich, Bern, Basel, Luzern und St. Gallen sind Standard, andere Regionen auf Anfrage. Alle Preise sind Richtpreise, unverbindlich: ca. CHF 490 / 990 / 1'690 je nach Paket.</div>
+<p class="sub">Events just across the border (southern Germany, Austria, Alsace) are possible when dates allow.</p>
+</section>
+
+<section class="page" id="p-tour">
+<h2 class="sec">Demo tour</h2>
+<p class="sub">The demo is a working booth build with sample data. Pick a scenario and walk through it like a guest would. Opens in a new tab.</p>
+<div class="scen">
+<a href="booth.html?scenario=fair" target="_blank" rel="noopener">Trade fair stand</a>
+<a href="booth.html?scenario=company" target="_blank" rel="noopener">Company event</a>
+<a href="booth.html?scenario=wedding" target="_blank" rel="noopener">Wedding</a>
+<a href="booth.html?scenario=client" target="_blank" rel="noopener">Customer event</a>
+</div>
+<div class="grid2">
+<div class="shot">
+<svg viewBox="0 0 380 210" role="img" aria-label="Illustrated wedding couple with two guests">
+<rect width="380" height="210" fill="#191631"/>
+<use href="#person" x="60" y="40" width="110" height="151" style="--sk:#C68863;--hr:#2B2118;--sh:#F5F1E8"/>
+<use href="#person" x="150" y="35" width="115" height="158" style="--sk:#8D5524;--hr:#0D0A08;--sh:#E6A8B8"/>
+<use href="#person" x="255" y="60" width="85" height="117" style="--sk:#F1C27D;--hr:#5A3825;--sh:#6E4BFF"/>
+<use href="#person" x="10" y="70" width="80" height="110" style="--sk:#4A2C17;--hr:#111;--sh:#3FD0FF"/>
+</svg>
+<div class="chip">Illustration</div>
+</div>
+<div class="shot">
+<svg viewBox="0 0 380 210" role="img" aria-label="Illustrated corporate team of five">
+<rect width="380" height="210" fill="#191631"/>
+<use href="#person" x="20" y="55" width="95" height="131" style="--sk:#F1C27D;--hr:#3B2A1A;--sh:#4A4580"/>
+<use href="#person" x="95" y="45" width="105" height="144" style="--sk:#8D5524;--hr:#111;--sh:#3FD0FF"/>
+<use href="#person" x="180" y="50" width="100" height="138" style="--sk:#E0AC69;--hr:#7A4A21;--sh:#4A4580"/>
+<use href="#person" x="260" y="55" width="95" height="131" style="--sk:#4A2C17;--hr:#0D0A08;--sh:#FF5D8F"/>
+<use href="#person" x="135" y="90" width="70" height="96" style="--sk:#C68863;--hr:#241A12;--sh:#FFB547"/>
+</svg>
+<div class="chip">Illustration</div>
+</div>
+</div>
+<p class="cap">Wedding and company scenarios. Sample people are illustrated, not real guests.</p>
+<div class="card">
+<h3 class="gh" style="color:var(--amber);margin-bottom:8px">Try the full loop</h3>
+<p class="sub" style="margin:0">Take a photo, play the 30-second game (15 seconds in the fair variant), agree or decline storage, and see the card a guest would get. Everything in the demo is sample data and nothing leaves your browser account.</p>
+</div>
+</section>
+
+<section class="page" id="p-faq">
+<h2 class="sec">FAQ</h2>
+<div class="faq">
+<details open><summary>How long does a guest spend at the booth?</summary><p>About a minute: a photo, a 30-second game (15 seconds in the fair variant), and the card on their phone. The queue keeps moving.</p></details>
+<details><summary>Do guests need to install an app?</summary><p>No. The card arrives over a link or QR code and opens in the phone's browser.</p></details>
+<details><summary>What happens to guest photos?</summary><p>By default, nothing is stored: the photo is shown on screen or printed only. If a guest agrees, the card is stored up to 30 days so they can download it, then deleted. They can delete it sooner from the link on their card. Under 16, a parent or guardian must agree first.</p></details>
+<details><summary>Which languages does the booth speak?</summary><p>English and German are included. French and Italian are available as an add-on (ca. CHF 90 per language).</p></details>
+<details><summary>What do you need from the venue?</summary><p>About 2 × 2 m of floor and one 230 V socket. Venue Wi-Fi or 4G helps for live TV and instant delivery, but the booth also works offline.</p></details>
+<details><summary>Can the booth match our brand?</summary><p>Yes. Logo frame, colours, headline and card text are set per event, and the game carries your brand name.</p></details>
+<details><summary>What do we receive afterwards?</summary><p>A results page with participants, return visits, shares and opted-in leads, a CSV export, and on Event and Fair a one-page summary you can forward.</p></details>
+<details><summary>Are the prices final?</summary><p>No. All prices are estimates (Richtpreise, unverbindlich). The final quote depends on date, location and setup.</p></details>
+</div>
+</section>
+
+<section class="page" id="p-quote">
+<h2 class="sec">Request a quote</h2>
+<p class="sub">Tell us about your event and we come back with a setup and a price. All prices are estimates, final quote on request.</p>
+<form class="quote" id="qform">
+<label for="qn">Name</label><input id="qn" type="text" autocomplete="name">
+<label for="qm">Email</label><input id="qm" type="email" autocomplete="email">
+<label for="qd">Event date</label><input id="qd" type="text" placeholder="e.g. June 2027">
+<label for="qt">Event type</label><select id="qt"><option>Company event</option><option>Trade fair stand</option><option>Wedding</option><option>Birthday</option><option>Customer event</option><option>Other</option></select>
+<label for="qg">Guests (about)</label><input id="qg" type="text" inputmode="numeric" placeholder="e.g. 120">
+<label for="qx">Anything else</label><textarea id="qx" rows="3"></textarea>
+<button class="cta send" type="submit">Request a quote</button>
+<p class="formnote">Demo build: this form is not connected yet. In the live version it sends to <span style="color:var(--cream)">quotes@flash-company.example</span> (placeholder).</p>
+</form>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+<span>Flash Company · Event booths</span>
+<span>Demo build with sample data, not a public offer</span>
+<span>Sample people are illustrated, not real guests.</span>
+<span>Contact: quotes@flash-company.example (placeholder)</span>
+<span>Imprint: placeholder · Privacy: placeholder</span>
+</div></footer>
+
+<a id="stickyquote" href="#quote">Request a quote</a>
+
+<script>
+const routes=['home','outcomes','packages','included','hardware','area','tour','faq','quote'];
+function go(){let r=(location.hash||'#home').slice(1);if(!routes.includes(r))r='home';
+routes.forEach(x=>{const s=document.getElementById('p-'+x);if(s)s.classList.toggle('on',x===r)});
+document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));
+window.scrollTo(0,0)}
+addEventListener('hashchange',go);go();
+document.getElementById('qform').addEventListener('submit',e=>{e.preventDefault();
+const b=e.target.querySelector('.send');b.textContent='Not connected in this demo build';setTimeout(()=>b.textContent='Request a quote',2500)});
+</script>
+</body>
+</html>
