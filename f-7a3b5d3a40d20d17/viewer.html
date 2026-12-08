@@ -147,6 +147,7 @@ if(DAY==='3'){$('d3hint').textContent=VL==='de'?'Tag 14: Ein Dankeschön von Dem
 if(DAY==='14'&&VL==='de'){$('kick14').textContent='Demo Fair 2027 · TAG 14';$('d14reward').textContent='10 % Rabatt am Stand';$('d14head').textContent='Tag 14. Letzter Tag.';$('d14sub').textContent='Deine Karte zeigt deinen Bestwert und dein Level. Letzte Chance für die Verlosung.';$('d14valid').textContent='Bis Tag 30 abholen.';$('d14claim').textContent='Belohnung abholen';$('d14note').textContent='Wenn du sie abholst, halten wir fest, dass sie abgeholt wurde.';}
 
 if(DAY==='3'||DAY==='14'){const pv=VL==='de'?'Vorschau, Beispieldaten':'Preview, sample data';$('smp3').textContent=pv;$('smp14').textContent=pv}
+if(VL==='de'){$('d1s').textContent='Tag 1';$('d3s').textContent='Tag 3';$('d14s').textContent='Tag 14'}
 /* wedding mode (sample data): ?mode=wedding&couple=Zoe%20%26%20Max [&privacy=print] */
 const WED=q.get('mode')==='wedding',WC=(q.get('couple')||'Zoe & Max').slice(0,40),WPR=q.get('privacy')==='print';
 const W4={};const L=VL;
