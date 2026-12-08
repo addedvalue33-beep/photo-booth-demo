@@ -31,6 +31,9 @@ function confetti(x,y){
   }
   setTimeout(function(){L.remove()},1300);
 }
+function isDE(){return /^de/i.test(H.lang||'')||/[?&]lang=de/i.test(Q)}
+function lvName(n){n=(n||'').replace(/^\s*(Level|Stufe)\s*/i,'').trim();if(isDE()&&/^silver$/i.test(n))n='Silber';return n}
+function lvUp(n){return (isDE()?'Level-up: ':'Level up: ')+lvName(n)}
 function countUp(el,to,dur){
   if(!el)return;to=parseInt(to,10);if(isNaN(to)||RM)return;
   var t0=performance.now();el.textContent='0';
@@ -132,6 +135,15 @@ function booth(){
 
   /* result card */
   var pe=$('pe');
+  window.FCM.demoResult=function(score,lang){
+    var p=$('pe');if(!p)return;score=+score||250;var nm=score>=300?'Star':score>=200?'Gold':score>=100?'Silver':'Bronze';
+    if(lang==='de')H.lang='de';
+    p.classList.remove('show');var m=p.querySelector('.m-slices');if(m)m.remove();m=p.querySelector('.m-lvbar');if(m)m.remove();
+    $('pe-s').textContent=String(score);$('pe-lv').textContent=(lang==='de'?'Stufe ':'Level ')+(lang==='de'&&nm==='Silver'?'Silber':nm);
+    p.style.transform='translate(16px,40px) scale(.62)';p.style.opacity='';
+    setTimeout(function(){p.classList.add('show')},30);
+  };
+  var dm=/[?&]fxdemo=(\d+)/.exec(Q);if(dm)setTimeout(function(){FCM.demoResult(dm[1],/lang=de/.test(Q)?'de':'')},900);
   if(pe){
     var wasShow=false;
     new MutationObserver(function(){
@@ -152,13 +164,13 @@ function booth(){
     var b=$('pe-lv'),name=(b&&b.textContent||'').trim();
     if(b&&/gold|star/i.test(name)){
       an(b,[{transform:'rotateY(180deg)'},{transform:'rotateY(0)'}],{duration:HERO,easing:OUT});
-      var r=mk('div','m-ribbon',pe);r.textContent='Level up: '+name;
+      var r=mk('div','m-ribbon',pe);r.textContent=lvUp(name);
       an(r,[{transform:'translateX(-110%)'},{transform:'none'}],{duration:UI*2,easing:OUT,fill:'backwards'});
       setTimeout(function(){r.remove()},3500);
       var bb=pe.getBoundingClientRect();if(V2){var L=mk('div','',pe);L.style.cssText='position:absolute;inset:0;pointer-events:none;overflow:hidden';ripple(bb.width/2,bb.height*.3,L);setTimeout(function(){L.remove()},900)}else confetti(bb.left+bb.width/2,bb.top+bb.height*.3);
     }else if(b&&/silver|silber/i.test(name)){
       an(b,[{transform:'rotateY(180deg)'},{transform:'rotateY(0)'}],{duration:HERO,easing:OUT});
-      var r2=mk('div','m-ribbon',pe);r2.textContent='Level up: '+name;an(r2,[{transform:'translateX(-110%)'},{transform:'none'}],{duration:UI*2,easing:OUT,fill:'backwards'});setTimeout(function(){r2.remove()},3500);
+      var r2=mk('div','m-ribbon',pe);r2.textContent=lvUp(name);an(r2,[{transform:'translateX(-110%)'},{transform:'none'}],{duration:UI*2,easing:OUT,fill:'backwards'});setTimeout(function(){r2.remove()},3500);
     }
   }
 }
