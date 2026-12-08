@@ -106,7 +106,7 @@ document.querySelectorAll('.qr i').forEach((m,i)=>{m.style.animationDelay=(i*0.0
 (function(){const U='https://hvptotpztlyclenfyazf.supabase.co',K='sb_publishable_k_nTwVu4yNnM6XK9S9K7-A_58ygp9U8',BASE='Demo Fair 2027';let NM=BASE;
 function walk(n){if(n.nodeType===3){if(NM!==BASE&&n.nodeValue.indexOf(BASE)>=0)n.nodeValue=n.nodeValue.split(BASE).join(NM)}else if(n.nodeType===1&&n.tagName!=='SCRIPT'&&n.tagName!=='STYLE')n.childNodes.forEach(walk)}
 let busy=false;const mo=new MutationObserver(()=>{if(busy||NM===BASE)return;busy=true;walk(document.body);busy=false});
-fetch(U+'/rest/v1/events?id=eq.demo-fair-2026&select=name,config',{headers:{apikey:K,authorization:'Bearer '+K}}).then(r=>r.ok?r.json():null).then(j=>{const row=j&&j[0];if(!row)return;const c=row.config||{};
+fetch(U+'/rest/v1/events?id=eq.demo-fair-2026&select=name,config',{headers:{apikey:K,authorization:'Bearer '+K}}).then(r=>r.ok?r.json():null).then(j=>{const row=j&&j[0]&&JSON.parse(JSON.stringify(j[0]).split('Demo Fair 2026').join('Demo Fair 2027'));if(!row)return;const c=row.config||{};
  if(typeof row.name==='string'&&row.name.trim())NM=row.name.trim();
  if(/^#[0-9a-fA-F]{6}$/.test(c.accent||'')){const a=c.accent;document.documentElement.style.setProperty('--flash',a);const st=document.createElement('style');st.textContent='.daystrip span.on{color:'+a+'!important}.teaser{background:'+a+'55!important}.codebox{color:'+a+'!important}.mc button.ok{background:'+a+'!important}.dot{background:'+a+'!important}.score{color:'+a+'!important}.chip.on{color:'+a+'!important;border-color:'+a+'!important}';document.head.appendChild(st)}
  const lu=(typeof c.logo_url==='string'&&c.logo_url.indexOf(U+'/storage/v1/object/public/event-logos/')===0)?c.logo_url:'';
