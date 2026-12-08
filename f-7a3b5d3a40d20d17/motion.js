@@ -5,7 +5,8 @@
 var Q=location.search;
 if(/autotest|btest|nomotion|freeze|[?&]fz=/i.test(Q))return;
 var D=document,H=D.documentElement;
-var V2=/[?&]fx=2/.test(Q)||(function(){try{return localStorage.getItem('fcm_fx')==='2'}catch(e){return false}})();
+/* fx=2 layer is the default; ?fx=1 (or localStorage fcm_fx=1) returns to the first-spec layer */
+var V2=!(/[?&]fx=1/.test(Q)||(function(){try{return localStorage.getItem('fcm_fx')==='1'}catch(e){return false}})());
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var cs=getComputedStyle(H);
 function tok(n,d){var v=cs.getPropertyValue(n).trim();return v||d}
