@@ -54,7 +54,7 @@ function booth(){
     var anchor=s.querySelector('.sub'),host=anchor?anchor.parentNode:s;
     if(V2){
       var w=mk('div','m-slices');w.style.cssText='display:flex;gap:4px;height:34px;width:min(86vw,460px);margin:6px auto;border-radius:10px;overflow:hidden';
-      var names=['Bronze','Silver','Gold','Star'],cols=['#C58A5B','#C9CED6','#FFD23F','#FF5C8A'],lv=fin>=300?3:fin>=200?2:fin>=100?1:0;
+      var names=['Bronze',isDE()?'Silber':'Silver','Gold','Star'],cols=['#C58A5B','#C9CED6','#FFD23F','#FF5C8A'],lv=fin>=300?3:fin>=200?2:fin>=100?1:0;
       names.forEach(function(n,i){var d=mk('div','',w);d.textContent=n;d.style.cssText='flex:'+(i===lv?'3':'1')+' 1 0;min-width:0;background:'+cols[i]+';color:#14122B;font:700 12px/34px Arial;text-align:center;overflow:hidden;opacity:'+(i<=lv?1:.45);if(i===lv)an(d,[{flexGrow:1},{flexGrow:3}],{duration:450,easing:OUT})});
       host.insertBefore(w,anchor?anchor.nextSibling:null);
     }
@@ -205,7 +205,7 @@ function booth(){
 
 function slices(pe,sc){
   if(pe.querySelector('.m-slices'))return;var row=pe.querySelector('.score');if(!row)return;
-  var lv=sc>=300?3:sc>=200?2:sc>=100?1:0,names=['Bronze','Silver','Gold','Star'],cols=['#C58A5B','#C9CED6','#FFD23F','#FF5C8A'];
+  var lv=sc>=300?3:sc>=200?2:sc>=100?1:0,names=['Bronze',isDE()?'Silber':'Silver','Gold','Star'],cols=['#C58A5B','#C9CED6','#FFD23F','#FF5C8A'];
   var w=mk('div','m-slices');w.style.cssText='display:flex;gap:4px;height:34px;margin:8px 0;border-radius:10px;overflow:hidden';
   names.forEach(function(n,i){var d=mk('div','',w);d.textContent=n;d.style.cssText='flex:'+(i===lv?'3':'1')+' 1 0;min-width:0;background:'+cols[i]+';color:#14122B;font:700 11px/34px Arial;text-align:center;overflow:hidden;white-space:nowrap;opacity:'+(i<=lv?1:.45);
     if(i===lv)an(d,[{flexGrow:1},{flexGrow:3}],{duration:450,easing:OUT})});
