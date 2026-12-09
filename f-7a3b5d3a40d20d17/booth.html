@@ -2556,6 +2556,7 @@ function bkApply(name,cfg){
  if(!BK.cardsOn){T.en.cb3='We store your photo.';T.de.cb3='Wir speichern dein Foto.';T.fr.cb3='Nous conservons votre photo.';T.it.cb3='Conserviamo la sua foto.'}
  const i18nX=cfg.i18n_extra===true;BK.i18nX=i18nX;document.querySelectorAll('#lang button[data-l="fr"],#lang button[data-l="it"]').forEach(b=>b.style.display=i18nX?'':'none');{const ln=$('langnote');if(ln)ln.style.display=i18nX?'none':''}if(!i18nX&&(L==='fr'||L==='it'))L='en';
  if(!new URLSearchParams(location.search).get('lang')&&(cfg.lang==='en'||cfg.lang==='de')&&cfg.lang!==L)L=cfg.lang;
+ if(!new URLSearchParams(location.search).get('lang')&&/^de/i.test(navigator.language||''))L='de';
  tr();
 }
 async function bkHash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -2599,7 +2600,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closePE()});
 $('snd').onclick=()=>{snd=!snd;$('snd').setAttribute('aria-pressed',snd);$('snd').textContent=snd?T[L].sndon:T[L].sndoff;if(snd)beep(660,.1)};
 tr();
 let lp;$('phone').addEventListener('pointerdown',()=>{lp=setTimeout(openPE,800)});['pointerup','pointerleave'].forEach(e=>$('phone').addEventListener(e,()=>clearTimeout(lp)));
-const q=new URLSearchParams(location.search);if(q.get('lang')){L=q.get('lang');tr()}
+const q=new URLSearchParams(location.search);if(q.get('lang')){L=q.get('lang');tr()}else if(/^de/i.test(navigator.language||'')&&L!=='de'){L='de';tr()}
 if(q.get('loopt'))document.documentElement.style.setProperty('--lt',-q.get('loopt')+'s');
 if(q.has('test'))document.body.classList.add('test');
 if(q.get('measure'))setTimeout(measure,q.get('open')?1500:500);
@@ -3049,7 +3050,7 @@ W3.SCEN={fair:{name:'Demo Fair 2027',cfg:{accent:'#FFD23F',game_seconds:15,draw:
  company:{name:'Alpina Demo AG',cfg:{logo:'ALPINA DEMO',accent:'#00A3A3',attract_headline:'Play for the Alpina prize at stand B12',stand:'B12',sponsor:'Alpina Demo AG',sponsor_line:'Fictional company, sample data',card_title:'Thank you for visiting Alpina Demo AG.',card_title_de:'Danke für deinen Besuch bei Alpina Demo AG.',card_line_de:'Zeig diese Karte am Stand B12.',card_line:'Your card is on your phone. Show it at stand B12.',draw:{on:true,organiser:'Alpina Demo AG (sample organiser)',prize:'Smart watch, worth CHF 450 (sample prize)',deadline:'Sample date: 31 Jan 2027'}}},
  wedding:{name:'Zoe & Max',cfg:{mode:'wedding',couple:'Zoe & Max',accent:'#E6A8B8',wishes:true}},
  client:{name:'Seeblick Demo AG',cfg:{logo:'SEEBLICK',accent:'#1F5FBF',stand:'Hall 2, stand 214',sponsor:'Seeblick Demo AG',sponsor_line:'Fictional client, sample data',teams:['Team Alpine','Team Lake'],draw:{on:true,organiser:'Seeblick Demo AG (sample organiser)',prize:'CHF 500 voucher (sample prize)',deadline:'Sample date: 31 Jan 2027'}}}};
-W3.scenario=k=>{const p=W3.SCEN[k];if(!p)return false;bkApply(p.name,JSON.parse(JSON.stringify(p.cfg)));return true};
+W3.scenario=k=>{const p=W3.SCEN[k];if(!p)return false;bkApply(p.name,JSON.parse(JSON.stringify(p.cfg)));W3.fixSecs();return true};W3.fixSecs=()=>{const g=BK.gameSeconds;if(g!==10&&g!==15)return;['en','de'].forEach(k=>{T[k].goal=T[k].goal.replace(/\d+ (seconds|Sekunden)/,g+' $1');T[k].attl=T[k].attl.replace(/\d+-second/,g+'-second').replace(/Spiel \d+ Sekunden/,'Spiel '+g+' Sekunden')});$('tm').textContent=g;tr()};
 if(q.get('scenario'))W3.scenario(q.get('scenario'));
 if(q.get('scr')){const _sn=parseInt(q.get('scr'));if(![13,16,17].includes(_sn))setTimeout(()=>go(_sn),400)}
 {const st=+q.get('step');if(st===6||st>=11)go(st)}
