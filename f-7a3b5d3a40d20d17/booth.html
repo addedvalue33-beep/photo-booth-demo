@@ -3370,11 +3370,11 @@ const pre=document.createElement('pre');pre.id='meas';pre.textContent=r.join('\n
 #w4ld{display:none;font:600 clamp(18px,1.9vw,28px)/1.3 Inter,sans-serif;color:#b4b0c0;text-align:center;max-width:min(92vw,1000px);margin:6px auto 0}#w4ld b{color:var(--flash)}
 .w4warm{display:none;font:600 20px/1.35 Fraunces,Georgia,serif;color:var(--flash);margin:0 0 8px}body.wedding .w4warm{display:block}
 #w4lv{margin:10px auto 0;width:min(86vw,560px);text-align:center;font:600 clamp(18px,1.8vw,26px) Inter,sans-serif}#w4lv .w4bar{height:14px;border-radius:99px;background:#ffffff26;margin-top:8px;overflow:hidden}#w4lv .w4bar i{display:block;height:100%;width:0;background:var(--flash);border-radius:99px;transition:width .6s}
-.fp.w4c{color:#FFD23F;font-weight:800;margin-top:-34px;white-space:nowrap}@media(prefers-reduced-motion:reduce){#w4lv .w4bar i{transition:none}}</style><script id="w4">(()=>{
+.fp.w4c{color:#FFD23F;font-weight:800;margin-top:-66px;white-space:nowrap;font-size:18px}#spon.in0{position:static!important;margin:10px 0 0;padding:0 12px;font-size:13px}#spon.in0 small{font-size:11px}@media(prefers-reduced-motion:reduce){#w4lv .w4bar i{transition:none}}</style><script id="w4">(()=>{
 const tx={en:{lead:'{n} leads with {p} pts (sample scores). Play to score for your team.',cmb:'Combo x{n}',top:'Top level reached. Well played.',nx:'{l} at {t}: {m} points to go',warm:'A small keepsake from the day of {c}.',warm0:'A small keepsake from the day.'},
 de:{lead:'{n} führt mit {p} Pkt. (Beispielwerte). Spiel für dein Team.',cmb:'Serie x{n}',top:'Höchstes Level erreicht. Stark gespielt.',nx:'{l} bei {t}: noch {m} Punkte',warm:'Ein kleines Andenken an den Tag von {c}.',warm0:'Ein kleines Andenken an diesen Tag.'}};
-const t=(k,o)=>{let s=(tx[L]||tx.en)[k];for(const x in(o||{}))s=s.replace('{'+x+'}',o[x]);return s};
-window.w4cmb=(e,n)=>{const f=$('field');if(!f)return;const p=document.createElement('span');p.className='fp w4c';p.textContent=t('cmb',{n});p.style.left=e.offsetLeft+10+'px';p.style.top=e.offsetTop+'px';f.appendChild(p);setTimeout(()=>p.remove(),700)};
+const t=(k,o)=>{let s=(tx[L]||tx.en)[k];for(const x in(o||{}))s=s.replace('{'+x+'}',o[x]);if(k==='nx'&&o.m===1)s=s.replace('points to go','point to go').replace('Punkte','Punkt');return s};
+window.w4cmb=(e,n)=>{const f=$('field');if(!f)return;const p=document.createElement('span');p.className='fp w4c';p.textContent=t('cmb',{n});p.style.left=Math.max(4,Math.min(e.offsetLeft-6,f.clientWidth-130))+'px';p.style.top=e.offsetTop+'px';f.appendChild(p);setTimeout(()=>p.remove(),700)};
 const att=$('att');const ld=document.createElement('div');ld.id='w4ld';att.parentNode.insertBefore(ld,att.nextSibling);
 const s10=$('finlv').closest('.sub');const lv=document.createElement('div');lv.id='w4lv';lv.innerHTML='<span id="w4lvt"></span><div class="w4bar"><i id="w4lvf"></i></div>';s10.parentNode.insertBefore(lv,s10.nextSibling);
 const wm=document.createElement('p');wm.className='w4warm';wm.id='w4warm';const cs=$('s8').querySelector('.csum');cs.parentNode.insertBefore(wm,cs);
@@ -3385,7 +3385,8 @@ function upd(){try{
  if(!nx){tt.textContent=t('top');fl.style.width='100%'}else{const lo=nx[0]-100;tt.textContent=t('nx',{l:nx[1][L]||nx[1].en,t:nx[0],m:nx[0]-sv});fl.style.width=Math.max(4,Math.round((sv-lo)/100*100))+'%'}
  const c=(W2.cfg&&W2.cfg.couple)||'';wm.textContent=c?t('warm',{c}):t('warm0');
 }catch(e){}}
-const _g=go;go=function(n){_g(n);upd()};
-document.addEventListener('click',()=>setTimeout(upd,60),true);setInterval(upd,1500);upd();
+const sp=$('spon'),s0=$('s0'),fo=$('foot');function place(){try{const m=innerWidth<=640&&sp.style.display!=='none'&&cur===0;if(m&&sp.parentNode!==s0){sp.classList.add('in0');s0.appendChild(sp)}else if(!m&&sp.parentNode===s0){sp.classList.remove('in0');fo.parentNode.insertBefore(sp,fo)}}catch(e){}}
+const _g=go;go=function(n){_g(n);place();upd()};addEventListener('resize',place);
+document.addEventListener('click',()=>setTimeout(upd,60),true);setInterval(()=>{place();upd()},1500);place();upd();
 })()</script>
 </body></html>
