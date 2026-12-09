@@ -95,7 +95,63 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 22px}
 .jbox h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:4px}
 .jbox p{font-size:14px;color:#CFC9DC}
 @media(max-width:700px){#nav{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}}</style>
-<link rel="stylesheet" href="motion.css"><script src="motion.js" defer></script></head>
+<link rel="stylesheet" href="motion.css"><script src="motion.js" defer></script><style id="s7css">:root{--card:#1E1B3A;--cy:#4CC9F0;--vi:#8B7CF6;--ro:#F275A3;--gr:#4ADE80}
+section.page{--acc:var(--amber)}#p-outcomes{--acc:var(--gr)}#p-weddings{--acc:var(--ro)}#p-included,#p-area,#p-tour{--acc:var(--cy)}#p-hardware,#p-faq{--acc:var(--vi)}
+h2.sec{color:var(--cream)!important;opacity:1}
+p.sub,.lede,.pillar p,.jbox p,.faq details p,.pkg li,.extras,.langde,.sig li,.card p{color:var(--cream)}
+.cap,.est,.pkg .best,.brandsub,.formnote{color:#F5F1E8bf}
+.pkg li.no{color:#F5F1E899}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin:6px 0 0}.eyebrow+h2.sec{margin-top:6px}
+.card,.pillar,.pkg,.journey,.faq details,form.quote{background:var(--card);border:1px solid #ffffff1a;transition:border-color .2s}
+.card:hover,.pillar:hover,.pkg:hover,.journey:hover{border-color:#FFB547a0}
+.card{border-left:3px solid var(--acc)}
+.card h3.gh{color:var(--cream)!important}
+.pillar{border-top:3px solid var(--pc,var(--amber))}.pillar h3{color:var(--cream)}.pillar .pn{background:var(--pc,var(--amber))}
+.pillars .pillar:nth-child(1){--pc:var(--cy)}.pillars .pillar:nth-child(2){--pc:var(--vi)}.pillars .pillar:nth-child(3){--pc:var(--gr)}.pillars .pillar:nth-child(4){--pc:var(--ro)}
+.strip span{background:#ffffff0d;border:1px solid var(--sc,#ffffff33);color:var(--cream)}
+.strip span:nth-child(1),.strip span:nth-child(2){--sc:var(--vi);background:#8B7CF626}.strip span:nth-child(3),.strip span:nth-child(6){--sc:var(--cy);background:#4CC9F026}.strip span:nth-child(4),.strip span:nth-child(5){--sc:var(--ro);background:#F275A326}
+.jbox h4{color:var(--gr)}.jbox{background:#ffffff0a}
+table.spec th{color:var(--vi)}
+.faq details[open]{border-color:var(--vi)}.faq summary{color:var(--cream)}
+.pkg::before{content:"";position:absolute;left:22px;right:22px;top:0;height:4px;border-radius:0 0 4px 4px;background:var(--pa);z-index:2}
+.pkg{--pa:var(--ro)}.pkg.hot{--pa:var(--vi)}.grid3 .pkg:nth-child(3){--pa:var(--cy)}
+@media(max-width:700px){.pkg.hot{order:-1}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.cards .card{margin-bottom:0}
+.aimg{position:relative;margin:0 0 16px;border-radius:16px;overflow:hidden;border:1px solid #ffffff1a;background:#191631;line-height:0}
+.aimg img{display:block;width:100%;height:auto}
+.aimg .chip{top:10px;right:10px;line-height:1.2;color:var(--cream);font-size:11px}
+.heroart{max-width:none;min-height:0;display:block;margin:0}.heroart .mphone,.heroart .mchip{display:none!important}
+.himg{margin:0;box-shadow:0 18px 60px #0009}
+.hero{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.wide img{aspect-ratio:16/8;object-fit:cover;object-position:50% 45%}
+.rwide img{aspect-ratio:16/7;object-position:50% 50%}
+.wbanner img{aspect-ratio:21/9;object-fit:cover;object-position:50% 40%}
+@media(max-width:700px){.wbanner img{aspect-ratio:4/3}.wide img,.rwide img{aspect-ratio:16/10}}
+.cardimg{margin:-22px -22px 16px;border:0;border-radius:16px 16px 0 0}.cardimg img{aspect-ratio:16/9;object-fit:cover}
+.pkg .cardimg{margin-top:-22px}
+.jprev{flex:0 0 124px;padding:6px 6px 10px}.jcard{margin:0 0 6px;border-radius:10px}.jcard img{aspect-ratio:2/3;object-fit:cover}.jcard .chip{font-size:8px;padding:2px 6px;top:5px;right:5px;letter-spacing:.03em}
+.scen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 20px}
+@media(max-width:860px){.scen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scen a.sc{display:block;padding:0;border:2px solid var(--sa);border-radius:16px;overflow:hidden;background:var(--card);color:var(--cream);text-decoration:none;transition:transform .2s}
+.scen a.sc:hover{transform:translateY(-3px);color:var(--cream);border-color:var(--sa)}
+.scen a.sc .aimg{margin:0;border:0;border-radius:0}.scen a.sc .aimg img{aspect-ratio:3/2;object-fit:cover}
+.scen a.sc .lbl{display:block;padding:12px 14px;font-weight:700;font-size:15px;line-height:1.3;border-top:3px solid var(--sa)}
+.aimg img:not([src]){min-height:80px}
+#stickyquote.pre{transform:translateY(90px);opacity:0;pointer-events:none}
+#nav a.menucta,#burger{display:none}
+@media(max-width:860px){
+.topin{flex-wrap:nowrap!important;gap:10px}
+.lg{order:2;margin-left:auto}
+#burger{display:inline-flex;order:3;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;border:1px solid #ffffff40;background:var(--card);color:var(--cream);font-size:22px;cursor:pointer;margin:0}
+#nav{display:none!important}
+body.menu{overflow:hidden}body.menu header.top{backdrop-filter:none;-webkit-backdrop-filter:none}
+body.menu #nav{display:flex!important;flex-direction:column;flex-wrap:nowrap;position:fixed;left:0;right:0;top:var(--hh,58px);bottom:0;background:var(--navy);overflow:auto;padding:12px 20px 40px;gap:0;z-index:19;margin:0;-webkit-mask-image:none;mask-image:none;justify-content:flex-start;align-items:stretch}
+body.menu #nav a{font-size:20px;padding:15px 8px;border-radius:0;border-bottom:1px solid #ffffff14;white-space:normal}
+body.menu #nav a.on{background:transparent;color:var(--amber)}
+body.menu #nav a.menucta{display:block;margin-top:22px;text-align:center;border:0;font-size:18px;color:var(--navy);background:var(--amber);border-radius:12px;padding:15px}
+}
+.brandname{white-space:nowrap}nav a{padding:7px 8px}#p-outcomes .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:620px){#p-outcomes .grid2{grid-template-columns:1fr}}.card h3.gh{margin-bottom:6px}.topin{max-width:1200px}@media(min-width:861px){nav{flex-wrap:nowrap}}</style></head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -128,8 +184,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 22px}
 <a href="#area" data-r="area">Service area</a>
 <a href="#tour" data-r="tour">Demo tour</a>
 <a href="#faq" data-r="faq">FAQ</a>
+<a class="cta menucta" href="#quote" data-r="quote">Request a quote</a>
 </nav>
 <div class="lg" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="de" aria-pressed="false">DE</button></div>
+<button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span aria-hidden="true">☰</span></button>
 </div></header>
 
 <main class="wrap">
@@ -142,8 +200,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 22px}
 <p class="lede">A Flash Company booth turns a photo into a 30-second game your guests actually play. Every card carries your brand home on their phone, with their consent, and shows you what it brought back.</p>
 <a class="cta" href="#tour">See the demo</a><a class="ghost" href="#quote">Request a quote</a>
 </div>
-<div class="heroart" aria-hidden="true"><div class="mphone"><span class="mil">Illustration</span><div class="mscr"><svg class="mper" viewBox="0 0 84 116"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#FF5C8A"/></linearGradient></defs><rect width="84" height="116" rx="12" fill="url(#mg)"/><circle cx="42" cy="46" r="16" fill="#14122B" opacity=".75"/><path d="M12 116c2-26 16-36 30-36s28 10 30 36z" fill="#14122B" opacity=".75"/></svg><b>Demo Fair 2027</b><span class="mlv">Silver</span><span class="mbar"><u></u></span><span>Score 142</span></div></div><span class="mchip c1">Consent first</span><span class="mchip c2">Photo card</span><span class="mchip c3">Sample illustration</span></div>
-</div>
+<div class="heroart"><div class="mphone" aria-hidden="true" style="display:none"></div><figure class="aimg himg"><img data-fci="hero" width="1400" height="788" alt="Guests queue at a Flash Company booth while one guest plays the game, with a leaderboard screen beside it. AI-generated sample illustration."><span class="chip">AI-generated sample</span></figure></div></div>
 <h2 class="sec" style="margin-top:8px">Four products. The booth is just the tool.</h2>
 <p class="sub">What you buy is an outcome. The booth is how we deliver it.</p>
 <div class="pillars">
@@ -154,24 +211,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 22px}
 </div>
 <h2 class="sec">Built for</h2>
 <div class="strip"><span>Company events</span><span>Team days</span><span>Trade fair stands</span><span>Weddings</span><span>Birthdays</span><span>Customer events</span></div>
-<div class="shot">
-<svg viewBox="0 0 760 300" role="img" aria-label="Illustrated fair crowd at a booth">
-<rect width="760" height="300" fill="#191631"/>
-<rect x="300" y="40" width="160" height="220" rx="18" fill="#14122B" stroke="#2C2848" stroke-width="2"/>
-<rect x="318" y="60" width="124" height="150" rx="10" fill="#0B0B10"/>
-<circle cx="380" cy="135" r="34" fill="none" stroke="#FFB547" stroke-width="6"/>
-<text x="380" y="245" text-anchor="middle" fill="#6B6880" font-size="13" font-family="system-ui">FLASH COMPANY</text>
-<use href="#person" x="30" y="90" width="90" height="124" style="--sk:#8D5524;--hr:#111;--sh:#6E4BFF"/>
-<use href="#person" x="110" y="100" width="82" height="113" style="--sk:#F1C27D;--hr:#5A3825;--sh:#FF5D8F"/>
-<use href="#person" x="180" y="95" width="86" height="118" style="--sk:#C68863;--hr:#2B2118;--sh:#3FD0FF"/>
-<use href="#person" x="480" y="95" width="86" height="118" style="--sk:#4A2C17;--hr:#0D0A08;--sh:#FFD23F"/>
-<use href="#person" x="555" y="100" width="82" height="113" style="--sk:#E0AC69;--hr:#3B2A1A;--sh:#3FD0FF"/>
-<use href="#person" x="625" y="90" width="90" height="124" style="--sk:#8D5524;--hr:#241A12;--sh:#FF5D8F"/>
-<use href="#person" x="240" y="115" width="70" height="96" style="--sk:#F1C27D;--hr:#7A4A21;--sh:#6E4BFF"/>
-<use href="#person" x="450" y="115" width="70" height="96" style="--sk:#C68863;--hr:#111;--sh:#FF5D8F"/>
-</svg>
-<div class="chip">Illustration</div>
-</div>
+<figure class="aimg wide"><img data-fci="fair" width="1000" height="667" alt="A trade fair stand with a Flash Company booth, a leaderboard screen and visitors. AI-generated sample illustration."><span class="chip">AI-generated sample</span></figure>
 <p class="cap">A fair stand scenario. Illustrations, not real people.</p>
 <h2 class="sec">Packages at a glance</h2>
 <p class="sub">Starter from about CHF 490, Event from about CHF 990, Fair from about CHF 1'690. Estimates, final quote on request. <a href="#packages">See packages</a></p>
@@ -185,10 +225,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 22px}
 </section>
 
 <section class="page" id="p-outcomes">
+<div class="eyebrow">What you get</div>
 <h2 class="sec">What you get out of it</h2>
 <p class="sub">Every booking ends with a results page for your event: what was played, who came back, and the leads who said yes.</p>
+<figure class="aimg wide rwide"><img data-fci="results" width="1100" height="619" alt="A laptop and a phone showing a results page with charts and lead counts. AI-generated sample illustration."><span class="chip">AI-generated sample</span></figure>
 <div class="grid2">
-<div class="card"><h3 class="gh" style="color:var(--amber)">During the event</h3><p class="sub" style="margin:0">A working attraction: photos, a 30-second game, a live TV view for the room, and a setup designed to draw a queue.</p></div>
+<div class="card"><figure class="aimg cardimg"><img data-fci="company" width="1000" height="667" alt="A team plays the booth game at a company party while colleagues cheer. AI-generated sample illustration."><span class="chip">AI-generated sample</span></figure><h3 class="gh" style="color:var(--amber)">During the event</h3><p class="sub" style="margin:0">A working attraction: photos, a 30-second game, a live TV view for the room, and a setup designed to draw a queue.</p></div>
 <div class="card"><h3 class="gh" style="color:var(--amber)">After the event</h3><p class="sub" style="margin:0">Branded cards on your guests' phones, follow-up cards on day 3 and day 14, only to guests who asked for them, and a one-page summary you can forward to your marketing lead.</p></div>
 <div class="card"><h3 class="gh" style="color:var(--amber)">Leads you can use</h3><p class="sub" style="margin:0">Only guests who opted in appear as leads, each with the consent text and date they agreed to. No inferred age, no inferred gender.</p></div>
 <div class="card"><h3 class="gh" style="color:var(--amber)">Proof it worked</h3><p class="sub" style="margin:0">Participants, return visits, shares and cost per lead, shown as simple numbers a non-technical colleague can read. Sample figures shown. Your results depend on your event.</p></div>
@@ -196,7 +238,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 22px}
 <h2 class="sec">The guest journey, day by day</h2>
 <p class="sub">Three moments, each with something for the guest and something for you. Follow-up cards go only to guests who asked for them. Your wording and offer are set per event.</p>
 <div class="journey">
-<div class="jhead"><div class="jprev"><span class="jday">Day 1</span><b>Demo Fair 2027</b><span>Silver · 128 points</span></div><div><h3 class="gh">Day 1: the card</h3><p class="cap" style="margin:4px 0 0">Illustrated preview, sample data</p></div></div>
+<div class="jhead"><div class="jprev"><figure class="aimg jcard"><img data-fci="card" width="600" height="900" alt="A guest holds a phone showing their photo card with a level badge, share and download buttons. AI-generated sample illustration."><span class="chip">AI-generated sample</span></figure><span class="jday">Day 1</span><b>Demo Fair 2027</b><span>Silver · 128 points</span></div><div><h3 class="gh">Day 1: the card</h3><p class="cap" style="margin:4px 0 0">Illustrated preview, sample data</p></div></div>
 <div class="jgrid">
 <div class="jbox"><h4>Guest sees</h4><p>Their photo card with score and level, on their own phone.</p></div>
 <div class="jbox"><h4>Guest unlocks</h4><p>Download, a share link, and the choice to get the day 3 and day 14 cards.</p></div>
@@ -222,6 +264,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 22px}
 </section>
 
 <section class="page" id="p-weddings">
+<figure class="aimg wbanner"><img data-fci="wedding" width="1100" height="733" alt="A wedding couple with photo props at a booth while guests dance. AI-generated sample illustration."><span class="chip">AI-generated sample</span></figure>
+<div class="eyebrow">Weddings and birthdays</div>
 <h2 class="sec">Weddings, done properly</h2>
 <p class="sub">The wedding scenario puts the couple at the centre, with wedding wording, a gentle game and one privacy choice for the whole day. Everything shown is sample data and illustrated guests, not real people.</p>
 <div class="cards">
@@ -236,6 +280,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 22px}
 </section>
 
 <section class="page" id="p-packages">
+<div class="eyebrow">Estimates in CHF</div>
 <h2 class="sec">Packages</h2>
 <p class="sub">Three setups, one booth. Every package includes delivery, setup, a host briefing and the results page after your event.</p>
 <div class="grid3">
@@ -243,13 +288,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 22px}
 <ul><li>One event scenario</li><li>Logo frame on every photo</li><li>QR download to the guest's phone</li><li>Results page after the event</li><li>CSV export of opted-in leads</li></ul><a class="cta pk" href="#quote" data-type="Wedding">Ask about a wedding or birthday</a></div>
 <div class="pkg hot"><div class="badge">Recommended for most events</div><h3>Event</h3><div class="best">Best for company events and team days</div><div class="price">ca. CHF 990</div><div class="est">Estimate, final quote on request · Richtpreise, unverbindlich</div>
 <ul><li>Everything in Starter</li><li>Branded Catch Crew game</li><li>Team missions and leaderboard</li><li>Logo mosaic wall</li><li>Day 3 and day 14 follow-up cards, only to guests who asked for them</li><li>One-page summary for your marketing lead</li></ul><a class="cta pk" href="#quote" data-type="Company event">Plan my company event</a></div>
-<div class="pkg"><h3>Fair</h3><div class="best">Best for trade fair stands and big halls</div><div class="price">ca. CHF 1'690</div><div class="est">Estimate, final quote on request · Richtpreise, unverbindlich</div>
+<div class="pkg"><figure class="aimg cardimg"><img data-fci="fair" width="1000" height="667" alt="A trade fair stand with a Flash Company booth, a leaderboard screen and visitors. AI-generated sample illustration."><span class="chip">AI-generated sample</span></figure><h3>Fair</h3><div class="best">Best for trade fair stands and big halls</div><div class="price">ca. CHF 1'690</div><div class="est">Estimate, final quote on request · Richtpreise, unverbindlich</div>
 <ul><li>Everything in Event</li><li>Hourly prize draw. Free entry. Draw terms and prize agreed per event. No cash prizes.</li><li>Sponsor unlock moment: the sponsor approves its own logo and offer.</li><li>Wish wall</li><li>TV landscape view for the hall</li><li>Two languages at the booth</li></ul><a class="cta pk" href="#quote" data-type="Trade fair stand">Get a quote for my fair stand</a></div>
 </div>
 <p class="extras">Extras: additional language ca. CHF 90 (on request, not in the demo) · additional event day +50%. Estimates, final quote on request.</p>
 </section>
 
 <section class="page" id="p-included">
+<div class="eyebrow">Guest data</div>
 <h2 class="sec">What is included</h2>
 <p class="sub">The booth, the game, the cards, the results. And a clear promise about guest data: each mode says exactly what it does.</p>
 <div class="grid2">
@@ -262,6 +308,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 22px}
 </section>
 
 <section class="page" id="p-hardware">
+<div class="eyebrow">On site</div>
 <h2 class="sec">Hardware and setup</h2>
 <p class="sub">One self-contained booth. We deliver, set up, and brief your team or host.</p>
 <table class="spec">
@@ -277,6 +324,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 22px}
 </section>
 
 <section class="page" id="p-area">
+<div class="eyebrow">Switzerland</div>
 <h2 class="sec">Service area</h2>
 <p class="sub">We serve Switzerland, with German-speaking Switzerland first. Zurich, Bern, Basel, Lucerne, St. Gallen and the areas between are standard bookings; the rest of the country on request.</p>
 <div class="langde"><b class="gh">Einsatzgebiet:</b> Wir arbeiten in der ganzen Schweiz, zuerst in der Deutschschweiz. Zürich, Bern, Basel, Luzern und St. Gallen sind Standard, andere Regionen auf Anfrage. Alle Preise sind Richtpreise, unverbindlich: ca. CHF 490 / 990 / 1'690 je nach Paket.</div>
@@ -284,36 +332,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 22px}
 </section>
 
 <section class="page" id="p-tour">
+<div class="eyebrow">Try it yourself</div>
 <h2 class="sec">Demo tour</h2>
 <p class="sub">The demo is a working booth build with sample data. Pick a scenario and walk through it like a guest would. Opens in a new tab.</p>
 <div class="scen">
-<a href="booth.html?scenario=fair" target="_blank" rel="noopener">Trade fair stand</a>
-<a href="booth.html?scenario=company" target="_blank" rel="noopener">Company event</a>
-<a href="booth.html?scenario=wedding" target="_blank" rel="noopener">Wedding</a>
-<a href="booth.html?scenario=client" target="_blank" rel="noopener">Customer event</a>
-</div>
-<div class="grid2">
-<div class="shot">
-<svg viewBox="0 0 380 210" role="img" aria-label="Illustrated wedding couple with two guests">
-<rect width="380" height="210" fill="#191631"/>
-<use href="#person" x="60" y="40" width="110" height="151" style="--sk:#C68863;--hr:#2B2118;--sh:#F5F1E8"/>
-<use href="#person" x="150" y="35" width="115" height="158" style="--sk:#8D5524;--hr:#0D0A08;--sh:#E6A8B8"/>
-<use href="#person" x="255" y="60" width="85" height="117" style="--sk:#F1C27D;--hr:#5A3825;--sh:#6E4BFF"/>
-<use href="#person" x="10" y="70" width="80" height="110" style="--sk:#4A2C17;--hr:#111;--sh:#3FD0FF"/>
-</svg>
-<div class="chip">Illustration</div>
-</div>
-<div class="shot">
-<svg viewBox="0 0 380 210" role="img" aria-label="Illustrated corporate team of five">
-<rect width="380" height="210" fill="#191631"/>
-<use href="#person" x="20" y="55" width="95" height="131" style="--sk:#F1C27D;--hr:#3B2A1A;--sh:#4A4580"/>
-<use href="#person" x="95" y="45" width="105" height="144" style="--sk:#8D5524;--hr:#111;--sh:#3FD0FF"/>
-<use href="#person" x="180" y="50" width="100" height="138" style="--sk:#E0AC69;--hr:#7A4A21;--sh:#4A4580"/>
-<use href="#person" x="260" y="55" width="95" height="131" style="--sk:#4A2C17;--hr:#0D0A08;--sh:#FF5D8F"/>
-<use href="#person" x="135" y="90" width="70" height="96" style="--sk:#C68863;--hr:#241A12;--sh:#FFB547"/>
-</svg>
-<div class="chip">Illustration</div>
-</div>
+<a class="sc" style="--sa:#4CC9F0" href="booth.html?scenario=fair" target="_blank" rel="noopener"><figure class="aimg "><img data-fci="fair" width="1000" height="667" alt="A trade fair stand with a Flash Company booth, a leaderboard screen and visitors. AI-generated sample illustration."><span class="chip">AI-generated sample</span></figure><span class="lbl">Trade fair stand</span></a>
+<a class="sc" style="--sa:#8B7CF6" href="booth.html?scenario=company" target="_blank" rel="noopener"><figure class="aimg "><img data-fci="company" width="1000" height="667" alt="A team plays the booth game at a company party while colleagues cheer. AI-generated sample illustration."><span class="chip">AI-generated sample</span></figure><span class="lbl">Company event</span></a>
+<a class="sc" style="--sa:#F275A3" href="booth.html?scenario=wedding" target="_blank" rel="noopener"><figure class="aimg "><img data-fci="wedding" width="1100" height="733" alt="A wedding couple with photo props at a booth while guests dance. AI-generated sample illustration."><span class="chip">AI-generated sample</span></figure><span class="lbl">Wedding</span></a>
+<a class="sc" style="--sa:#FFB547" href="booth.html?scenario=client" target="_blank" rel="noopener"><figure class="aimg "><img data-fci="hero" width="1400" height="788" alt="Guests queue at a Flash Company booth while one guest plays the game, with a leaderboard screen beside it. AI-generated sample illustration."><span class="chip">AI-generated sample</span></figure><span class="lbl">Customer event</span></a>
 </div>
 <p class="cap">Wedding and company scenarios. Illustrations, not real people.</p>
 <div class="card">
@@ -323,6 +349,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 22px}
 </section>
 
 <section class="page" id="p-faq">
+<div class="eyebrow">Answers</div>
 <h2 class="sec">FAQ</h2>
 <div class="faq">
 <details open><summary>How long does a guest spend at the booth?</summary><p>About a minute: a photo, a 30-second game (15 seconds in the fair variant), and the card on their phone. The queue keeps moving.</p></details>
@@ -337,6 +364,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 22px}
 </section>
 
 <section class="page" id="p-quote">
+<div class="eyebrow">Next step</div>
 <h2 class="sec">Request a quote</h2>
 <p class="sub">Tell us about your event and we come back with a setup and a price. All prices are estimates, final quote on request.</p>
 <form class="quote" id="qform" novalidate>
@@ -407,5 +435,24 @@ if(!okm){o.textContent=document.documentElement.lang==='de'?'Bitte gib eine gül
 o.textContent=document.documentElement.lang==='de'?'Dieses Demo-Formular sendet nichts.':'This demo form sends nothing.'});
 </script>
 <script id="qpk">(()=>{const h=document.querySelector('#p-quote .sub');if(!h)return;const p=document.createElement('p');p.className='sub';p.id='qpk';p.style.cssText='display:none;font-weight:700;color:var(--amber,#FFB547)';h.parentNode.insertBefore(p,h.nextSibling);document.querySelectorAll('a.pk').forEach(a=>a.addEventListener('click',()=>{const k=a.closest('.pkg'),n=k&&k.querySelector('h3'),pr=k&&k.querySelector('.price');if(!n){p.style.display='none';return}const de=(document.querySelector('.lg button[aria-pressed=true]')||{}).dataset&&document.querySelector('.lg button[aria-pressed=true]').dataset.l==='de';p.textContent=(de?'Anfrage für das Paket ':'Quote request for the ')+n.textContent+(de?' (Richtpreis ':' package (estimate ')+(pr?pr.textContent:'')+(de?', Offerte auf Anfrage)':', final quote on request)');p.style.display=''}));document.querySelectorAll('nav a[data-r=quote], .pill, a[href="#quote"]:not(.pk)').forEach(a=>a.addEventListener('click',()=>{p.style.display='none'}))})()</script>
+<script id="s7">(()=>{
+const $=id=>document.getElementById(id);
+Object.assign(I18N,{'AI-generated sample':'KI-generiertes Beispiel','What you get':'Das bekommst du','Weddings and birthdays':'Hochzeiten und Geburtstage','Estimates in CHF':'Richtpreise in CHF','Guest data':'G\u00e4stedaten','On site':'Vor Ort','Switzerland':'Schweiz','Try it yourself':'Selbst ausprobieren','Answers':'Antworten','Next step':'N\u00e4chster Schritt'});
+const ALT={de:{hero:'G\u00e4ste stehen an einem Flash-Company-Booth an, w\u00e4hrend ein Gast das Spiel spielt. Daneben steht ein Bildschirm mit der Rangliste. KI-generierte Beispiel-Illustration.',fair:'Ein Messestand mit einem Flash-Company-Booth, einem Rangliste-Bildschirm und Besuchern. KI-generierte Beispiel-Illustration.',company:'Ein Team spielt auf einer Firmenfeier das Booth-Spiel, die Kolleginnen und Kollegen jubeln. KI-generierte Beispiel-Illustration.',wedding:'Ein Brautpaar mit Foto-Requisiten am Booth, w\u00e4hrend G\u00e4ste tanzen. KI-generierte Beispiel-Illustration.',card:'Eine Person h\u00e4lt ein Handy mit ihrer Fotokarte, einem Level-Abzeichen sowie Teilen- und Download-Tasten. KI-generierte Beispiel-Illustration.',results:'Ein Laptop und ein Handy zeigen eine Ergebnisseite mit Diagrammen und Lead-Zahlen. KI-generierte Beispiel-Illustration.'}};
+const imgs=[...document.querySelectorAll('img[data-fci]')];imgs.forEach(i=>{if(!i.dataset.alten)i.dataset.alten=i.alt});
+function alts(){const l=document.documentElement.lang;imgs.forEach(i=>{i.alt=(l==='de'&&ALT.de[i.dataset.fci])||i.dataset.alten})}
+const _sl=setLang;setLang=function(l,k){_sl(l,k);alts();const b=$('burger');if(b)b.setAttribute('aria-label',l==='de'?'Men\u00fc':'Menu')};
+setLang(document.documentElement.lang||'en',true);
+window.FCI=window.FCI||{};const got={};
+FCI.on=k=>{document.querySelectorAll('img[data-fci="'+k+'"]').forEach(i=>{if(FCI[k])i.src=FCI[k]})};
+function load(k){if(got[k])return;got[k]=1;if(FCI[k]){FCI.on(k);return}const s=document.createElement('script');s.src='sales-img-'+k+'.js';document.head.appendChild(s)}
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);load(e.target.dataset.fci)}}),{rootMargin:'500px'});imgs.forEach(i=>io.observe(i))}else imgs.forEach(i=>load(i.dataset.fci));
+const bt=$('burger');function menu(o){document.body.classList.toggle('menu',o);bt.setAttribute('aria-expanded',o);bt.firstElementChild.textContent=o?'\u2715':'\u2630';if(o)document.documentElement.style.setProperty('--hh',document.querySelector('header.top').offsetHeight+'px')}
+bt.addEventListener('click',()=>menu(!document.body.classList.contains('menu')));
+$('nav').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});addEventListener('resize',()=>{if(innerWidth>860)menu(false)});
+const q=$('stickyquote');function chk(){q.classList.toggle('pre',!(scrollY>innerHeight&&location.hash!=='#quote'))}
+addEventListener('scroll',chk,{passive:true});addEventListener('hashchange',()=>setTimeout(chk,50));addEventListener('resize',chk);chk();
+})()</script>
 </body>
 </html>
