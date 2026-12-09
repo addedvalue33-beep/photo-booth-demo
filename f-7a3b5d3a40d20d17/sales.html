@@ -397,7 +397,7 @@ document.querySelectorAll('.lg button').forEach(b=>b.addEventListener('click',()
 
 addEventListener('hashchange',go);go();
 setLang(/[?&]lang=de/.test(location.search)?'de':(/[?&]lang=en/.test(location.search)?'en':(/^de/i.test(navigator.language||'')?'de':'en')),true);
-document.querySelectorAll('a.pk').forEach(a=>a.addEventListener('click',()=>{const s=document.getElementById('qt');if(s)s.value=a.dataset.type}));
+document.querySelectorAll('a.pk').forEach(a=>a.addEventListener('click',()=>{const s=document.getElementById('qt');if(s){const t=a.dataset.type,o=[...s.options].find(x=>x.textContent===t||(typeof I18N!=='undefined'&&x.textContent===I18N[t]));if(o)s.value=o.value;else s.value=t}}));
 document.getElementById('qform').addEventListener('submit',e=>{e.preventDefault();
 const n=document.getElementById('qn'),m=document.getElementById('qm'),o=document.getElementById('qmsg');
 const okm=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.value.trim());
