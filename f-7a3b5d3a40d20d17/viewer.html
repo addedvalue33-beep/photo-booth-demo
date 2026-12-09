@@ -58,7 +58,12 @@ body{min-height:100vh;min-height:100dvh;justify-content:center}
 body.clean .smp{display:none}#sdp{display:none;position:static;align-self:center;margin-top:4px;font:600 10px Inter;letter-spacing:.08em;color:#8a869a;border:1px solid #ffffff22;border-radius:99px;padding:1px 8px}body.clean #sdp{display:block}
 @media (max-width:640px){body{padding:14px 14px 20px}.cardframe{max-width:100%;min-height:calc(100dvh - 64px);display:flex;flex-direction:column;justify-content:center}.cardframe h1{font-size:30px}.cardframe img#photo{max-height:36dvh;width:auto;max-width:100%;margin:0 auto}.challenge{font-size:18px}}
 </style>
-<link rel="stylesheet" href="motion.css"><script src="motion.js" defer></script></head>
+<link rel="stylesheet" href="motion.css"><script src="motion.js" defer></script><style id="trk">body .daystrip span.on{color:#0B0B10!important}.rc14{display:flex;gap:14px;align-items:center;margin:0 0 14px}.rc14 img{width:84px;height:104px;object-fit:cover;border-radius:12px;background:#E9E4D8}.rc14 b{font:700 34px Fraunces,Georgia,serif;display:block}.rc14 span{display:inline-block;background:#0B0B10;color:#FFD23F;border-radius:99px;padding:3px 10px;font:700 13px Inter}.daystrip{position:relative;gap:0;margin-top:16px;pointer-events:none;user-select:none;cursor:default}
+.daystrip:before{content:"";position:absolute;left:16%;right:16%;top:14px;height:3px;background:#D9D3C4;border-radius:2px}
+.daystrip span,.daystrip span.on{position:relative;background:none!important;padding:36px 4px 0;font:600 13px Inter;color:#8B8794}
+.daystrip span:before{content:"";position:absolute;left:50%;top:6px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#E9E4D8;border:3px solid #D9D3C4;box-sizing:border-box}
+.daystrip span.on{color:#0B0B10;font-weight:700}.daystrip span.on:before{background:#FFD23F;border-color:#0B0B10}
+</style></head>
 <body>
 <div class="cardframe" id="view-card">
 <img id="elogo" alt="Event logo" style="display:none;max-height:56px;max-width:220px;margin-bottom:8px">
@@ -68,7 +73,7 @@ body.clean .smp{display:none}#sdp{display:none;position:static;align-self:center
 <div class="scorerow"><b id="sc">128</b><span class="lvbadge" id="lv">Silver</span></div>
 <p class="scoreline" id="scoreline"></p>
 <button id="savecard" type="button" style="width:100%;min-height:52px;margin-top:14px;font-size:17px">Save as picture</button>
-<div class="daystrip"><span class="on" id="d1s">Day 1</span><span id="d3s">Day 3</span><span id="d14s">Day 14</span></div>
+<div class="daystrip" role="img" aria-label="Progress: your cards on day 1, day 3 and day 14"><span class="on" id="d1s">Day 1</span><span id="d3s">Day 3</span><span id="d14s">Day 14</span></div>
 <div class="teaser" id="teaser"></div>
 <p class="note" id="n1" style="margin-top:12px"></p>
 <p class="note" id="n2"></p>
@@ -298,5 +303,6 @@ if(q.get('keepsake'))setTimeout(()=>{$('savecard').click()},600);
 
 
 </script>
-<div id="sdp">SAMPLE DATA</div></body>
+<div id="sdp">SAMPLE DATA</div><script id="rc14s">(()=>{const q=new URLSearchParams(location.search);if(q.get('day')!=='14')return;const go=()=>{const h=document.getElementById('d14head'),p=document.getElementById('photo'),sc=document.getElementById('sc'),lv=document.getElementById('lv');if(!h||!p||!sc||document.getElementById('rc14'))return;const d=document.createElement('div');d.className='rc14';d.id='rc14';const im=document.createElement('img');im.alt=p.alt||'';im.src=p.currentSrc||p.src;const w=document.createElement('div');w.innerHTML='<b></b><span></span>';w.querySelector('b').textContent=sc.textContent;w.querySelector('span').textContent=lv.textContent;d.appendChild(im);d.appendChild(w);const k=document.getElementById('kick14');(k||h).parentNode.insertBefore(d,k||h)};if(document.readyState==='complete')setTimeout(go,50);else addEventListener('load',()=>setTimeout(go,50))})()</script>
+</body>
 </html>
