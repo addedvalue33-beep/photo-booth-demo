@@ -77,7 +77,7 @@ function booth(){
     if(!h.querySelector('.m-w')&&h.children.length===0&&h.textContent.trim()){
       var w=h.textContent.split(' ');h.textContent='';
       w.forEach(function(t,i){var sp=mk('span','m-w',h);sp.style.display='inline-block';sp.textContent=t+(i<w.length-1?'\u00a0':'');
-        an(sp,[{transform:'translateY(16px)',opacity:0},{transform:'none',opacity:1}],{duration:HERO,delay:i*STAG,easing:OUT,fill:'backwards'})});
+        an(sp,[{transform:'translateY(8px)'},{transform:'none'}],{duration:260,easing:OUT})});
     }
     if(!h1ob){h1ob=new MutationObserver(function(){if(!h.querySelector('.m-w')&&D.getElementById('s0').classList.contains('on')){h1ob.disconnect();wrapH1(h);h1ob.observe(h,{childList:true})}});h1ob.observe(h,{childList:true})}
   }
