@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><!-- v44 team colours --><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, max-age=0"><meta name="build" content="20261209-1545"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><!-- v44 team colours --><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, max-age=0"><meta name="build" content="20261209-1555"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flash Company booth screen (test build)</title>
 
 <style>
@@ -148,7 +148,7 @@ body.attract .loop{width:min(94vw,calc(52vh*2.4));height:52vh;max-height:none}
 body.attract .sa .ai{font-size:26px;bottom:78px!important}body.attract .sa em{font-size:26px;padding:8px 26px}body.attract .cap{font-size:54px}
 body.attract #s0 .btn.main{min-height:96px;font-size:40px;padding:0 90px}body.attract #lang button{min-width:72px;min-height:56px;font-size:22px}body.attract #top b{font-size:26px}
 body.attract #foot{font-size:18px}body.attract .sa img{height:72%!important}body.attract .attl{font-size:34px}body.attract .attc{white-space:nowrap;font-size:30px}body.attract #s0 h1{margin-top:20px}
-</style><style>@media(max-width:600px){#foot{padding-bottom:34px}#sdp{bottom:8px;right:8px}}</style><link rel="stylesheet" href="motion.css?v=20261209-1545"><script src="motion.js?v=20261209-1545" defer></script><style id="w5css">
+</style><style>@media(max-width:600px){#foot{padding-bottom:34px}#sdp{bottom:8px;right:8px}}</style><link rel="stylesheet" href="motion.css?v=20261209-1555"><script src="motion.js?v=20261209-1555" defer></script><style id="w5css">
 .wedding #s0 h1{font-size:clamp(40px,5vw,92px)!important;line-height:1.08;text-wrap:balance}
 .wedding #s0 .loop{flex:none;min-height:230px}
 .wedding #w3dub{height:auto!important;min-height:62px;line-height:1.2;padding:12px 28px!important;white-space:normal;overflow:visible}
@@ -2577,7 +2577,7 @@ function game(){score=0;level=1;let hits=0;$('sc').textContent=0;$('lvh').textCo
  const speed=()=>hits<5?1600:1000;let spawn=Date.now();let mi;const loop=()=>{clearInterval(mi);mi=setInterval(()=>{if(cur!==4){clearInterval(mi);return}orbs.forEach(place)},speed())};loop();f.onpointerdown=ev=>{if(ev.target!==f)return;const r=f.getBoundingClientRect();const m=document.createElement('span');m.className='hring';m.style.cssText='width:44px;height:44px;border-color:#888;left:'+(ev.clientX-r.left-22)+'px;top:'+(ev.clientY-r.top-22)+'px';if(RM)m.style.animation='none';f.appendChild(m);setTimeout(()=>m.remove(),500)};
  const lv=()=>{const n=1+Math.floor(hits/4);if(n!==level){level=n;beep(1040,.2);$('lvh').textContent=levelName(score)}};
  const gain=(e,n)=>{score=Math.max(0,score+n);if(n>0)hits++;$('sc').textContent=score;$('barfill').style.width=Math.min(100,hits*10)+'%';beep(480+hits*60,.12);fx(e,(n>0?'+':'')+n);lv();$('lvh').textContent=levelName(score);loop()};
- const bonus=()=>{if(cur!==4||bo)return;bo=document.createElement('button');bo.className='orb bonus';bo.setAttribute('aria-label','Bonus star');bo.appendChild(document.createElement('i'));place(bo);f.appendChild(bo);bo.onclick=()=>{gain(bo,30);bo.remove();bo=null};setTimeout(()=>{if(bo){bo.remove();bo=null}},1300)};
+ const bonus=()=>{if(cur!==4||bo)return;bo=document.createElement('button');bo.className='orb bonus';bo.setAttribute('aria-label',(()=>{const d=(document.documentElement.lang||'en').slice(0,2)==='de';return W2.cfg.occasion==='birthday'?(d?'Goldene Kerze':'Golden candle'):W2.cfg.mode==='wedding'?(d?'Goldenes Konfetti':'Gold confetti'):(d?'Bonusstern':'Bonus star')})());bo.appendChild(document.createElement('i'));place(bo);f.appendChild(bo);bo.onclick=()=>{gain(bo,30);bo.remove();bo=null};setTimeout(()=>{if(bo){bo.remove();bo=null}},1300)};
  const decoy=()=>{if(cur!==4||dcy)return;dcy=document.createElement('button');dcy.className='orb decoy';dcy.setAttribute('aria-label','Decoy');place(dcy);f.appendChild(dcy);dcy.onclick=()=>{streak=0;gain(dcy,-10);dcy.remove();dcy=null};setTimeout(()=>{if(dcy){dcy.remove();dcy=null}},1600)};
  const bi=setInterval(()=>{if(cur!==4){clearInterval(bi);return}if(t<=16&&t>2)bonus();if(t>4&&Math.random()<.5)decoy()},4200);
  if(new URLSearchParams(location.search).get('gdemo')){score=70;hits=6;level=2;$('sc').textContent=70;$('barfill').style.width='60%';$('tm').textContent=11;$('lvh').textContent=2;o.style.left='22%';o.style.top='40%';const b2=document.createElement('button');b2.className='orb bonus';b2.style.cssText='left:62%;top:25%';b2.appendChild(document.createElement('i'));f.appendChild(b2);const hr=document.createElement('span');hr.className='hring';hr.style.cssText='left:22%;top:40%;animation:none;opacity:.6;transform:scale(1.6)';f.appendChild(hr);const p=document.createElement('span');p.className='fp';p.textContent='+10';p.style.cssText='left:calc(22% + 30px);top:calc(40% - 40px);animation:none';f.appendChild(p)}
@@ -3433,4 +3433,20 @@ W4.ui=(_u=>function(){const b=W2.cfg.occasion==='birthday';W4.WT=b?WTB:WT0;W4.da
 W7.fh=()=>{const f=$('foot');if(f)document.documentElement.style.setProperty('--fh',f.offsetHeight+'px')};addEventListener('resize',W7.fh);setInterval(W7.fh,1500);W7.fh();
 W7.paint();W4.ui();
 })();
-</script><script id="bstamp">(function(){var V="20261209-1545";try{console.log("Flash booth build "+V)}catch(e){}function s(){var f=document.getElementById("foot");if(f&&!document.getElementById("bst")){var e=document.createElement("span");e.id="bst";e.textContent="build "+V;e.style.cssText="font-size:9px;opacity:.5;margin-left:8px";f.appendChild(e)}["shotimg","peimg","phimg"].forEach(function(i){var m=document.getElementById(i);if(m&&!m.__fb){m.__fb=1;m.addEventListener("error",function(){try{var u=window.FCP&&window.FCP[W7.key()];if(u&&m.src!==u)m.src=u}catch(x){}})}});try{if(window.W7&&W7.paint)W7.paint()}catch(x){}}document.addEventListener("DOMContentLoaded",function(){s();setTimeout(s,800);setTimeout(s,2500)});window.addEventListener("load",s)})()</script></body></html>
+</script><style id="w8css">
+@media (max-width:640px),(max-height:520px){
+#s0 .loop .lp:not(.sa){display:none!important}
+body #s0 .loop,body.wedding #s0 .loop{height:auto!important;min-height:0!important;max-height:none!important;padding:8px!important;overflow:visible!important}#s0 .loop{display:flex!important;flex-direction:column;align-items:center;justify-content:center}
+#s0 .loop .sc.sa{position:static!important;display:flex!important;flex-direction:column;align-items:center;gap:6px;opacity:1!important;animation:none!important;transform:none!important;width:100%!important;height:auto!important;inset:auto!important}
+#s0 .loop .sc.sa img{height:clamp(110px,22vh,200px)!important;width:auto!important;margin:0!important;aspect-ratio:3/4;object-fit:cover;background:#2a2650}
+#s0 .loop .sc.sa em,#s0 .loop .sc.sa small{position:static!important;opacity:1!important;margin:0!important}
+#s0 h1{font-size:clamp(24px,7vw,34px)!important;margin:4px 0!important;line-height:1.1}
+#s0{gap:8px}
+#s0 .glowbg,#s0 .m-pcv{display:none!important}
+#w4po{padding:8px 10px!important;margin:0!important}#w4po>*:nth-child(n+3){display:none!important}
+}
+@media (max-height:900px) and (max-width:640px){#w3wall{padding:4px 10px!important;margin:0!important}#w3wall small,#w3wall span+span{display:none!important}#w3dub{min-height:44px!important;padding:6px 18px!important;margin:0!important}#s0 .btn.main{margin:0!important}#w4po{display:none!important}#s0 .loop .sc.sa img{height:16vh!important}#s0 .loop .sc.sa em{display:none!important}}
+@media (max-height:520px) and (orientation:landscape){#s0 .btn{padding:6px 18px!important;min-height:42px!important;font-size:16px!important}#w3wall{display:none!important}#s0 .loop,#w4po{display:none!important}#s0 h1{font-size:22px!important}#foot{font-size:10px!important;line-height:1.15!important;padding-top:3px!important;padding-bottom:3px!important}#s0,#stage .scr{gap:6px!important}
+#s0 .loop .sc.sa img{height:clamp(70px,24vh,110px)!important}
+}
+</style><script id="bstamp">(function(){var V="20261209-1555";try{console.log("Flash booth build "+V)}catch(e){}function s(){var f=document.getElementById("foot");if(f&&!document.getElementById("bst")){var e=document.createElement("span");e.id="bst";if(!/[?&]debug=1/.test(location.search))e.hidden=true,e.style.display="none";e.textContent="build "+V;e.style.cssText="font-size:9px;opacity:.5;margin-left:8px";f.appendChild(e)}["shotimg","peimg","phimg"].forEach(function(i){var m=document.getElementById(i);if(m&&!m.__fb){m.__fb=1;m.addEventListener("error",function(){try{var u=window.FCP&&window.FCP[W7.key()];if(u&&m.src!==u)m.src=u}catch(x){}})}});try{if(window.W7&&W7.paint)W7.paint()}catch(x){}}document.addEventListener("DOMContentLoaded",function(){s();setTimeout(s,800);setTimeout(s,2500)});window.addEventListener("load",s)})()</script></body></html>
