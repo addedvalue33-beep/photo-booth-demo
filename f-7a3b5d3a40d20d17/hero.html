@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -101,17 +101,5 @@ const J=+new URLSearchParams(location.search).get('t')||0;if(J)setTimeout(()=>{d
 // QR modules: stagger the draw within shot 4's tail; random but deterministic pattern.
 document.querySelectorAll('.qr i').forEach((m,i)=>{m.style.animationDelay=(i*0.035)+'s';if((i*7+3)%5===0)m.style.visibility='hidden'});
 </script>
-<script>
-/* v-theme: pack from host config (name, accent, logo) */
-(function(){const U='https://hvptotpztlyclenfyazf.supabase.co',K='sb_publishable_k_nTwVu4yNnM6XK9S9K7-A_58ygp9U8',BASE='Demo Fair 2027';let NM=BASE;
-function walk(n){if(n.nodeType===3){if(NM!==BASE&&n.nodeValue.indexOf(BASE)>=0)n.nodeValue=n.nodeValue.split(BASE).join(NM)}else if(n.nodeType===1&&n.tagName!=='SCRIPT'&&n.tagName!=='STYLE')n.childNodes.forEach(walk)}
-let busy=false;const mo=new MutationObserver(()=>{if(busy||NM===BASE)return;busy=true;walk(document.body);busy=false});
-fetch(U+'/rest/v1/events?id=eq.demo-fair-2026&select=name,config',{headers:{apikey:K,authorization:'Bearer '+K}}).then(r=>r.ok?r.json():null).then(j=>{const row=j&&j[0]&&JSON.parse(JSON.stringify(j[0]).split('Demo Fair 2026').join('Demo Fair 2027'));if(!row)return;const c=row.config||{};
- if(typeof row.name==='string'&&row.name.trim())NM=row.name.trim();
- if(/^#[0-9a-fA-F]{6}$/.test(c.accent||'')){const a=c.accent;document.documentElement.style.setProperty('--flash',a);const st=document.createElement('style');st.textContent='.daystrip span.on{color:'+a+'!important}.teaser{background:'+a+'55!important}.codebox{color:'+a+'!important}.mc button.ok{background:'+a+'!important}.dot{background:'+a+'!important}.score{color:'+a+'!important}.chip.on{color:'+a+'!important;border-color:'+a+'!important}';document.head.appendChild(st)}
- const lu=(typeof c.logo_url==='string'&&c.logo_url.indexOf(U+'/storage/v1/object/public/event-logos/')===0)?c.logo_url:'';
- const el=document.getElementById('elogo');if(el&&lu){el.src=lu;el.style.display=''}
- const hl=document.getElementById('hlogo');if(hl&&lu){hl.src=lu;hl.style.display=''}
- walk(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true});document.title=document.title.split(BASE).join(NM)}).catch(()=>{})})();
-</script></body>
+</body>
 </html>
