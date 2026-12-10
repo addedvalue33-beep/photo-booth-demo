@@ -15,6 +15,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}th,td{t
 .bar{height:14px;border-radius:99px;background:#4CC9F0;display:inline-block;vertical-align:middle}.bar.l{background:#FFB547}
 .note{font-size:15px;color:#c9c6d3;border-left:3px solid #FFB547;padding:6px 12px;margin:18px 0}
 a.btn{display:inline-block;min-height:48px;padding:12px 22px;border-radius:12px;background:#FFB547;color:#14122B;font-weight:700;text-decoration:none;margin-top:18px}
+@media(max-width:640px){.card{overflow-x:visible}table{min-width:0;display:block}thead{display:none}tbody{display:block}tr{display:block;padding:8px 0;border-bottom:1px solid #ffffff33}th{display:none}td{display:flex;gap:10px;justify-content:space-between;border:0;padding:3px 0;text-align:right;overflow-wrap:anywhere}td[data-label]::before{content:attr(data-label);color:#c9c6d3;text-align:left;flex:none;max-width:45%}td:has(.bar){display:none}.k b{font-size:34px}}
 footer{margin-top:30px;color:#8f8ba0;font-size:14px}
 </style></head><body><div class="w">
 <div class="top"><div class="brand">FLASH COMPANY</div><div class="lg"><button data-l="en" aria-pressed="true">EN</button> <button data-l="de" aria-pressed="false">DE</button></div></div>
@@ -26,8 +27,8 @@ footer{margin-top:30px;color:#8f8ba0;font-size:14px}
 <div class="k"><b>190</b><span data-de="Leads mit Einwilligung">Leads with consent</span></div>
 <div class="k"><b>46%</b><span data-de="Einwilligungsquote (190 von 412)">Opt-in rate (190 of 412)</span></div>
 <div class="k"><b>123</b><span data-de="Qualifizierte Leads (Interesse: Demo oder Preise)">Qualified leads (interest: demo or pricing)</span></div>
-<div class="k"><b>CHF 25.80</b><span data-de="Kosten pro Lead (Beispiel: Paket CHF 4'900 ÷ 190)">Cost per lead (sample: package CHF 4,900 ÷ 190)</span></div>
-<div class="k"><b>CHF 39.80</b><span data-de="Kosten pro qualifiziertem Lead (CHF 4'900 ÷ 123)">Cost per qualified lead (CHF 4,900 ÷ 123)</span></div>
+<div class="k"><b>CHF 25.79</b><span data-de="Kosten pro Lead (Beispiel: Paket CHF 4'900 ÷ 190)">Cost per lead (sample: package CHF 4'900 ÷ 190)</span></div>
+<div class="k"><b>CHF 39.84</b><span data-de="Kosten pro qualifiziertem Lead (CHF 4'900 ÷ 123)">Cost per qualified lead (CHF 4'900 ÷ 123)</span></div>
 </div>
 <h2 data-de="Pro Tag">By day</h2>
 <div class="card"><table><tr><th data-de="Tag">Day</th><th data-de="Spiele">Plays</th><th data-de="Leads">Leads</th><th data-de="Einwilligungsquote">Opt-in</th><th></th></tr>
@@ -47,14 +48,15 @@ footer{margin-top:30px;color:#8f8ba0;font-size:14px}
 <tr><td>R. Probe</td><td>Test SA</td><td>r***@example.com</td><td data-de="Partnerschaft">Partnership</td><td data-de="Mittel">Medium</td><td>consent-v1 · day 2 09:47</td></tr>
 <tr><td>L. Demo</td><td>Sample Ltd</td><td>l***@example.com</td><td data-de="Nur wegen des Spiels hier">Just here for the game</td><td data-de="Tief">Low</td><td>consent-v1 · day 3 15:31</td></tr></table></div>
 <h2 data-de="Stundenverlosung">Hourly draw</h2>
-<div class="card" data-de="Beispiel: 1 Ziehung pro Stunde, Preis CHF 500 (fiktiv), 3 Tage, nur Einträge mit Einwilligung. Die Ziehungsbedingungen und das Preisbudget werden pro Messe vereinbart.">Sample: 1 draw per hour, prize CHF 500 (fictional), 3 days, only entries with consent. Draw terms and prize budget are agreed per fair.</div>
+<div class="card" data-de="Beispiel: 1 Ziehung pro Stunde, Beispiel-Gutschein im Wert von CHF 500 (fiktiv, kein Bargeld), 3 Tage, nur Einträge mit Einwilligung. Die Ziehungsbedingungen und das Gutscheinbudget werden pro Messe vereinbart.">Sample: 1 draw per hour, sample voucher worth CHF 500 (fictional, no cash), 3 days, only entries with consent. Draw terms and voucher budget are agreed per fair.</div>
 <div class="note" data-de="Was in einem echten Auftrag pro Messe zu vereinbaren ist: Lieferzeit des Berichts (Ziel: innert 48 Stunden), Übergabe an das CRM, Aufbau und Betreuung vor Ort, Verfügbarkeit und was bei Ausfall gilt. In dieser Demo ist nichts davon zugesagt. Die Daten werden in dieser Demo nirgends gespeichert.">What is agreed per fair in a real order: report delivery time (target: within 48 hours), CRM hand-over, on-site staffing, availability and what applies if something fails. Nothing of this is promised in this demo. In this demo, no data is stored anywhere.</div>
 <a class="btn" id="back" href="booth.html?scenario=fair" data-de="Zurück zur Booth-Demo">Back to the booth demo</a>
 <footer data-de="Flash Company · interne Demo mit Beispieldaten, kein öffentliches Angebot. Alle Preise sind Richtpreise, Offerte auf Anfrage.">Flash Company · internal demo with sample data, not a public offer. All prices are estimates, final quote on request.</footer>
 </div>
 <script>
 const els=[...document.querySelectorAll('[data-de]')];els.forEach(e=>e.dataset.en=e.textContent);
-function setL(l){document.documentElement.lang=l;els.forEach(e=>e.textContent=l==='de'?e.dataset.de:e.dataset.en);document.querySelectorAll('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));document.getElementById('back').href='booth.html?scenario=fair&lang='+l}
+function labels(){document.querySelectorAll('table').forEach(t=>{const h=[...t.querySelectorAll('tr:first-child th')].map(x=>x.textContent);t.querySelectorAll('tr').forEach(tr=>[...tr.children].forEach((c,i)=>{if(c.tagName==='TD'&&h[i])c.dataset.label=h[i]}))})}
+function setL(l){document.documentElement.lang=l;els.forEach(e=>e.textContent=l==='de'?e.dataset.de:e.dataset.en);document.querySelectorAll('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));labels();document.getElementById('back').href='booth.html?scenario=fair&lang='+l}
 document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>setL(b.dataset.l));
 setL(/[?&]lang=de/.test(location.search)?'de':'en');
 </script></body></html>
