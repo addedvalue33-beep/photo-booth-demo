@@ -1,1 +1,274 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><title>Photo card preview temporarily paused · Flash Company</title><style>*{box-sizing:border-box}body{margin:0;background:#14122b;color:#f5f1e8;font:17px/1.5 system-ui,sans-serif}main{width:min(100% - 32px,660px);margin:clamp(20px,8vw,85px) auto;padding:clamp(20px,5vw,44px);background:#1e1b3a;border:1px solid #ffffff28;border-radius:22px}h1,h2{font-family:Georgia,serif;line-height:1.1;margin:10px 0}h1{font-size:clamp(29px,7vw,45px)}h2{font-size:clamp(24px,5vw,34px)}small{color:#ffb547;font-weight:700;letter-spacing:.08em}section{margin:28px 0}a{display:inline-block;padding:11px 15px;border-radius:12px;background:#ffb547;color:#14122b;font-weight:700;text-decoration:none}</style></head><body><main data-build="20261210-0310-hold"><small>FLASH COMPANY · SAMPLE DATA / BEISPIELDATEN</small><h1>Photo card preview temporarily paused</h1><p>This demo page is paused while we update it. It does not request camera access, collect information, or connect to any service.</p><section lang="de"><h2>Fotokarten-Vorschau vorübergehend pausiert</h2><p>Diese Demo-Seite ist während der Aktualisierung pausiert. Sie fragt keinen Kamerazugriff ab, erfasst keine Angaben und verbindet sich mit keinem Dienst.</p></section><a href="index.html?v=20261210-0310">Demo menu / Demo-Menü</a></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- Standalone sample card. No backend is connected. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Flash Company card (test build)</title>
+<style>
+
+
+body{margin:0;background:#0B0B10;color:#F4F1EA;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:24px;gap:16px;min-height:100vh;box-sizing:border-box}
+h1{font:600 24px Fraunces,Georgia,serif;margin:0}
+img{max-width:min(90vw,480px);border-radius:12px}
+.opline{margin-top:8px;font-size:13px!important}
+.note{font-size:14px;color:#9a97a3;margin:0;max-width:480px;text-align:center}
+button{margin-top:8px;min-height:48px;min-width:200px;font:700 15px Inter,system-ui,sans-serif;border:2px solid #ffffff44;border-radius:12px;background:transparent;color:#F4F1EA;cursor:pointer}
+#confirmrow{display:flex}#yesbtn{border-color:#ff9d9d;color:#ff9d9d}
+button:disabled{opacity:.5}
+#delmsg{font-size:13px;color:#9a97a3;margin:0}
+
+.cardframe{background:#F4F1EA;color:#0B0B10;border-radius:24px;padding:20px 22px 18px;box-sizing:border-box;max-width:min(92vw,464px);width:100%;text-align:left;box-shadow:0 24px 80px #000a}
+.cardframe .kick{font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:#5E5A66}
+.cardframe h1{font:600 26px Fraunces,Georgia,serif;color:#0B0B10;margin:4px 0 12px}
+.cardframe img#photo{width:100%;max-width:none;border-radius:14px;object-fit:cover;object-position:50% 20%;aspect-ratio:4/5;display:block}
+.scorerow{display:flex;gap:10px;align-items:center;margin-top:12px}
+.scorerow b{font:600 34px Fraunces,serif;color:#0B0B10}
+.lvbadge{background:#0B0B10;color:#F4F1EA;border-radius:999px;padding:4px 12px;font:600 13px Inter}
+.scoreline{font:400 13px Inter;color:#5E5A66;margin:4px 0 0}
+.daystrip{display:flex;gap:8px;margin-top:14px}
+.daystrip span{flex:1;text-align:center;background:#E9E4D8;color:#5E5A66;border-radius:10px;padding:8px 4px;font:600 13px Inter}
+.daystrip span.on{background:#0B0B10;color:#FFD23F}
+.teaser{font:600 14px Inter;color:#0B0B10;background:#FFD23F55;border-radius:10px;padding:10px 12px;margin-top:10px}
+.cardframe .note{color:#5E5A66;text-align:left;max-width:none}
+.cardframe .opline{margin-top:6px}
+.cardframe button{background:#0B0B10;color:#F4F1EA;border:0}
+.cardframe button#yesbtn{background:#fff;color:#B3261E;border:2px solid #B3261E}
+.cardframe button#keepbtn{background:transparent;color:#0B0B10;border:2px solid #0B0B10}
+.challenge{background:#fff;border:1px solid #E1DCCF;border-radius:14px;padding:14px;margin-top:12px;font:400 14px Inter}
+.reward{background:#fff;border:1px solid #E1DCCF;border-radius:14px;padding:16px;margin-top:12px;text-align:center}
+.reward b{font:600 22px Fraunces,serif;display:block}
+.codebox{font:700 24px Inter;letter-spacing:.1em;background:#0B0B10;color:#FFD23F;border-radius:10px;padding:10px;margin-top:10px;text-align:center}
+.smp{font:600 11px Inter;color:#8B8794;text-transform:uppercase;letter-spacing:.08em}
+.footlinks{display:flex;gap:18px;justify-content:center;margin-top:14px;font:600 13px Inter}
+.footlinks a{color:#0B0B10;text-decoration:underline;cursor:pointer}
+/* v7 wave1 */
+body{min-height:100vh;min-height:100dvh;justify-content:center}
+.footlinks{gap:12px}.footlinks a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 14px;font-weight:500;color:#5E5A66}
+.cardframe #dellink,.cardframe #dellink3,.cardframe #dellink14{color:#6d6976}
+.cardframe button#keepbtn,.cardframe button#yesbtn{min-height:48px;min-width:140px}
+.cardframe button#del{background:transparent;color:#B3261E;border:1px solid #B3261E55;font-weight:500}
+.cardframe button#d3play,.cardframe button#d14claim{min-height:52px;width:100%;font-size:17px}
+.mc{display:grid;gap:10px;margin-top:12px}.mc button{background:#fff!important;color:#0B0B10!important;border:2px solid #0B0B10!important;min-height:56px;width:100%;font:600 17px Inter;margin:0;text-align:left;padding:0 16px}.mc button.ok{background:#FFD23F!important}.mc button.no{opacity:.45}
+.fb{font:600 15px Inter;margin:10px 0 0}
+body.clean .smp{display:none}#sdp{display:none;position:static;align-self:center;margin-top:4px;font:600 10px Inter;letter-spacing:.08em;color:#8a869a;border:1px solid #ffffff22;border-radius:99px;padding:1px 8px}body.clean #sdp{display:block}
+@media (max-width:640px){body{padding:14px 14px 20px}.cardframe{max-width:100%;min-height:calc(100dvh - 64px);display:flex;flex-direction:column;justify-content:center}.cardframe h1{font-size:30px}.cardframe img#photo{max-height:36dvh;width:auto;max-width:100%;margin:0 auto}.challenge{font-size:18px}}
+</style>
+<link rel="stylesheet" href="motion.css"><script src="motion.js" defer></script><style id="trk">#trk-c{margin:0 0 24px}body .daystrip span.on{color:#0B0B10!important}.rc14{display:flex;gap:14px;align-items:center;margin:0 0 14px}.rc14 img{width:84px;height:104px;object-fit:cover;border-radius:12px;background:#E9E4D8}.rc14 b{font:700 34px Fraunces,Georgia,serif;display:block}.rc14 span{display:inline-block;background:#0B0B10;color:#FFD23F;border-radius:99px;padding:3px 10px;font:700 13px Inter}.daystrip{position:relative;gap:0;margin-top:16px;pointer-events:none;user-select:none;cursor:default}
+.daystrip:before{content:"";position:absolute;left:16%;right:16%;top:14px;height:3px;background:#D9D3C4;border-radius:2px}
+.daystrip span,.daystrip span.on{position:relative;background:none!important;padding:36px 4px 0;font:600 13px Inter;color:#8B8794}
+.daystrip span:before{content:"";position:absolute;left:50%;top:6px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#E9E4D8;border:3px solid #D9D3C4;box-sizing:border-box}
+.daystrip span.on{color:#0B0B10;font-weight:700}.daystrip span.on:before{background:#FFD23F;border-color:#0B0B10}
+</style></head>
+<body>
+<div class="cardframe" id="view-card">
+<img id="elogo" alt="Event logo" style="display:none;max-height:56px;max-width:220px;margin-bottom:8px">
+<div class="kick" id="kick">Demo Fair 2027 · DAY 1</div>
+<h1 id="cardhead">You were part of Demo Fair 2027.</h1>
+<img id="photo" alt="AI-generated sample photo">
+<div class="scorerow"><b id="sc">128</b><span class="lvbadge" id="lv">Silver</span></div>
+<p class="scoreline" id="scoreline"></p>
+<button id="savecard" type="button" style="width:100%;min-height:52px;margin-top:14px;font-size:17px">Save as picture</button>
+<div class="daystrip" role="img" aria-label="Progress: your cards on day 1, day 3 and day 14"><span class="on" id="d1s">Day 1</span><span id="d3s">Day 3</span><span id="d14s">Day 14</span></div>
+<div class="teaser" id="teaser"></div>
+<p class="note" id="n1" style="margin-top:12px"></p>
+<p class="note" id="n2"></p>
+<p class="note opline" id="op"></p>
+<div class="footlinks"><a id="stoplink">Stop cards</a><a id="dellink">Delete my photo</a></div>
+<p class="note" id="stopmsg" style="display:none;margin-top:8px"></p>
+<button id="del" style="display:none">Delete my photo now</button>
+<p class="note" id="confirmwarn" style="display:none">Really delete? This cannot be undone.</p>
+<div id="confirmrow" style="display:none;gap:24px;justify-content:center;margin-top:8px">
+<button id="keepbtn">Keep my photo</button>
+<button id="yesbtn">Yes, delete</button>
+</div>
+<p id="delmsg" class="note"></p>
+</div>
+
+<div class="cardframe" id="view-day3" style="display:none">
+<div class="kick" id="kick3">Demo Fair 2027 · DAY 3</div>
+<h1 id="d3head">Day 3. You are in.</h1>
+<p class="note" id="d3sub" style="color:#5E5A66">Your photo card is waiting, and so is today's mission. Play once more to move up a level.</p>
+<div class="challenge" id="d3chal">Which of these three is made in Switzerland?</div>
+<div class="mc" id="d3mc"><button data-k="1">Victorinox pocket knife</button><button data-k="0">Italian moka pot</button><button data-k="0">Russian nesting doll</button></div>
+<button id="d3play" style="display:none">Play once more</button><p class="fb" id="d3fb" style="display:none"></p>
+<div id="d3after" style="display:none">
+<div class="scorerow"><span class="lvbadge" id="d3badge">Level Silver from 100 points.</span></div>
+<p class="scoreline" id="d3pts">+40 points added to your score.</p>
+<p class="note" id="d3hint" style="margin-top:8px"></p>
+</div>
+<p class="smp" id="smp3" style="margin-top:14px">Preview, sample data</p>
+<div class="footlinks"><a id="stoplink3">Stop cards</a><a id="dellink3">Delete my photo</a></div>
+</div>
+
+<div class="cardframe" id="view-day14" style="display:none">
+<div class="kick" id="kick14">Demo Fair 2027 · DAY 14</div>
+<h1 id="d14head">Day 14. Final day.</h1>
+<p class="note" id="d14sub" style="color:#5E5A66">Your card shows your best score and your level. Last chance for the prize draw.</p>
+<div class="reward"><b id="d14reward">10% off at the stand</b></div>
+<p class="note" id="d14valid" style="margin-top:8px">Claim it until day 30.</p>
+<button id="d14claim">Claim reward</button>
+<p class="note" id="d14note" style="font-size:12px">When you claim it, we record that it was claimed.</p>
+<div id="d14after" style="display:none">
+<p class="note" id="d14done" style="margin-top:10px"></p>
+<div class="codebox" id="d14code">DF26-7K2Q</div>
+</div>
+<p class="smp" id="smp14" style="margin-top:14px">Preview, sample data</p>
+<div class="footlinks"><a id="stoplink14">Stop cards</a><a id="dellink14">Delete my photo</a></div>
+</div>
+
+<div class="cardframe" id="view-plain" style="display:none">
+<h1 id="plainhead" style="font-size:22px"></h1>
+<p class="note" id="plainmsg" style="color:#5E5A66"></p>
+</div>
+
+<script src="sample-portraits-a-0400.js"></script><script src="sample-portraits-b-0400.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search);
+const MODE=q.get('mode')||'fair';
+const DAY=q.get('day')||'';
+const LEVEL_DAY3=2; /* set once: day 1 card shows Level 1, day 3 opens Level 2 (Kobi note a) */
+const photo=$('photo'), del=$('del'), msg=$('delmsg');
+const TV={
+en:{alt:'Your photo',head:'You were part of Demo Fair 2027.',n1:'AI-generated sample photo. Test data. No real guest photo.',n2:'Keep this link private. It opens your photo.',op:'Operator: Alpina Demo AG (placeholder, test build). Privacy: privacy@alpina-demo.example (temporary).',del:'Delete my photo now',warn:'Really delete? This cannot be undone.',keep:'Keep my photo',yes:'Yes, delete',deling:'Deleting\u2026',deleted:'Your photo is deleted.',invalid:'This link is not valid any more.',couldnot:'Could not delete. Please try again.',conn:'Connection problem. Please try again.',teaser:'Day 3: your next card opens with today\'s mission.',scoreline:'Your score is your points from the booth game. A higher level means more points.',stop:'Stop cards',dellink:'Delete my photo',stopmsg:'You will get no more cards. Your photo stays until day 30 unless you delete it.'},
+de:{alt:'Dein Foto',head:'Du warst bei Demo Fair 2027 dabei.',n1:'KI-generiertes Beispiel-Foto. Testdaten. Kein echtes Gästefoto.',n2:'Halte diesen Link privat. Er \u00f6ffnet dein Foto.',op:'Betreiber: Alpina Demo AG (Platzhalter, Testversion). Datenschutz: privacy@alpina-demo.example (vor\u00fcbergehend).',del:'Mein Foto jetzt l\u00f6schen',warn:'Wirklich l\u00f6schen? Das kann nicht r\u00fcckg\u00e4ngig gemacht werden.',keep:'Foto behalten',yes:'Ja, l\u00f6schen',deling:'L\u00f6schen\u2026',deleted:'Dein Foto ist gel\u00f6scht.',invalid:'Dieser Link ist nicht mehr g\u00fcltig.',couldnot:'L\u00f6schen fehlgeschlagen. Bitte erneut versuchen.',conn:'Verbindungsproblem. Bitte erneut versuchen.',teaser:'Tag 3: Deine n\u00e4chste Karte \u00f6ffnet mit der Mission von heute.',scoreline:'Dein Resultat sind deine Punkte aus dem Spiel am Stand. Ein h\u00f6heres Level bringt mehr Punkte.',stop:'Karten stoppen',dellink:'Mein Foto l\u00f6schen',stopmsg:'Du erh\u00e4ltst keine Karten mehr. Dein Foto bleibt bis Tag 30, es sei denn, du l\u00f6schst es.'}};
+let VL='en';{const _pl=(q.get('lang')||'').toLowerCase();if(_pl==='de'||_pl==='en')VL=_pl;else if((navigator.language||'').toLowerCase().indexOf('de')===0)VL='de';}
+const CLEAN=q.get('clean')!=='0';if(CLEAN){document.body.classList.add('clean');for(const lg in TV)for(const k in TV[lg]){let v=TV[lg][k];if(typeof v!=='string')continue;v=v.replace(/ Test data\. /,' ').replace(/ Testdaten\. /,' ').replace('(placeholder, test build)','(placeholder)').replace('(Platzhalter, Testversion)','(Platzhalter)');TV[lg][k]=v}}
+const T=TV[VL];Object.assign(T,VL==='de'?{n1:'KI-generiertes Beispiel-Foto. Kein echtes Gästefoto.',n2:'Diese Karte ist eine Vorschau. Es wird nichts gesendet oder gespeichert.',stopmsg:'Vorschau. Es wurde keine Nachricht abbestellt.'}:{n1:'AI-generated sample photo. No real guest photo.',n2:'This card is a preview. Nothing is sent or saved.',stopmsg:'Preview only. No messages were unsubscribed.'});
+const MODE_NAME={company:{en:'Alpina Demo AG team day',de:'Teamtag der Alpina Demo AG'},client:{en:'Seeblick Demo AG customer event',de:'Kundenevent der Seeblick Demo AG'}}[MODE];if(MODE_NAME){const name=MODE_NAME[VL];for(const id of ['kick','kick3','kick14']){const el=$(id);if(el)el.textContent=el.textContent.replace('Demo Fair 2027',name)}T.head=VL==='de'?'Beispiel-Fotokarte: '+name:'Sample photo card: '+name;T.op=VL==='de'?'Fiktiver Event. Keine echten Gästedaten.':'Fictional event. No real guest data.'}document.documentElement.lang=VL;$('cardhead').textContent=T.head;$('scoreline').textContent=T.scoreline;$('teaser').textContent=T.teaser;
+photo.alt=T.alt;$('n1').textContent=T.n1;$('n2').textContent=T.n2;$('op').textContent=T.op;
+del.textContent=T.del;$('confirmwarn').textContent=T.warn;$('keepbtn').textContent=T.keep;$('yesbtn').textContent=T.yes;
+[['stoplink'],['stoplink3'],['stoplink14']].forEach(([i])=>$(i).textContent=T.stop);
+[['dellink'],['dellink3'],['dellink14']].forEach(([i])=>$(i).textContent=T.dellink);
+$('stopmsg').textContent=T.stopmsg;
+if(DAY==='3'||DAY==='14'){$('view-card').style.display='none';$(DAY==='3'?'view-day3':'view-day14').style.display=''}
+if(DAY==='3'&&VL==='de'){$('kick3').textContent='Demo Fair 2027 · TAG 3';$('d3head').textContent='Tag 3. Du bist dabei.';$('d3sub').textContent='Deine Fotokarte wartet, und die heutige Mission auch. Spiel noch einmal und steige ein Level auf.';$('d3chal').textContent='Welches dieser drei Produkte wird in der Schweiz hergestellt?';$('d3play').textContent='Noch einmal spielen';$('d3badge').textContent='Level Silber ab 100 Punkten.';$('d3pts').textContent='+40 Punkte zu deinem Resultat hinzugefügt.';}
+if(DAY==='3'){$('d3hint').textContent=VL==='de'?'Tag 14: Ein Dankeschön von Demo Fair 2027 wird freigeschaltet.':'Day 14: a thank-you from Demo Fair 2027 opens.'}
+if(DAY==='14'&&VL==='de'){$('kick14').textContent='Demo Fair 2027 · TAG 14';$('d14reward').textContent='10 % Rabatt am Stand';$('d14head').textContent='Tag 14. Letzter Tag.';$('d14sub').textContent='Deine Karte zeigt deinen Bestwert und dein Level. Letzte Chance für die Verlosung.';$('d14valid').textContent='Bis Tag 30 abholen.';$('d14claim').textContent='Belohnung abholen';$('d14note').textContent='Wenn du sie abholst, halten wir fest, dass sie abgeholt wurde.';}
+
+if(DAY==='3'||DAY==='14'){const pv=VL==='de'?'Vorschau, Beispieldaten':'Preview, sample data';$('smp3').textContent=pv;$('smp14').textContent=pv}
+if(VL==='de'){$('d1s').textContent='Tag 1';$('d3s').textContent='Tag 3';$('d14s').textContent='Tag 14';$('lv').textContent='Silber'}
+/* wedding mode (sample data): ?mode=wedding&couple=Zoe%20%26%20Max [&privacy=print] */
+const VP={w:FCP.wedding,b:FCP.birthday};const BD=q.get('mode')==='birthday',WED=q.get('mode')==='wedding'||BD,WC=(q.get('couple')||(BD?'Mia':'Zoe & Max')).slice(0,40),WPR=q.get('privacy')==='print';
+const W4={};const L=VL;
+W4.person=(x,y,s,sk,hair,cl,o)=>{o=o||{};const h=60*s;let g='';
+ if(o.chair)g+='<rect x="'+(x-46*s)+'" y="'+(y-10*s)+'" width="'+(92*s)+'" height="'+(14*s)+'" rx="6" fill="#b9a58a"/>';
+ g+='<rect x="'+(x-34*s)+'" y="'+(y-120*s)+'" width="'+(68*s)+'" height="'+(130*s)+'" rx="'+(34*s)+'" fill="'+cl+'"/>';
+ if(o.veil)g+='<ellipse cx="'+x+'" cy="'+(y-178*s)+'" rx="'+(50*s)+'" ry="'+(60*s)+'" fill="#ffffffaa"/>';
+ g+='<circle cx="'+x+'" cy="'+(y-150*s)+'" r="'+h*0.62+'" fill="'+sk+'"/>';
+ if(o.hair==='long')g+='<path d="M'+(x-40*s)+' '+(y-150*s)+'a'+(40*s)+' '+(46*s)+' 0 0 1 '+(80*s)+' 0v'+(50*s)+'h'+(-14*s)+'v'+(-40*s)+'h'+(-52*s)+'v'+(40*s)+'h'+(-14*s)+'z" fill="'+hair+'"/>';
+ else if(o.hair==='bun')g+='<circle cx="'+x+'" cy="'+(y-196*s)+'" r="'+(14*s)+'" fill="'+hair+'"/><path d="M'+(x-38*s)+' '+(y-152*s)+'a'+(38*s)+' '+(40*s)+' 0 0 1 '+(76*s)+' 0z" fill="'+hair+'"/>';
+ else if(o.hair!=='bald')g+='<path d="M'+(x-38*s)+' '+(y-152*s)+'a'+(38*s)+' '+(40*s)+' 0 0 1 '+(76*s)+' 0z" fill="'+hair+'"/>';
+ g+='<circle cx="'+(x-13*s)+'" cy="'+(y-148*s)+'" r="'+(3*s)+'" fill="#2a2330"/><circle cx="'+(x+13*s)+'" cy="'+(y-148*s)+'" r="'+(3*s)+'" fill="#2a2330"/><path d="M'+(x-12*s)+' '+(y-132*s)+'q'+(12*s)+' '+(11*s)+' '+(24*s)+' 0" stroke="#2a2330" stroke-width="'+(2.5*s)+'" fill="none"/>';
+ if(o.glass)g+='<g stroke="#2a2330" stroke-width="'+(2*s)+'" fill="none"><circle cx="'+(x-13*s)+'" cy="'+(y-148*s)+'" r="'+(9*s)+'"/><circle cx="'+(x+13*s)+'" cy="'+(y-148*s)+'" r="'+(9*s)+'"/></g>';
+ if(o.bouq)g+='<circle cx="'+x+'" cy="'+(y-60*s)+'" r="'+(18*s)+'" fill="#e58aa5"/><circle cx="'+(x+10*s)+'" cy="'+(y-66*s)+'" r="'+(10*s)+'" fill="#f4d35e"/>';
+ return g};
+W4.SK=['#F3D2B3','#E0AC82','#B67B52','#8A5A3C','#5E3B26'];
+W4.ill=n=>{const P=W4.person,K=W4.SK,bg=['#FBE3E4','#E6E1FA','#DDF2EC','#FFF0D6','#E3ECFA','#F9E1EE'][n];let b='';
+ const H={long:'long',bun:'bun'};
+ if(n===0){b=P(150,430,1.25,K[1],'#2d2026','#f6f1ec',{hair:'long',veil:1,bouq:1})+P(260,430,1.3,K[3],'#1e1a1a','#2b3442',{})}
+ else if(n===1){b=P(70,430,.95,K[0],'#7a4a2a','#4d7c8a',{hair:'long'})+P(160,430,1,K[2],'#1e1a1a','#c0663f',{})+P(250,430,.95,K[4],'#1e1a1a','#7b5ea7',{hair:'bun'})+P(335,430,1,K[1],'#c9a15a','#3d6b4f',{})}
+ else if(n===2){b=P(130,430,1.15,K[0],'#cfcfd6','#8c6a9a',{chair:1,hair:'bun',glass:1})+P(275,430,1.15,K[1],'#e8e8ec','#3a4a63',{chair:1,hair:'bald',glass:1})}
+ else if(n===3){b=P(170,430,1.3,K[2],'#2a1c14','#f6f1ec',{hair:'long',veil:1})+P(235,430,1.3,K[0],'#4a3320','#2b3442',{})}
+ else if(n===4){b=P(60,430,.9,K[1],'#cfcfd6','#a85a5a',{hair:'bun'})+P(140,430,1,K[3],'#1e1a1a','#3d6b4f',{})+P(225,430,1.05,K[0],'#9b6a3a','#4d7c8a',{hair:'long'})+P(305,430,1,K[4],'#1e1a1a','#c0663f',{})+P(370,430,.8,K[2],'#2a1c14','#7b5ea7',{})}
+ else{b=P(120,430,1.2,K[0],'#3a2a1c','#f6f1ec',{hair:'long',veil:1,bouq:1})+P(215,430,1.25,K[2],'#1e1a1a','#2b3442',{})+P(325,430,1.1,K[1],'#dcdce2','#8c6a9a',{chair:1,hair:'bun',glass:1})}
+ const s='<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500"><rect width="400" height="500" fill="'+bg+'"/><g opacity=".5"><circle cx="40" cy="60" r="8" fill="#f4d35e"/><circle cx="350" cy="90" r="6" fill="#e58aa5"/><circle cx="90" cy="120" r="5" fill="#9fb8e8"/><circle cx="310" cy="40" r="7" fill="#f4d35e"/></g>'+b+'<rect y="440" width="400" height="60" fill="#00000066"/><text x="200" y="478" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#fff">'+'Illustration'+'</text></svg>';
+ return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)};
+
+const WS={en:{h1:'You were part of the wedding of {c}.',k:'{c} · DAY {n}',d3h:'Day 3. A moment from the day.',d3s:'Your card reopens with a new frame and one highlight picked by {c}.',d3b:'New frame. Sample illustration.',d3p:'"Three days on, here is the moment everyone kept retaking." {c} (sample message)',d3t:'Day 14: a thank-you note from {c} opens.',
+ d14h:'Day 14. Thank you.',d14s:'Your final level is on your card. Here is the thank-you note from {c} (sample text).',d14r:'Thank you for celebrating with us. It would not have been the same without you.',d14v:'Your card is deleted on day 30.',d14c:'For the couple: open the private gallery (sample)',d14n:'Only the couple opens the gallery, and it shows only guests who agreed. Sample data.',d14g:'Private gallery for {c}. Illustrated guests, no real photos. Children only with written parental consent, never in marketing.',
+ po:'Print-only wedding: there is no card and no gallery. Nothing is stored.',poh:'Thank you for celebrating with {c}.',ill:'AI-generated sample photo'},
+ de:{h1:'Du warst bei der Hochzeit von {c} dabei.',k:'{c} · TAG {n}',d3h:'Tag 3. Ein Moment vom Fest.',d3s:'Deine Karte öffnet sich mit einem neuen Rahmen und einem Highlight, das {c} ausgesucht haben.',d3b:'Neuer Rahmen. Beispiel-Illustration.',d3p:'«Drei Tage danach: hier ist der Moment, den alle immer wieder machen wollten.» {c} (Beispielnachricht)',d3t:'Tag 14: Eine Dankesnachricht von {c} öffnet sich.',
+ d14h:'Tag 14. Danke.',d14s:'Dein Endlevel steht auf deiner Karte. Hier ist die Dankesnachricht von {c} (Beispieltext).',d14r:'Danke, dass du mit uns gefeiert hast. Ohne dich wäre es nicht dasselbe gewesen.',d14v:'Deine Karte wird an Tag 30 gelöscht.',d14c:'Für das Brautpaar: private Galerie öffnen (Beispiel)',d14n:'Nur das Brautpaar öffnet die Galerie, und sie zeigt nur Gäste, die zugestimmt haben. Beispieldaten.',d14g:'Private Galerie für {c}. Illustrierte Gäste, keine echten Fotos. Kinder nur mit schriftlicher Einwilligung der Eltern, nie im Marketing.',
+ po:'Nur-Druck-Hochzeit: Es gibt keine Karte und keine Galerie. Nichts wird gespeichert.',poh:'Danke, dass du mit {c} gefeiert hast.',ill:'KI-generiertes Beispiel-Foto'}}[VL];
+const wt=(s,n)=>s.replace('{c}',WC).replace('{n}',n||'');
+if(WED){
+ if(BD||WC==='Mia'){const de=VL==='de';Object.assign(WS,de?{d3s:'Deine Karte öffnet sich mit einem neuen Rahmen und einem Highlight, das {c} ausgesucht hat.',d3h:'Tag 3. Ein Moment von der Party.',d14c:'Für {c}: private Galerie öffnen (Beispiel)',d14n:'Nur {c} öffnet die Galerie, und sie zeigt nur Gäste, die zugestimmt haben. Beispieldaten.',po:'Nur-Druck-Party: Es gibt keine Karte und keine Galerie. Nichts wird gespeichert.'}:{d3h:'Day 3. A moment from the party.',d14c:'For {c}: open the private gallery (sample)',d14n:'Only {c} opens the gallery, and it shows only guests who agreed. Sample data.',po:'Print-only party: there is no card and no gallery. Nothing is stored.'});WS.d14c=WS.d14c.replace('{c}',WC);WS.d14n=WS.d14n.replace('{c}',WC);WS.h1=VL==='de'?'Du warst bei Mias 30. Geburtstag dabei.':"You were part of {c}'s 30th.";WS.ill=VL==='de'?'KI-generiertes Beispiel-Foto':'AI-generated sample photo'}$('cardhead').textContent=wt(WS.h1);{const pm=BD?'privacy@party-demo.example':'privacy@wedding-demo.example';$('op').textContent=VL==='de'?WC+' (Beispiel, Platzhalter). Datenschutz: '+pm+' (Platzhalter).':'Hosts: '+WC+' (sample, placeholder). Privacy: '+pm+' (placeholder).'}$('teaser').textContent=BD?(VL==='de'?'Tag 3: Ein Party-Highlight öffnet sich.':'Day 3: a party highlight opens.'):VL==='de'?'Tag 3: Eine Erinnerung vom Fest öffnet sich.':'Day 3: a memory from the day opens.';$('n1').textContent=VL==='de'?'KI-generiertes Beispiel-Foto. Link läuft an Tag 30 ab.':'AI-generated sample photo. No real guest photo.';$('kick').textContent=wt(WS.k,1);photo.alt=WS.ill;
+ $('kick3').textContent=wt(WS.k,3);$('kick14').textContent=wt(WS.k,14);
+ if(DAY==='3'){$('d3head').textContent=WS.d3h;$('d3sub').textContent=wt(WS.d3s);$('d3chal').style.display='none';$('d3mc').style.display='none';$('d3play').style.display='none';
+  $('d3badge').textContent=WS.d3b;$('d3pts').textContent=wt(WS.d3p);$('d3hint').textContent=wt(WS.d3t);const im=document.createElement('img');im.src=(BD?VP.b:W4.ill(3));im.alt=WS.ill;im.style.cssText='width:100%;border-radius:14px;margin-bottom:10px';$('d3after').insertBefore(im,$('d3after').firstChild);$('d3after').style.display='';$('d3hint').style.display=''}
+ if(DAY==='14'){$('d14head').textContent=WS.d14h;$('d14sub').textContent=wt(WS.d14s);$('d14reward').textContent=WS.d14r;$('d14valid').textContent=WS.d14v;$('d14claim').textContent=WS.d14c;$('d14note').textContent=WS.d14n}
+ if(WPR){['view-card','view-day3','view-day14'].forEach(i=>$(i).style.display='none');$('view-plain').style.display='';$('plainhead').textContent=wt(WS.poh);$('plainmsg').textContent=WS.po;document.title='WEDDING PRINT ONLY'}
+}
+/* v5 edge states (Kobi final copy). Demo routes: ?state=early|early14|expired|invalid|final|finalnophoto [&purged=1 for the full expired line] */
+const EV=WED?WC:MODE_NAME?MODE_NAME[VL]:'Demo Fair 2027';
+for(const [id,n] of [['kick',1],['kick3',3],['kick14',14]])$(id).textContent=EV+(VL==='de'?' · Tag ':' · Day ')+n;
+const ES={
+en:{early:'Your next card opens on day 3. Come back then.',early14:'Your thank-you opens on day 14.',ended:'This card has ended.',endedfull:'This card has ended. Your photo is deleted.',invalid:'This link is not valid any more.',fh:'Thank you for being part of '+EV+'.',fl:'Your photo, score and level are on this card. Everything is deleted on day 30.',fln:'Your score and level are on this card. Everything is deleted on day 30.'},
+de:{early:'Deine n\u00e4chste Karte \u00f6ffnet an Tag 3. Schau dann wieder vorbei.',early14:'Dein Dankesch\u00f6n \u00f6ffnet an Tag 14.',ended:'Diese Karte ist beendet.',endedfull:'Diese Karte ist beendet. Dein Foto ist gel\u00f6scht.',invalid:'Dieser Link ist nicht mehr g\u00fcltig.',fh:'Danke, dass du bei '+EV+' dabei warst.',fl:'Dein Foto, dein Resultat und dein Level sind auf dieser Karte. Alles wird an Tag 30 gel\u00f6scht.',fln:'Dein Resultat und dein Level sind auf dieser Karte. Alles wird an Tag 30 gel\u00f6scht.'}
+}[VL];
+const STATE=q.get('state')||'';
+if(STATE){
+ /* Expired: "photo is deleted" only when true. The purge job runs every 15 min, so an expired link can be seen briefly before the photo is gone; the full line is shown only with purged=1 (confirmed deletion), else "This card has ended." alone. */
+ const m={early:[ES.early,''],early14:[ES.early14,''],expired:[q.get('purged')?ES.endedfull:ES.ended,''],invalid:[ES.invalid,''],final:[ES.fh,ES.fl],finalnophoto:[ES.fh,ES.fln]}[STATE];
+ if(m){['view-card','view-day3','view-day14'].forEach(i=>$(i).style.display='none');$('view-plain').style.display='';
+  $('plainhead').textContent=m[0];$('plainmsg').textContent=m[1];if(!m[1])$('plainmsg').style.display='none';
+  const sd=document.createElement('p');sd.className='smp';sd.textContent=VL==='de'?'Beispieldaten':'Sample data';$('view-plain').appendChild(sd);document.title='STATE '+STATE}
+}
+const MCDE={'Victorinox pocket knife':'Victorinox Taschenmesser','Italian moka pot':'Italienische Moka-Kanne','Russian nesting doll':'Russische Matroschka'};
+if(VL==='de')document.querySelectorAll('#d3mc button').forEach(b=>b.textContent=MCDE[b.textContent]||b.textContent);
+document.querySelectorAll('#d3mc button').forEach(b=>b.onclick=()=>{const ok=b.dataset.k==='1';document.querySelectorAll('#d3mc button').forEach(x=>{x.disabled=true;if(x.dataset.k==='1')x.classList.add('ok');else if(x!==b)x.classList.add('no')});const f=$('d3fb');f.style.display='';f.textContent=ok?(VL==='de'?'Richtig.':'Correct.'):(VL==='de'?'Nicht ganz. Es ist das Victorinox Taschenmesser.':'Not quite. It is the Victorinox pocket knife.');$('d3chal').style.display='none';setTimeout(()=>{$('d3mc').style.display='none';$('d3after').style.display='';$('d3hint').style.display=''},900)});
+$('d3play').onclick=()=>{$('d3play').style.display='none';$('d3chal').style.display='none';$('d3after').style.display='';$('d3hint').style.display=''};
+$('d14claim').onclick=()=>{$('d14claim').style.display='none';$('d14note').style.display='none';$('d14valid').style.display='none';$('d14done').textContent=VL==='de'?'Erledigt. Zeig diesen Bildschirm am Stand von Demo Fair 2027 oder nutze den Code:':'Done. Show this screen at the Demo Fair 2027 stand or use the code:';$('d14after').style.display=''};
+if(WED&&DAY==='14'&&!WPR){$('d14claim').onclick=()=>{$('d14claim').style.display='none';$('d14note').style.display='none';$('d14valid').style.display='none';const a=$('d14after');a.textContent='';const p=document.createElement('p');p.className='note';p.textContent=wt(WS.d14g);a.appendChild(p);const g=document.createElement('div');g.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px';for(let i=0;i<6;i++){const f=document.createElement('img');f.src=W4.ill(i);f.alt=WS.ill;f.style.cssText='width:100%;border-radius:8px;aspect-ratio:4/5;object-fit:cover';g.appendChild(f)}a.appendChild(g);a.style.display=''}}
+const showStop=()=>{$('view-day3').style.display='none';$('view-day14').style.display='none';$('view-card').style.display='none';$('view-plain').style.display='';$('plainhead').textContent=T.stop;$('plainmsg').textContent=T.stopmsg};
+$('stoplink').onclick=()=>{$('stopmsg').style.display=''};
+$('stoplink3').onclick=showStop;$('stoplink14').onclick=showStop;
+const showDel=()=>{$('view-day3').style.display='none';$('view-day14').style.display='none';$('view-plain').style.display='none';$('view-card').style.display='';del.style.display='';del.scrollIntoView()};
+$('dellink').onclick=()=>{del.style.display='';$('dellink').style.display='none';del.focus()};
+$('dellink3').onclick=showDel;$('dellink14').onclick=showDel;
+const PH='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="#1A1A24"/><circle cx="200" cy="185" r="70" fill="#2E2E3E"/><rect x="110" y="275" width="180" height="140" rx="70" fill="#2E2E3E"/><text x="200" y="465" font-family="sans-serif" font-size="17" fill="#8B8794" text-anchor="middle">AI-generated sample</text></svg>');
+const crow=$('confirmrow'),keepb=$('keepbtn'),yesb=$('yesbtn'),cwarn=$('confirmwarn');
+del.onclick=()=>{del.style.display='none';crow.style.display='none';cwarn.style.display='none';setTimeout(()=>{crow.style.display='flex';cwarn.style.display='';keepb.focus()},400)};
+keepb.onclick=()=>{crow.style.display='none';cwarn.style.display='none';del.style.display='';del.focus()};
+yesb.onclick=()=>{photo.style.visibility='hidden';crow.style.display='none';cwarn.style.display='none';msg.textContent=VL==='de'?'Beispiel ausgeblendet. Es wurde kein echtes Foto gelöscht.':'Sample hidden. No real photo was deleted.'};
+if(q.get('played'))setTimeout(()=>{if($('view-day3').style.display!=='none'&&$('d3play'))$('d3play').click();if($('view-day14').style.display!=='none'&&$('d14claim'))$('d14claim').click()},600);
+if(q.get('confirmshot'))setTimeout(()=>{del.style.display='';del.click();document.title='CONFIRM STATE'},800);
+/* keepsake share card: PNG from the viewer (portrait, score, event name). Demo portraits are AI-generated and labelled. */
+const DEMOP=FCP[MODE==='company'?'company':MODE==='client'?'customer':'fair'];
+{photo.src=DEMOP;photo.alt=VL==='de'?'KI-generiertes Beispiel-Foto einer erfundenen Person':'AI-generated sample photo of an invented person'};if(WED){photo.src=(BD||WC==='Mia'?VP.b:VP.w);photo.alt=WS.ill}
+$('savecard').textContent=VL==='de'?'Als Bild speichern':'Save as picture';
+$('savecard').onclick=async()=>{const b=$('savecard');b.disabled=true;try{
+ await document.fonts.load('600 60px Fraunces');await document.fonts.load('600 30px Inter');
+ const bmp=photo;
+ const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ x.fillStyle='#0B0B10';x.fillRect(0,0,W,H);
+ const rr=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+ x.fillStyle='#F4F1EA';rr(60,60,960,1230,48);x.fill();
+ const ev=($('kick').textContent.split('\u00b7')[0]||'').trim();
+ x.fillStyle='#5E5A66';x.font='600 26px Inter';x.fillText(ev.toUpperCase(),110,130);
+ x.fillStyle='#0B0B10';x.font='600 54px Fraunces';x.fillText('Flash Company',110,200);
+ const pw=640,ph=800,px=(W-pw)/2,py=240;x.save();rr(px,py,pw,ph,32);x.clip();
+ const iw=bmp.width||bmp.naturalWidth,ih=bmp.height||bmp.naturalHeight,s=Math.max(pw/iw,ph/ih);x.drawImage(bmp,px+(pw-iw*s)/2,py+(ph-ih*s)*0.2,iw*s,ih*s);x.restore();
+ const lab=(VL==='de'?'KI-generiertes Beispiel-Foto':'AI-generated sample photo');x.font='700 26px Inter';const lw=x.measureText(lab).width+40;
+ x.fillStyle='#000';rr(W/2-lw/2,py+ph-70,lw,48,24);x.fill();x.fillStyle='#fff';x.textAlign='center';x.fillText(lab,W/2,py+ph-37);
+ x.fillStyle='#0B0B10';x.font='600 150px Fraunces';x.textAlign='left';const sc=$('sc').textContent;x.fillText(sc,110,1230);
+ const sw=x.measureText(sc).width;x.font='600 34px Inter';const lv=$('lv').textContent;const lvw=x.measureText(lv).width+44;
+ x.fillStyle='#0B0B10';rr(110+sw+30,1170-52,lvw,64,32);x.fill();x.fillStyle='#FFD23F';x.fillText(lv,110+sw+52,1170-8);
+ x.fillStyle='#8B8794';x.font='600 18px Inter';x.textAlign='right';x.fillText(VL==='de'?'BEISPIELDATEN':'SAMPLE DATA',990,1255);
+ const a=document.createElement('a');a.download='flash-keepsake.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();window.__keepsake=a.href.length;if(q.get('keepsake')==='show'){document.body.innerHTML='<img style="max-width:100vw;max-height:100vh;border-radius:0" src="'+a.href+'">'}
+ b.textContent=VL==='de'?'Gespeichert':'Saved';setTimeout(()=>{b.textContent=VL==='de'?'Als Bild speichern':'Save as picture';b.disabled=false},1500)}catch(e){b.disabled=false;window.__keepsakeErr=String(e)}};
+if(q.get('keepsake')==='show')setTimeout(()=>{$('savecard').click()},600);
+
+
+</script>
+<div id="sdp">SAMPLE DATA</div><script id="rc14s">(()=>{const q=new URLSearchParams(location.search);if(q.get('day')!=='14')return;const go=()=>{const h=document.getElementById('d14head'),p=document.getElementById('photo'),sc=document.getElementById('sc'),lv=document.getElementById('lv');if(!h||!p||!sc||document.getElementById('rc14'))return;const d=document.createElement('div');d.className='rc14';d.id='rc14';const im=document.createElement('img');im.alt=p.alt||'';im.src=p.currentSrc||p.src;const w=document.createElement('div');w.innerHTML='<b></b><span></span>';w.querySelector('b').textContent=sc.textContent;w.querySelector('span').textContent=lv.textContent;d.appendChild(im);{const lb=document.createElement('small');lb.textContent=VL==='de'?'KI-generiertes Beispiel-Foto':'AI-generated sample photo';lb.style.cssText='display:block;font-size:11px;opacity:.7;margin-top:2px';w.appendChild(lb)}d.appendChild(w);const k=document.getElementById('kick14');(k||h).parentNode.insertBefore(d,k||h)};if(document.readyState==='complete')setTimeout(go,50);else addEventListener('load',()=>setTimeout(go,50))})()</script>
+<script id="trk2">(()=>{const q=new URLSearchParams(location.search),D=q.get('day');if(D!=='3'&&D!=='14')return;const go=()=>{const src=document.querySelector('.daystrip');if(!src||document.getElementById('trk-c'))return;const c=src.cloneNode(true);c.id='trk-c';c.querySelectorAll('span').forEach(x=>x.classList.remove('on'));const on=c.querySelector(D==='3'?'#d3s':'#d14s');if(on)on.classList.add('on');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));const h=document.getElementById(D==='3'?'d3head':'d14head');if(!h)return;let t=h.parentNode.firstElementChild;h.parentNode.insertBefore(c,t)};if(document.readyState==='complete')setTimeout(go,120);else addEventListener('load',()=>setTimeout(go,120))})()</script>
+<script id="clm">(()=>{if(DAY!=='14'||typeof WED!=='undefined'&&WED)return;const b=$('d14claim');if(!b)return;const de=VL==='de';const box=document.createElement('div');box.className='codebox';box.id='d14c0';box.textContent='DF26-7K2Q';const lb=document.createElement('p');lb.className='note';lb.style.margin='10px 0 4px';lb.textContent=de?'Dein Code (Beispiel)':'Your code (sample)';b.parentNode.insertBefore(lb,b);b.parentNode.insertBefore(box,b);b.textContent=de?'Als abgeholt markieren':'Mark as claimed';const oc=$('d14code');if(oc)oc.style.display='none';b.onclick=()=>{b.style.display='none';$('d14note').style.display='none';$('d14valid').style.display='none';const d=new Date(),ts=d.toLocaleDateString(de?'de-CH':'en-GB',{day:'numeric',month:'short',year:'numeric'})+', '+d.toLocaleTimeString(de?'de-CH':'en-GB',{hour:'2-digit',minute:'2-digit'});$('d14done').textContent=(de?'Abgeholt am ':'Claimed on ')+ts+(de?' (Beispiel). Zeig diesen Bildschirm am Stand von Demo Fair 2027 oder nenne den Code.':' (sample). Show this screen at the Demo Fair 2027 stand or give the code.');$('d14after').style.display=''}})()</script>
+<style id="w4vcss">#w4side{display:none}@media(min-width:900px){body{padding-top:36px}.cardframe{max-width:404px!important;border:10px solid #1b1b24;border-radius:46px!important;box-shadow:0 0 0 2px #3a3a48,0 30px 90px #000c!important}
+#w4side{display:block;order:-1;width:min(404px,92vw);color:#F4F1EA;margin-bottom:4px}#w4side .lk{display:flex;gap:8px}#w4side .lk a{flex:1;margin:0;text-align:center}@media(min-width:1040px){#w4side{order:0;position:fixed;left:max(24px,calc(50% - 560px));top:50%;transform:translateY(-50%);width:230px;margin:0}#w4side .lk{display:block}#w4side .lk a{margin-bottom:8px;text-align:left}}#w4side h2{font:600 22px/1.25 Fraunces,Georgia,serif;margin:0 0 8px}#w4side p{font-size:14px;line-height:1.45;color:#b4b0c0;margin:0 0 14px}#w4side a{display:block;padding:10px 14px;margin-bottom:8px;border:2px solid #ffffff44;border-radius:12px;color:#F4F1EA;text-decoration:none;font:600 15px Inter,sans-serif;min-height:24px}#w4side a.on{background:#FFD23F;color:#0B0B10;border-color:#FFD23F}}</style><script id="w4v">(()=>{const q=new URLSearchParams(location.search),D=q.get('day')==='3'||q.get('day')==='14'?q.get('day'):'1',de=typeof VL!=='undefined'&&VL==='de';
+const N={'1':1,'3':2,'14':3}[D];const pl=document.getElementById('view-plain');if(pl&&pl.style.display!=='none')return;
+const a=document.createElement('aside');a.id='w4side';a.setAttribute('aria-label',de?'Vorschau':'Preview');
+const h=document.createElement('h2');h.textContent=de?'Das ist die Karte, die dein Gast bekommt':'This is the card your guest receives';
+const p=document.createElement('p');p.textContent=de?'Beispieldaten. Karte '+N+' von 3. Wechsle zu den anderen Tagen:':'Sample data. Card '+N+' of 3. Switch to the other days:';
+a.append(h,p);const lk=document.createElement('div');lk.className='lk';a.appendChild(lk);
+['1','3','14'].forEach(d=>{const u=new URLSearchParams(location.search);if(d==='1')u.delete('day');else u.set('day',d);const l=document.createElement('a');l.href='?'+u.toString();l.textContent=(de?'Tag ':'Day ')+d;if(d===D){l.className='on';l.setAttribute('aria-current','page')}lk.appendChild(l)});
+document.body.appendChild(a)})()</script>
+<style id="v8css">a[id^=stoplink],a[id^=dellink]{display:inline-flex!important;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border:1px solid rgba(11,11,16,.25);border-radius:12px;font-size:15px!important;cursor:pointer;text-decoration:none!important;color:#3a3744!important;background:rgba(11,11,16,.04)}.footlinks{display:flex!important;flex-wrap:wrap;gap:10px!important;justify-content:center}#vlang{position:absolute;top:10px;right:12px;z-index:5;display:flex;gap:6px}#vlang a{min-width:44px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid rgba(245,241,232,.35);color:#F5F1E8;font:600 13px Inter,sans-serif;text-decoration:none;background:rgba(20,18,43,.6)}#vlang a[aria-current=true]{background:#F5F1E8;color:#14122B}</style><script id="v8js">(function(){var q=new URLSearchParams(location.search);var de=(q.get('lang')||'').slice(0,2)==='de'||document.documentElement.lang==='de';
+var d=document.createElement('div');d.id='vlang';['en','de'].forEach(function(l){var u=new URL(location.href);['id','s'].forEach(k=>u.searchParams.delete(k));u.hash='';u.searchParams.set('lang',l);var a=document.createElement('a');a.href=u.href;a.textContent=l.toUpperCase();a.setAttribute('aria-label',l==='de'?'Deutsch':'English');if((l==='de')===de)a.setAttribute('aria-current','true');d.appendChild(a)});document.body.appendChild(d);
+var sp=q.get('score');if(sp!==null&&/^\d{1,6}$/.test(sp)){var n=+sp;var go=function(){var s=document.getElementById('sc'),l=document.getElementById('lv');if(s)s.textContent=n;if(l)l.textContent=n>=300?'Star':n>=200?'Gold':n>=100?(de?'Silber':'Silver'):'Bronze'};go();setTimeout(go,300);setTimeout(go,1500)}})()</script></body>
+</html>
