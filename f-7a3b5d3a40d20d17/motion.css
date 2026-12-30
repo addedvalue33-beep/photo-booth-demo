@@ -56,7 +56,7 @@ html.m-hidden .glowbg,html.m-hidden .m-pulse{animation-play-state:paused}
 
 /* ---------- 6 day 3 / 14 ---------- */
 .cardframe{position:relative;isolation:isolate}
-.m-kb{position:absolute;left:-6%;right:-6%;top:-4%;height:55%;z-index:-1;pointer-events:none;background:radial-gradient(60% 70% at 50% 0,rgba(255,210,63,.28),rgba(255,210,63,0) 70%);transform-origin:50% 0}
+.m-kb{position:absolute;left:0;right:0;top:-4%;height:55%;z-index:-1;pointer-events:none;background:radial-gradient(60% 70% at 50% 0,rgba(255,210,63,.28),rgba(255,210,63,0) 70%);transform-origin:50% 0}
 .reward,.codebox{position:relative;overflow:hidden}
 .m-shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);opacity:0}
 
